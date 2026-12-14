@@ -156,6 +156,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;paddi
 <footer class="wrap"><span dir="ltr">Buxo Babo Buxo · 2026</span><span data-i18n="art">Wêne: Pexels</span></footer>
 
 <script src="recipes-1.js"></script>
+<script src="recipes-2.js"></script>
 <script>
 const LANGS={kmr:{dir:"ltr",lang:"kmr"},bad:{dir:"rtl",lang:"kmr-Arab"},ckb:{dir:"rtl",lang:"ckb"},ar:{dir:"rtl",lang:"ar"},en:{dir:"ltr",lang:"en"}};
 const UI={
@@ -170,6 +171,7 @@ Object.assign(UI.bad,{today:"ئەڤرۆ چ چێکەم؟",pickTitle:"ل مال چ
 Object.assign(UI.ckb,{today:"ئەمڕۆ چی لێبنێم؟",pickTitle:"لە ماڵەوە چیت هەیە؟",clear:"پاکی بکەرەوە",menus:"مێنو",m1:"نانی ئێوارەی زستان",m2:"سفرەی میوان",m3:"کاتی چا",prep:"ئامادەکردن",cook:"لێنان"});
 Object.assign(UI.ar,{today:"ماذا أطبخ اليوم؟",pickTitle:"ماذا يوجد في مطبخك؟",clear:"مسح",menus:"قوائم الطعام",m1:"عشاء شتوي",m2:"سفرة الضيوف",m3:"وقت الشاي",prep:"التحضير",cook:"الطهي"});
 Object.assign(UI.en,{today:"What should I cook today?",pickTitle:"What's in your kitchen?",clear:"Clear",menus:"Menus",m1:"Winter dinner",m2:"Guest table",m3:"Tea time",prep:"Prep",cook:"Cook"});
+UI.kmr.salad="Selete û meze"; UI.bad.salad="زەلاتە و مەزە"; UI.ckb.salad="زەڵاتە و مەزە"; UI.ar.salad="سلطات ومقبلات"; UI.en.salad="Salads & meze";
 UI.kmr.dough="Taştê û hevîr"; UI.bad.dough="تێشت و هەڤیر"; UI.ckb.dough="نانی بەیانی و هەویر"; UI.ar.dough="فطور ومعجنات"; UI.en.dough="Breakfast & baking";
 const ING={
  lentil:{kmr:"Nîskên sor",bad:"نیسکێن سۆر",ckb:"نیسکی سوور",ar:"عدس أحمر",en:"Red lentils"},
@@ -286,7 +288,7 @@ function qty(v,u,r){v=v*S.serv/r.base;
 function drawHome(){
   const t=UI[S.lang], L=S.lang, f=R[0];
   $("#feat").innerHTML=`<div><div class="tag">${esc(t.featured)} · ${esc(t[f.cat])}</div><h1>${esc(f.name[L])}</h1><p>${esc(f.desc[L])}</p><div class="meta"><span>${f.min} ${esc(t.min)}</span><span>${f.base} ${esc(t.serv)}</span><span>${esc(t[f.lvl])}</span></div><button type="button" class="cta" data-id="${f.id}">${esc(t.view)}</button></div>${plate(f)}`;
-  $("#cats").innerHTML=["all","soup","main","dough","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
+  $("#cats").innerHTML=["all","soup","main","salad","dough","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
   $("#chips").innerHTML=PICK.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}">${esc(ING[k][L])}</button>`).join("")+(S.have.length?`<button type="button" class="clr" id="clear">× ${esc(t.clear)}</button>`:"");
   $("#menus").innerHTML=MENUS.map(([k,ids])=>`<section class="menu"><h3>${esc(t[k])}</h3>${ids.map(id=>{const r=byId(id);return `<button type="button" data-id="${id}"><img src="img/${id}.jpg" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`}).join("")}</section>`).join("");
   drawGrid();
