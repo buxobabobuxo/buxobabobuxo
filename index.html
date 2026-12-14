@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="kmr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>buxobabobuxo</title>
+<meta name="claude:search" content="buxobabobuxo is a Kurdish recipe website with soups, main dishes, drinks, cakes and desserts such as lentil soup, stuffed grape leaves, orange cake and rice pudding. Visitors search, filter by category, save favourites, change the number of servings, get a random pick for today, find recipes from the ingredients they have, browse set menus, and read every recipe in Kurmanji, Badini, Sorani, Arabic or English. A multilingual cookbook portal with a featured recipe, a photo card grid, and full recipe pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{ /* layout: featured recipe on a dark table, category rail, card grid; each recipe opens as its own page with a sticky ingredient column */
+  --bg:#f3f5f0; --card:#ffffff; --ink:#1f1a1e; --mute:#6a626a; --line:#d9dfd5; --sumac:#8f1e40; --mint:#2c6a4a; --gold:#b9831d; --table:#241d22; --ontable:#f4ede9;
+  --display:"Fraunces","Vazirmatn",Georgia,serif; --body:"Bricolage Grotesque","Vazirmatn",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141113;--card:#1e1a1d;--ink:#efe9e6;--mute:#aaa1a6;--line:#383036;--sumac:#ee7090;--mint:#7cc79d;--gold:#e2b458;--table:#0d0b0c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141113;--card:#1e1a1d;--ink:#efe9e6;--mute:#aaa1a6;--line:#383036;--sumac:#ee7090;--mint:#7cc79d;--gold:#e2b458;--table:#0d0b0c;color-scheme:dark}
+:root[dir="rtl"]{--display:"Vazirmatn",Tahoma,sans-serif;--body:"Vazirmatn",Tahoma,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+:root[dir="rtl"] body{line-height:1.9}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:clamp(16px,4vw,36px)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.plate{background:#241d22;overflow:hidden}
+.plate img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--table);color:var(--ontable)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-block:14px}
+.logo{font-family:"Fraunces",serif;font-weight:800;font-size:1.5rem;direction:ltr;letter-spacing:-.02em;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.logo b{color:#f0a13c}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs button{font:600 .85rem/1 "Vazirmatn","Bricolage Grotesque",sans-serif;background:transparent;border:1px solid #5a4d55;border-radius:999px;padding:8px 12px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ontable);color:#241d22;border-color:var(--ontable)}
+</style>
+<header class="top">
+  <div class="wrap bar">
+    <button type="button" class="logo" data-home aria-label="buxobabobuxo">buxo<b>babo</b>buxo</button>
+    <div class="langs" role="group" aria-label="Ziman / زمان / Language">
+      <button type="button" data-lang="kmr" aria-pressed="true">Kurmancî</button>
+      <button type="button" data-lang="bad" aria-pressed="false">بادینی</button>
+      <button type="button" data-lang="ckb" aria-pressed="false">سۆرانی</button>
+      <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.feat{background:var(--table);color:var(--ontable);padding-block:clamp(20px,4vw,44px) clamp(32px,6vw,64px)}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,5vw,56px);align-items:center}
+@media (max-width:760px){.feat .wrap{grid-template-columns:minmax(0,1fr)}}
+.feat .tag{color:#f0a13c;font-weight:600;font-size:.9rem}
+.feat h1{font-weight:800;font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.025em;margin-block:8px 12px}
+:root[dir="rtl"] .feat h1{letter-spacing:0;line-height:1.35;font-size:clamp(2rem,5.2vw,3.6rem)}
+.feat p{margin:0;color:#cbbfc5;max-width:44ch}
+.feat .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-block:16px 22px;color:#cbbfc5;font-size:.95rem}
+.cta{background:#f0a13c;color:#241d22;border:0;border-radius:999px;padding:13px 24px;font-weight:600;cursor:pointer}
+.cta:hover{background:#ffb654}
+.feat .plate{aspect-ratio:1;border-radius:50%;box-shadow:0 22px 44px rgba(0,0,0,.5)}
+</style>
+<main>
+<div id="home">
+<section class="feat"><div class="wrap" id="feat"></div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:26px 8px}
+#q{flex:1 1 240px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 18px}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 15px;cursor:pointer;font-size:.92rem}
+.cats button[aria-pressed="true"]{background:var(--sumac);border-color:var(--sumac);color:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:baseline;padding-block:18px 14px}
+.head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800}
+.head small{color:var(--mute);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;padding-bottom:24px}
+.cardr{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.cardr:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,26,30,.14)}
+.cardr .plate{aspect-ratio:4/3}
+.cardr .open{all:unset;cursor:pointer;display:flex;flex-direction:column;flex:1}
+.cardr .open:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.cardr .txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cardr .c{color:var(--mint);font-size:.8rem;font-weight:600}
+.cardr h3{font-size:1.3rem;font-weight:800;line-height:1.25}
+.cardr .d{color:var(--mute);font-size:.92rem;flex:1}
+.cardr .m{display:flex;gap:14px;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.fav{position:absolute;inset-block-start:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(20,16,18,.6);color:#fff;cursor:pointer;font-size:1.05rem;line-height:1}
+.fav[aria-pressed="true"]{background:#f0a13c;color:#241d22}
+.empty{color:var(--mute);padding:8px 0 24px}
+.rand{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 18px;font-weight:600;cursor:pointer}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:10px}
+.pick summary{cursor:pointer;font-weight:600}
+.pick .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pick .chips button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:.88rem}
+.pick .chips button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--bg)}
+.pick .chips .clr{border-style:dashed;color:var(--sumac)}
+.match{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:var(--mint);color:var(--bg);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600;direction:ltr}
+.menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;padding-bottom:56px}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.menu h3{font-size:1.2rem;font-weight:800;margin-bottom:8px}
+.menu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 0;width:100%;border-top:1px solid var(--line)}
+.menu button:focus-visible{outline:2px solid var(--gold)}
+.menu img{width:56px;height:42px;object-fit:cover;border-radius:8px;flex:none}
+</style>
+<div class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Li xwarinan bigere" autocomplete="off">
+    <button type="button" class="rand" id="rand" data-i18n="today">Îro çi çêkim?</button>
+    <div class="cats" id="cats" role="group"></div>
+  </div>
+  <details class="pick"><summary data-i18n="pickTitle">Li malê çi heye?</summary><div class="chips" id="chips"></div></details>
+  <div class="head"><h2 data-i18n="recipes">Xwarin</h2><small id="count"></small></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden></p>
+  <div class="head"><h2 data-i18n="menus">Menû</h2></div>
+  <div class="menus" id="menus"></div>
+</div>
+</div>
+
+<style>
+.back{background:none;border:0;color:var(--sumac);font-weight:600;cursor:pointer;padding:22px 0 8px}
+.rhead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(18px,4vw,48px);align-items:center;padding-bottom:22px}
+@media (max-width:760px){.rhead{grid-template-columns:minmax(0,1fr)}}
+.rhead .cat{color:var(--mint);font-weight:600;font-size:.9rem}
+.rhead h1{font-size:clamp(2rem,5.5vw,3.6rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-block:6px 10px}
+:root[dir="rtl"] .rhead h1{letter-spacing:0;line-height:1.35}
+.rhead .lead{color:var(--mute);margin:0;max-width:52ch;font-size:1.08rem}
+.rhead .plate{aspect-ratio:4/3;border-radius:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.facts>*{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;font-size:.95rem}
+.facts button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:1.05rem;line-height:1}
+.facts output{min-width:1.6ch;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.facts .favb{cursor:pointer}
+.facts .favb[aria-pressed="true"]{background:var(--sumac);border-color:var(--sumac);color:var(--bg)}
+.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);padding-bottom:64px;align-items:start}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+@media (min-width:761px){.box.ing{position:sticky;top:16px}}
+.cols h2{font-size:1.25rem;font-weight:800;margin-bottom:10px}
+.ingl{list-style:none;margin:0;padding:0}
+.ingl li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ingl li:last-child{border-bottom:0}
+.ingl b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--sumac)}
+.method{margin:0;padding:0;list-style:none;counter-reset:s}
+.method li{counter-increment:s;display:grid;grid-template-columns:2.6rem 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.method li:last-child{border-bottom:0}
+.method li::before{content:counter(s);width:2.2rem;height:2.2rem;border-radius:50%;background:var(--table);color:#f0a13c;display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:800}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;padding-block:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<div class="wrap" id="detail" hidden></div>
+</main>
+<footer class="wrap"><span dir="ltr">buxobabobuxo · 2026</span><span data-i18n="art">Wêne: Pexels</span></footer>
+
+<script>
+const LANGS={kmr:{dir:"ltr",lang:"kmr"},bad:{dir:"rtl",lang:"kmr-Arab"},ckb:{dir:"rtl",lang:"ckb"},ar:{dir:"rtl",lang:"ar"},en:{dir:"ltr",lang:"en"}};
+const UI={
+ kmr:{recipes:"Xwarin",search:"Li xwarinan bigere",all:"Hemû",soup:"Şorbe",main:"Xwarinên sereke",sweet:"Kek û şîrînî",drink:"Vexwarin",fav:"Tomarkirî",min:"deq.",serv:"Kes",ing:"Pêdivî",method:"Çêkirin",none:"Tiştek nehat dîtin.",featured:"Hilbijartî",view:"Tarîfê bibîne",back:"Hemû xwarin",save:"Tomar bike",easy:"Hêsan",medium:"Navîn",art:"Wêne: Pexels",g:"g",ml:"ml",tbsp:"kevçiyê mezin",tsp:"kevçiyê biçûk",pc:"heb"},
+ bad:{recipes:"خوارن",search:"ل خوارنان بگەڕە",all:"هەمی",soup:"شۆربە",main:"خوارنێن سەرەکی",sweet:"کێک و شرینی",drink:"ڤەخوارن",fav:"پاراستی",min:"خولەک",serv:"کەس",ing:"پێدڤی",method:"چێکرن",none:"چ نەهاتە دیتن.",featured:"هەلبژارتی",view:"ببینە",back:"هەمی خوارن",save:"بپارێزە",easy:"ب ساناهی",medium:"ناڤنجی",art:"وێنە: Pexels",g:"گرام",ml:"مل",tbsp:"کەڤچکێ مەزن",tsp:"کەڤچکێ بچویک",pc:"دانە"},
+ ckb:{recipes:"خواردنەکان",search:"بگەڕێ بۆ خواردن",all:"هەموو",soup:"شۆربا",main:"خواردنی سەرەکی",sweet:"کێک و شیرینی",drink:"خواردنەوە",fav:"پاشەکەوتکراو",min:"خولەک",serv:"کەس",ing:"پێداویستییەکان",method:"شێوازی ئامادەکردن",none:"هیچ نەدۆزرایەوە.",featured:"هەڵبژێردراو",view:"بیبینە",back:"هەموو خواردنەکان",save:"پاشەکەوتی بکە",easy:"ئاسان",medium:"مامناوەند",art:"وێنەکان: Pexels",g:"گرام",ml:"مل",tbsp:"کەوچکی گەورە",tsp:"کەوچکی بچووک",pc:"دانە"},
+ ar:{recipes:"الأكلات",search:"ابحث عن أكلة",all:"الكل",soup:"شوربات",main:"أطباق رئيسية",sweet:"كيك وحلويات",drink:"مشروبات",fav:"المحفوظة",min:"دقيقة",serv:"أشخاص",ing:"المقادير",method:"طريقة التحضير",none:"لا توجد نتائج.",featured:"مختارة",view:"شاهد الطريقة",back:"كل الأكلات",save:"احفظ",easy:"سهل",medium:"متوسط",art:"الصور: Pexels",g:"غرام",ml:"مل",tbsp:"ملعقة كبيرة",tsp:"ملعقة صغيرة",pc:"حبة"},
+ en:{recipes:"Recipes",search:"Search recipes",all:"All",soup:"Soups",main:"Main dishes",sweet:"Cakes & desserts",drink:"Drinks",fav:"Saved",min:"min",serv:"Servings",ing:"Ingredients",method:"Method",none:"No recipe matches.",featured:"Featured",view:"View recipe",back:"All recipes",save:"Save",easy:"Easy",medium:"Medium",art:"Photos: Pexels",g:"g",ml:"ml",tbsp:"tbsp",tsp:"tsp",pc:"pcs"}
+};
+Object.assign(UI.kmr,{today:"Îro çi çêkim?",pickTitle:"Li malê çi heye?",clear:"Paqij bike",menus:"Menû",m1:"Şîva zivistanê",m2:"Sifreya mêvanan",m3:"Dema çayê",prep:"Amadekirin",cook:"Pijandin"});
+Object.assign(UI.bad,{today:"ئەڤرۆ چ چێکەم؟",pickTitle:"ل مال چ هەیە؟",clear:"پاقژ بکە",menus:"مێنو",m1:"شیڤا زڤستانێ",m2:"سفرا مێڤانان",m3:"دەمێ چایێ",prep:"ئامادەکرن",cook:"پەحتن"});
+Object.assign(UI.ckb,{today:"ئەمڕۆ چی لێبنێم؟",pickTitle:"لە ماڵەوە چیت هەیە؟",clear:"پاکی بکەرەوە",menus:"مێنو",m1:"نانی ئێوارەی زستان",m2:"سفرەی میوان",m3:"کاتی چا",prep:"ئامادەکردن",cook:"لێنان"});
+Object.assign(UI.ar,{today:"ماذا أطبخ اليوم؟",pickTitle:"ماذا يوجد في مطبخك؟",clear:"مسح",menus:"قوائم الطعام",m1:"عشاء شتوي",m2:"سفرة الضيوف",m3:"وقت الشاي",prep:"التحضير",cook:"الطهي"});
+Object.assign(UI.en,{today:"What should I cook today?",pickTitle:"What's in your kitchen?",clear:"Clear",menus:"Menus",m1:"Winter dinner",m2:"Guest table",m3:"Tea time",prep:"Prep",cook:"Cook"});
+const ING={
+ lentil:{kmr:"Nîskên sor",bad:"نیسکێن سۆر",ckb:"نیسکی سوور",ar:"عدس أحمر",en:"Red lentils"},
+ onion:{kmr:"Pîvaz",bad:"پیڤاز",ckb:"پیاز",ar:"بصل",en:"Onion"},
+ butter:{kmr:"Nivîşk",bad:"نڤیشک",ckb:"کەرە",ar:"زبدة",en:"Butter"},
+ water:{kmr:"Av",bad:"ئاڤ",ckb:"ئاو",ar:"ماء",en:"Water"},
+ hot:{kmr:"Ava germ",bad:"ئاڤا گەرم",ckb:"ئاوی گەرم",ar:"ماء ساخن",en:"Hot water"},
+ cold:{kmr:"Ava sar",bad:"ئاڤا سار",ckb:"ئاوی سارد",ar:"ماء بارد",en:"Cold water"},
+ salt:{kmr:"Xwê",bad:"خوێ",ckb:"خوێ",ar:"ملح",en:"Salt"},
+ cumin:{kmr:"Kemûn",bad:"کەمون",ckb:"کەمون",ar:"كمون",en:"Cumin"},
+ bulgur:{kmr:"Savarê stûr",bad:"ساڤارێ ستویر",ckb:"ساوەری درشت",ar:"برغل خشن",en:"Coarse bulgur"},
+ paste:{kmr:"Salçeya bacansorkan",bad:"دۆشاڤا تەماتەیان",ckb:"دۆشاوی تەماتە",ar:"معجون طماطم",en:"Tomato paste"},
+ leaves:{kmr:"Pelên mêwê",bad:"بەلگێن مێوێ",ckb:"گەڵای مێو",ar:"ورق عنب",en:"Grape leaves"},
+ rice:{kmr:"Birinc",bad:"برنج",ckb:"برنج",ar:"أرز",en:"Rice"},
+ meat:{kmr:"Goştê hûrkirî",bad:"گۆشتێ هویرکری",ckb:"گۆشتی هاڕاو",ar:"لحم مفروم",en:"Ground meat"},
+ lemon:{kmr:"Ava lîmonê",bad:"ئاڤا لیمۆنێ",ckb:"ئاوی لیمۆ",ar:"عصير ليمون",en:"Lemon juice"},
+ oil:{kmr:"Rûn",bad:"ڕوین",ckb:"ڕۆن",ar:"زيت",en:"Oil"},
+ yogurt:{kmr:"Mast",bad:"ماست",ckb:"ماست",ar:"لبن زبادي",en:"Yogurt"},
+ mint:{kmr:"Pûngê hişk",bad:"پوینگێ هشک",ckb:"پونگەی وشک",ar:"نعناع مجفف",en:"Dried mint"},
+ egg:{kmr:"Hêk",bad:"هێک",ckb:"هێلکە",ar:"بيض",en:"Eggs"},
+ sugar:{kmr:"Şekir",bad:"شەکر",ckb:"شەکر",ar:"سكر",en:"Sugar"},
+ ojuice:{kmr:"Ava pirteqalê",bad:"ئاڤا پرتەقالێ",ckb:"ئاوی پرتەقاڵ",ar:"عصير برتقال",en:"Orange juice"},
+ zest:{kmr:"Qalikê pirteqalekê",bad:"تیڤلێ پرتەقالەکێ",ckb:"توێکڵی پرتەقاڵێک",ar:"بشر برتقالة",en:"Zest of an orange"},
+ flour:{kmr:"Ard",bad:"ئار",ckb:"ئارد",ar:"طحين",en:"Flour"},
+ bp:{kmr:"Baking powder",bad:"بەیکینگ پاودەر",ckb:"بەیکینگ پاودەر",ar:"بيكنج باودر",en:"Baking powder"},
+ milk:{kmr:"Şîr",bad:"شیر",ckb:"شیر",ar:"حليب",en:"Milk"},
+ starch:{kmr:"Nîşaste",bad:"نیشاستە",ckb:"نیشاستە",ar:"نشا",en:"Cornstarch"},
+ cinnamon:{kmr:"Darçîn",bad:"دارچین",ckb:"دارچین",ar:"قرفة",en:"Cinnamon"},
+ semolina:{kmr:"Îrmik",bad:"سمید",ckb:"سمید",ar:"سميد",en:"Semolina"},
+ psugar:{kmr:"Şekirê hûr",bad:"شەکرێ هویر",ckb:"شەکری ورد",ar:"سكر بودرة",en:"Powdered sugar"},
+ vanilla:{kmr:"Vanîlya",bad:"ڤانێلا",ckb:"ڤانێلا",ar:"فانيلا",en:"Vanilla"}
+};
+const R=[
+ {id:"cake",cat:"sweet",min:55,base:8,lvl:"easy",f:["#f2a23a","#e07a1f","#fff3d6"],ing:[["egg",3,"pc"],["sugar",200,"g"],["ojuice",200,"ml"],["oil",150,"ml"],["zest",1,"pc"],["flour",250,"g"],["bp",10,"g"]],
+  name:{kmr:"Keka pirteqalê",bad:"کێکا پرتەقالێ",ckb:"کێکی پرتەقاڵ",ar:"كيكة البرتقال",en:"Orange cake"},
+  desc:{kmr:"Kekeke nerm û sivik bi ava pirteqalê ya teze.",bad:"کێکەکا نەرم و سڤک دگەل ئاڤا پرتەقالێ یا تازە.",ckb:"کێکێکی نەرم و سووک بە ئاوی پرتەقاڵی تازە.",ar:"كيكة هشة وخفيفة بعصير البرتقال الطازج.",en:"Soft, light cake with fresh orange juice and zest."},
+  steps:{kmr:["Hêk û şekir li hev bide heta spî û stûr bibin.","Ava pirteqalê, rûn û qalikê pirteqalê tevlî bike.","Ard û baking powder hêdî hêdî tevlî bike.","Bike qalibekî rûnkirî û 40 deqîqe di 175°C de bipêje."],
+   bad:["هێک و شەکری تێک بدە هەتا سپی و ستویر دبن.","ئاڤا پرتەقالێ، ڕوین و تیڤلێ پرتەقالێ تێکەل بکە.","ئاری و بەیکینگ پاودەری هێدی هێدی تێکەل بکە.","بکە د قالبەکێ ڕوینکری دا و 40 خولەکان ب 175°C ببرژینە."],
+   ckb:["هێلکە و شەکر تێک بدە تا سپی و خەست دەبن.","ئاوی پرتەقاڵ، ڕۆن و توێکڵی پرتەقاڵی تێ بکە.","ئارد و بەیکینگ پاودەرەکە بە هێواشی تێکەڵ بکە.","بیکەرە ناو قاڵبێکی چەورکراو و 40 خولەک بە 175°C بیبرژێنە."],
+   ar:["اخفق البيض والسكر حتى يصبح الخليط فاتحاً وكثيفاً.","أضف عصير البرتقال والزيت وبشر البرتقال.","أضف الطحين والبيكنج باودر وقلّب برفق.","اسكب الخليط في قالب مدهون واخبزه على 175°C لمدة 40 دقيقة."],
+   en:["Whisk the eggs and sugar until pale and thick.","Stir in the orange juice, oil and zest.","Fold in the flour and baking powder.","Pour into a greased tin and bake at 175°C for 40 minutes."]}},
+ {id:"niskan",cat:"soup",min:30,base:4,lvl:"easy",f:["#e2a03a","#d98a2b","#8f1e40"],ing:[["lentil",200,"g"],["onion",1,"pc"],["butter",2,"tbsp"],["water",1200,"ml"],["salt",1,"tsp"],["cumin",1,"tsp"]],
+  name:{kmr:"Şorbeya nîskan",bad:"شۆربا نیسکان",ckb:"شۆربای نیسک",ar:"شوربة العدس",en:"Lentil soup"},
+  desc:{kmr:"Nîskên sor, pîvaz û kemûn. Şorbeya rojane ya zivistanê.",bad:"نیسکێن سۆر، پیڤاز و کەمون. شۆربا ڕۆژانە یا زڤستانێ.",ckb:"نیسکی سوور، پیاز و کەمون. شۆربای ڕۆژانەی زستان.",ar:"عدس أحمر وبصل وكمون. شوربة الشتاء اليومية.",en:"Red lentils, onion and cumin. The everyday winter soup."},
+  steps:{kmr:["Nîskan baş bişo.","Pîvazê hûr bike û di nivîşk de sor bike.","Nîsk û avê lê zêde bike. 20 deqîqe bikelîne heta nîsk bihelin.","Xwê û kemûnê tevlî bike. Germ, bi lîmonê re pêşkêş bike."],
+   bad:["نیسکان باش بشۆ.","پیڤازێ هویر بکە و د نڤیشکی دا سۆر بکە.","نیسک و ئاڤێ لێ زێدە بکە. 20 خولەکان بکەلینە هەتا نیسک دحەلن.","خوێ و کەمونێ تێکەل بکە. ب گەرمی دگەل لیمۆنێ پێشکێش بکە."],
+   ckb:["نیسکەکە باش بشۆ.","پیازەکە ورد بکە و لە کەرەدا سووری بکەرەوە.","نیسک و ئاوەکەی تێ بکە. 20 خولەک بیکوڵێنە تا نیسکەکە دەتوێتەوە.","خوێ و کەمونی تێ بکە. بە گەرمی لەگەڵ لیمۆ پێشکەشی بکە."],
+   ar:["اغسل العدس جيداً.","افرم البصل وقلّبه في الزبدة حتى يذبل.","أضف العدس والماء واتركه يغلي 20 دقيقة حتى ينضج العدس تماماً.","أضف الملح والكمون وقدّمه ساخناً مع الليمون."],
+   en:["Rinse the lentils well.","Chop the onion and soften it in the butter.","Add the lentils and water. Simmer for 20 minutes, until the lentils fall apart.","Stir in the salt and cumin. Serve hot with lemon."]}},
+ {id:"yaprax",cat:"main",min:90,base:4,lvl:"medium",f:["#4c6b34","#35502a","#c9d46a"],ing:[["leaves",40,"pc"],["rice",300,"g"],["meat",200,"g"],["onion",1,"pc"],["paste",2,"tbsp"],["lemon",3,"tbsp"],["oil",3,"tbsp"],["salt",1.5,"tsp"]],
+  name:{kmr:"Îprax",bad:"ئیپراخ",ckb:"یاپراخ",ar:"دولمة ورق العنب",en:"Yaprax, stuffed grape leaves"},
+  desc:{kmr:"Pelên mêwê bi birinc û goşt dagirtî, hêdî hêdî pijandî.",bad:"بەلگێن مێوێ ب برنج و گۆشتی داگرتی، هێدی هێدی کەلاندی.",ckb:"گەڵای مێو بە برنج و گۆشت پڕکراوە و بە هێواشی لێنراوە.",ar:"ورق عنب محشو بالأرز واللحم ومطبوخ على مهل.",en:"Grape leaves rolled around rice and meat, cooked slowly."},
+  steps:{kmr:["Birinc, goşt, pîvaza hûrkirî, salçe, rûn û xwê tevlî hev bike.","Kevçiyek ji tevliheviyê deyne ser her pelekî û wî hişk bipêçe.","Pêçayiyan li kêleka hev di beroşê de rêz bike û teyfikekê deyne ser.","Avê heta ser wan û ava lîmonê lê zêde bike. 60 deqîqe li ser agirê nizm bipêje."],
+   bad:["برنج، گۆشت، پیڤازا هویرکری، دۆشاڤ، ڕوین و خوێ تێکەلی ئێک بکە.","کەڤچکەکێ ژ ناڤکێ دانە سەر هەر بەلگەکێ و موکم بپێچە.","پێچایان ل تەنشت ئێک د قازانێ دا ڕێز بکە و ئامانەکێ دانە سەر.","ئاڤێ هەتا سەرێ وان و ئاڤا لیمۆنێ لێ زێدە بکە. 60 خولەکان ل سەر ئاگرەکێ نزم بلا بکەلیت."],
+   ckb:["برنج، گۆشت، پیازی وردکراو، دۆشاوی تەماتە، ڕۆن و خوێ تێکەڵ بکە.","کەوچکێک لە ناوەڕۆکەکە بخەرە سەر هەر گەڵایەک و بە توندی بیپێچەوە.","پێچراوەکان لە تەنیشت یەک لە مەنجەڵدا ڕیز بکە و قاپێکیان لەسەر دابنێ.","ئاو تا سەریان و ئاوی لیمۆی تێ بکە. 60 خولەک لەسەر ئاگری کەم لێی بنێ."],
+   ar:["اخلط الأرز واللحم والبصل المفروم ومعجون الطماطم والزيت والملح.","ضع ملعقة من الحشوة على كل ورقة ولفّها بإحكام.","رصّ اللفائف متلاصقة في القدر وضع فوقها صحناً.","أضف ماءً يغمرها مع عصير الليمون، واطهُ على نار هادئة 60 دقيقة."],
+   en:["Mix the rice, meat, chopped onion, tomato paste, oil and salt.","Put a spoonful of filling on each leaf and roll it tightly.","Pack the rolls closely in a pot and set a plate on top.","Add water to cover and the lemon juice. Cook on low heat for 60 minutes."]}},
+ {id:"sutlac",cat:"sweet",min:40,base:6,lvl:"easy",f:["#fbf4e4","#f1e3c4","#a5622a"],ing:[["rice",100,"g"],["water",300,"ml"],["milk",1000,"ml"],["sugar",150,"g"],["starch",2,"tbsp"],["cinnamon",1,"tsp"]],
+  name:{kmr:"Şîrbirinc",bad:"شیربرنج",ckb:"شیربرنج",ar:"أرز بالحليب",en:"Rice pudding"},
+  desc:{kmr:"Şîraniya birinc û şîr, sar tê pêşkêşkirin.",bad:"شرینیا برنج و شیری، ب ساری دهێتە پێشکێشکرن.",ckb:"شیرینیی برنج و شیر، بە ساردی پێشکەش دەکرێت.",ar:"حلوى الأرز والحليب الكريمية، تُقدَّم باردة.",en:"Creamy rice and milk pudding, served cold."},
+  steps:{kmr:["Birincê di avê de bikelîne heta nerm bibe û av bê kişandin.","Şîr lê zêde bike û bikelîne.","Nîşasteyê di hinek şîrê sar de bihelîne. Bi şekir re lê zêde bike û 10 deqîqe bi tevdanê bikelîne.","Bike tasan, sar bike û darçîn bi ser de bireşîne."],
+   bad:["برنجی د ئاڤێ دا بکەلینە هەتا نەرم دبیت و ئاڤ دهێتە کێشان.","شیری لێ زێدە بکە و بکەلینە.","نیشاستێ د هندەک شیرێ سار دا بحەلینە. دگەل شەکری لێ زێدە بکە و 10 خولەکان ب تێکدانێ بکەلینە.","بکە د تاسان دا، سار بکە و دارچینێ ب سەر دا بڕەشینە."],
+   ckb:["برنجەکە لە ئاوەکەدا بکوڵێنە تا نەرم دەبێت و ئاوەکە دەمژێت.","شیرەکەی تێ بکە و بیکوڵێنە.","نیشاستەکە لە کەمێک شیری سارددا بتوێنەوە. لەگەڵ شەکر تێی بکە و 10 خولەک بە تێکدان بیکوڵێنە.","بیکەرە ناو قاپەکان، ساردی بکەرەوە و دارچینی بەسەردا بپرژێنە."],
+   ar:["اسلق الأرز في الماء حتى يلين ويمتص الماء.","أضف الحليب واتركه حتى يغلي.","ذوّب النشا في قليل من الحليب البارد، ثم أضفه مع السكر واتركه 10 دقائق مع التحريك.","اسكبه في أطباق وبرّده ورشّ القرفة على الوجه."],
+   en:["Boil the rice in the water until soft and the water is absorbed.","Add the milk and bring to a boil.","Dissolve the starch in a little cold milk. Add it with the sugar and simmer for 10 minutes, stirring.","Pour into bowls, chill, and dust with cinnamon."]}},
+ {id:"savar",cat:"main",min:25,base:4,lvl:"easy",f:["#c9772e","#b0601f","#f0d9a0"],ing:[["bulgur",300,"g"],["onion",1,"pc"],["paste",1,"tbsp"],["butter",2,"tbsp"],["hot",600,"ml"],["salt",1,"tsp"]],
+  name:{kmr:"Savar",bad:"ساڤار",ckb:"ساوەر",ar:"برغل (ساوار)",en:"Savar, bulgur pilaf"},
+  desc:{kmr:"Savarê stûr bi pîvaz û salçeyê.",bad:"ساڤارێ ستویر دگەل پیڤاز و دۆشاڤێ.",ckb:"ساوەری درشت لەگەڵ پیاز و دۆشاوی تەماتە.",ar:"برغل خشن مطبوخ مع البصل ومعجون الطماطم.",en:"Coarse bulgur cooked with onion and tomato paste."},
+  steps:{kmr:["Pîvazê hûr bike û di nivîşk de sor bike.","Salçe û savar lê zêde bike, 1 deqîqe tev bide.","Ava germ û xwê lê zêde bike. Devê wê bigire û 15 deqîqe li ser agirê nizm bipêje.","Ji ser agir rake û 5 deqîqe girtî bihêle."],
+   bad:["پیڤازێ هویر بکە و د نڤیشکی دا سۆر بکە.","دۆشاڤ و ساڤاری لێ زێدە بکە و 1 خولەکێ تێک بدە.","ئاڤا گەرم و خوێ لێ زێدە بکە. دەڤێ وێ بگرە و 15 خولەکان ل سەر ئاگرەکێ نزم بلا بکەلیت.","ژ سەر ئاگری ڕاکە و 5 خولەکان ب گرتی بهێلە."],
+   ckb:["پیازەکە ورد بکە و لە کەرەدا سووری بکەرەوە.","دۆشاوی تەماتە و ساوەرەکەی تێ بکە و 1 خولەک تێکی بدە.","ئاوی گەرم و خوێی تێ بکە. سەری دابخە و 15 خولەک لەسەر ئاگری کەم لێی بنێ.","لەسەر ئاگر لایبە و 5 خولەک بە داخراوی جێی بهێڵە."],
+   ar:["افرم البصل وقلّبه في الزبدة حتى يذبل.","أضف معجون الطماطم والبرغل وقلّب دقيقة واحدة.","أضف الماء الساخن والملح، ثم غطِّ القدر واطهُ على نار هادئة 15 دقيقة.","ارفعه عن النار واتركه مغطى 5 دقائق."],
+   en:["Chop the onion and soften it in the butter.","Stir in the tomato paste and bulgur for 1 minute.","Add the hot water and salt. Cover and cook on low heat for 15 minutes.","Take off the heat and rest, covered, for 5 minutes."]}},
+ {id:"helva",cat:"sweet",min:35,base:6,lvl:"medium",f:["#d9a55a","#c48a3c","#7a4a1e"],ing:[["semolina",250,"g"],["butter",100,"g"],["milk",500,"ml"],["sugar",200,"g"],["cinnamon",1,"tsp"]],
+  name:{kmr:"Helawa îrmikê",bad:"حەلاوا سمیدی",ckb:"حەلوای سمید",ar:"حلاوة السميد",en:"Semolina halva"},
+  desc:{kmr:"Îrmika di nivîşk de qelandî, bi şîrê şîrîn.",bad:"سمیدێ د نڤیشکی دا قەلاندی، دگەل شیرێ شرین.",ckb:"سمیدی لە کەرەدا سوورکراوە، لەگەڵ شیری شیرین.",ar:"سميد محمّص بالزبدة ومطبوخ بالحليب المحلّى.",en:"Semolina toasted in butter and cooked with sweet milk."},
+  steps:{kmr:["Şîr û şekir germ bike heta şekir bihele.","Îrmikê di nivîşk de li ser agirê nizm 15 deqîqe biqelîne heta zêrîn bibe.","Şîrê germ bi baldarî lê zêde bike û tev bide heta bê kişandin.","Devê wê bigire û 10 deqîqe bihêle. Bi darçîn re pêşkêş bike."],
+   bad:["شیر و شەکری گەرم بکە هەتا شەکر دحەلیت.","سمیدی د نڤیشکی دا ل سەر ئاگرەکێ نزم 15 خولەکان بقەلینە هەتا زێڕین دبیت.","شیرێ گەرم ب هشیاری لێ زێدە بکە و تێک بدە هەتا دهێتە کێشان.","دەڤێ وێ بگرە و 10 خولەکان بهێلە. دگەل دارچینێ پێشکێش بکە."],
+   ckb:["شیر و شەکر گەرم بکە تا شەکرەکە دەتوێتەوە.","سمیدەکە لە کەرەدا لەسەر ئاگری کەم 15 خولەک سوور بکەرەوە تا زێڕین دەبێت.","شیرە گەرمەکە بە وریاییەوە تێ بکە و تێکی بدە تا دەیمژێت.","سەری دابخە و 10 خولەک جێی بهێڵە. لەگەڵ دارچین پێشکەشی بکە."],
+   ar:["سخّن الحليب مع السكر حتى يذوب السكر.","حمّص السميد في الزبدة على نار هادئة 15 دقيقة حتى يصبح ذهبياً.","اسكب الحليب الساخن بحذر وقلّب حتى يمتصه السميد.","غطِّه واتركه 10 دقائق، ثم قدّمه مع القرفة."],
+   en:["Warm the milk with the sugar until the sugar dissolves.","Toast the semolina in the butter on low heat for 15 minutes, until golden.","Carefully pour in the hot milk and stir until it is absorbed.","Cover and rest for 10 minutes. Serve with cinnamon."]}},
+ {id:"cookie",cat:"sweet",min:40,base:6,lvl:"easy",f:["#f6ead2","#ead7b0","#ffffff"],ing:[["butter",250,"g"],["psugar",120,"g"],["flour",380,"g"],["vanilla",1,"tsp"]],
+  name:{kmr:"Kulîçeyên nivîşkî",bad:"کولیچێن نڤیشکی",ckb:"کولیچەی کەرە",ar:"غريّبة بالزبدة",en:"Butter cookies"},
+  desc:{kmr:"Kulîçeyên spî û nazik ku di dev de dihelin.",bad:"کولیچێن سپی و نازک کو د دەڤی دا دحەلن.",ckb:"کولیچەی سپی و ناسک کە لە دەمدا دەتوێتەوە.",ar:"بسكويت فاتح وهش يذوب في الفم.",en:"Pale, crumbly cookies that melt in the mouth."},
+  steps:{kmr:["Nivîşkê nerm û şekirê hûr li hev bide heta bibe krem.","Ard û vanîlya lê zêde bike û hevîrekî nerm çêke.","Gogên bi qasî gûzekê çêke û li ser sênîyê rêz bike.","20 deqîqe di 160°C de bipêje, bêyî ku sor bibin. Berî pêşkêşkirinê sar bike."],
+   bad:["نڤیشکێ نەرم و شەکرێ هویر تێک بدە هەتا دبیتە کرێم.","ئاری و ڤانێلایێ لێ زێدە بکە و هەڤیرەکێ نەرم چێکە.","گلۆکێن هندی گویزەکێ چێکە و ل سەر سینیێ ڕێز بکە.","20 خولەکان ب 160°C ببرژینە، بێی کو سۆر ببن. بەری پێشکێشکرنێ سار بکە."],
+   ckb:["کەرەی نەرم و شەکری ورد تێک بدە تا دەبێتە کرێم.","ئارد و ڤانێلاکەی تێ بکە و هەویرێکی نەرم دروست بکە.","تۆپەڵی بە قەبارەی گوێزێک دروست بکە و لەسەر سینییەک ڕیزیان بکە.","20 خولەک بە 160°C بیبرژێنە، بەبێ ئەوەی سوور ببنەوە. پێش پێشکەشکردن ساردی بکەرەوە."],
+   ar:["اخفق الزبدة الطرية مع السكر البودرة حتى تصبح كريمية.","أضف الطحين والفانيلا واعجن حتى تحصل على عجينة طرية.","شكّل كرات بحجم الجوزة ورصّها في صينية.","اخبزها على 160°C لمدة 20 دقيقة دون أن تحمرّ، واتركها تبرد قبل التقديم."],
+   en:["Beat the soft butter with the powdered sugar until creamy.","Add the flour and vanilla. Knead into a soft dough.","Roll into walnut-sized balls and set them on a tray.","Bake at 160°C for 20 minutes, without browning. Cool before serving."]}},
+ {id:"dew",cat:"drink",min:5,base:4,lvl:"easy",f:["#ffffff","#f1efe9","#4f8a5b"],ing:[["yogurt",500,"g"],["cold",500,"ml"],["salt",0.5,"tsp"],["mint",1,"tsp"]],
+  name:{kmr:"Dew",bad:"دەو",ckb:"دۆ",ar:"شنينة (دَو)",en:"Dew, yogurt drink"},
+  desc:{kmr:"Vexwarina sar a mast, bi xwê û pûng.",bad:"ڤەخوارنا سار یا ماستی، دگەل خوێ و پوینگی.",ckb:"خواردنەوەی ساردی ماست، لەگەڵ خوێ و پونگە.",ar:"شراب لبن بارد مع الملح والنعناع.",en:"Cold yogurt drink with salt and mint."},
+  steps:{kmr:["Mast baş li hev bide heta nerm bibe.","Ava sar û xwê lê zêde bike û li hev bide heta kef bide.","Sar, bi pûngê hişk re pêşkêş bike."],
+   bad:["ماستی باش تێک بدە هەتا نەرم دبیت.","ئاڤا سار و خوێ لێ زێدە بکە و تێک بدە هەتا کەف ددەت.","ب ساری دگەل پوینگێ هشک پێشکێش بکە."],
+   ckb:["ماستەکە باش تێک بدە تا نەرم دەبێت.","ئاوی سارد و خوێی تێ بکە و تێکی بدە تا کەف دەکات.","بە ساردی لەگەڵ پونگەی وشک پێشکەشی بکە."],
+   ar:["اخفق اللبن حتى يصبح ناعماً.","أضف الماء البارد والملح واخفق حتى تظهر الرغوة.","قدّمه بارداً مع النعناع المجفف."],
+   en:["Whisk the yogurt until smooth.","Add the cold water and salt. Whisk until foamy.","Serve cold with dried mint on top."]}}
+];
+const PREP={cake:15,niskan:10,yaprax:30,sutlac:5,savar:5,helva:5,cookie:20,dew:5}; R.forEach(r=>r.prep=PREP[r.id]);
+const PANTRY=["water","hot","cold","salt"];
+const need=r=>r.ing.map(i=>i[0]).filter(k=>!PANTRY.includes(k));
+const PICK=[...new Set(R.flatMap(need))];
+const MENUS=[["m1",["niskan","savar","sutlac"]],["m2",["yaprax","dew","cake"]],["m3",["cookie","helva","cake"]]];
+const KEY="kurdhd-recipes-lang", FKEY="kurdhd-recipes-fav";
+const S={lang:"kmr",cat:"all",q:"",id:null,serv:4,fav:[],have:[]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plate=r=>`<div class="plate"><img src="img/${r.id}.jpg" width="1000" height="750" alt="${esc(r.name[S.lang])}"></div>`;
+const byId=id=>R.find(r=>r.id===id);
+function qty(v,u,r){v=v*S.serv/r.base;
+  if(u==="g"||u==="ml") return String(v>=50?Math.round(v/5)*5:Math.max(1,Math.round(v)));
+  v=Math.round(v*2)/2; if(v<0.5) v=0.5; const w=Math.floor(v); return (w||"")+(v%1?"½":"");}
+function drawHome(){
+  const t=UI[S.lang], L=S.lang, f=R[0];
+  $("#feat").innerHTML=`<div><div class="tag">${esc(t.featured)} · ${esc(t[f.cat])}</div><h1>${esc(f.name[L])}</h1><p>${esc(f.desc[L])}</p><div class="meta"><span>${f.min} ${esc(t.min)}</span><span>${f.base} ${esc(t.serv)}</span><span>${esc(t[f.lvl])}</span></div><button type="button" class="cta" data-id="${f.id}">${esc(t.view)}</button></div>${plate(f)}`;
+  $("#cats").innerHTML=["all","soup","main","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
+  $("#chips").innerHTML=PICK.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}">${esc(ING[k][L])}</button>`).join("")+(S.have.length?`<button type="button" class="clr" id="clear">× ${esc(t.clear)}</button>`:"");
+  $("#menus").innerHTML=MENUS.map(([k,ids])=>`<section class="menu"><h3>${esc(t[k])}</h3>${ids.map(id=>{const r=byId(id);return `<button type="button" data-id="${id}"><img src="img/${id}.jpg" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`}).join("")}</section>`).join("");
+  drawGrid();
+}
+function drawGrid(){
+  const t=UI[S.lang], L=S.lang, q=S.q.trim().toLowerCase();
+  let rows=R.filter(r=>(S.cat==="all"||(S.cat==="fav"?S.fav.includes(r.id):r.cat===S.cat))&&(!q||Object.values(r.name).concat(r.desc[L]).join(" ").toLowerCase().includes(q)));
+  const hit=r=>need(r).filter(k=>S.have.includes(k)).length;
+  if(S.have.length) rows=rows.filter(r=>hit(r)>0).sort((a,b)=>hit(b)/need(b).length-hit(a)/need(a).length);
+  $("#grid").innerHTML=rows.map(r=>`<article class="cardr">${S.have.length?`<span class="match">✓ ${hit(r)} / ${need(r).length}</span>`:""}<button type="button" class="open" data-id="${r.id}">${plate(r)}<span class="txt"><span class="c">${esc(t[r.cat])}</span><h3>${esc(r.name[L])}</h3><span class="d">${esc(r.desc[L])}</span><span class="m"><span>${r.min} ${esc(t.min)}</span><span>${r.base} ${esc(t.serv)}</span><span>${esc(t[r.lvl])}</span></span></span></button><button type="button" class="fav" data-fav="${r.id}" aria-pressed="${S.fav.includes(r.id)}" aria-label="${esc(t.save)}">♥</button></article>`).join("");
+  $("#count").textContent=rows.length+" / "+R.length;
+  $("#empty").hidden=rows.length>0; $("#empty").textContent=t.none;
+}
+function drawDetail(){
+  const t=UI[S.lang], L=S.lang, r=byId(S.id);
+  $("#detail").innerHTML=`<button type="button" class="back" data-home>${document.documentElement.dir==="rtl"?"→":"←"} ${esc(t.back)}</button>
+  <div class="rhead"><div><div class="cat">${esc(t[r.cat])}</div><h1>${esc(r.name[L])}</h1><p class="lead">${esc(r.desc[L])}</p>
+  <div class="facts"><span>${esc(t.prep)} ${r.prep} ${esc(t.min)}</span>${r.min>r.prep?`<span>${esc(t.cook)} ${r.min-r.prep} ${esc(t.min)}</span>`:""}<span>${esc(t[r.lvl])}</span><span><span>${esc(t.serv)}</span><button type="button" id="less" aria-label="−">−</button><output>${S.serv}</output><button type="button" id="more" aria-label="+">+</button></span><button type="button" class="favb" data-fav="${r.id}" aria-pressed="${S.fav.includes(r.id)}">♥ ${esc(t.save)}</button></div></div>${plate(r)}</div>
+  <div class="cols"><section class="box ing"><h2>${esc(t.ing)}</h2><ul class="ingl">${r.ing.map(([k,v,u])=>`<li><span>${esc(ING[k][L])}</span><b>${qty(v,u,r)} ${esc(t[u])}</b></li>`).join("")}</ul></section>
+  <section class="box"><h2>${esc(t.method)}</h2><ol class="method">${r.steps[L].map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></section></div>`;
+}
+function draw(){
+  const t=UI[S.lang], L=LANGS[S.lang], root=document.documentElement;
+  root.lang=L.lang; root.dir=L.dir;
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t[el.dataset.i18n]);
+  $("#q").placeholder=t.search; $("#q").setAttribute("aria-label",t.search);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===S.lang)));
+  const open=!!byId(S.id);
+  $("#home").hidden=open; $("#detail").hidden=!open;
+  if(open) drawDetail(); else drawHome();
+}
+function go(id){ const r=byId(id); S.id=r?id:null; if(r) S.serv=r.base; try{location.hash=r?id:"home";}catch(_){} draw(); window.scrollTo(0,0); }
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.lang){S.lang=b.dataset.lang; try{localStorage.setItem(KEY,S.lang)}catch(_){} draw();}
+  else if(b.dataset.fav){const id=b.dataset.fav,i=S.fav.indexOf(id); if(i<0) S.fav.push(id); else S.fav.splice(i,1); try{localStorage.setItem(FKEY,JSON.stringify(S.fav))}catch(_){} draw();}
+  else if(b.dataset.have){const k=b.dataset.have,i=S.have.indexOf(k); if(i<0) S.have.push(k); else S.have.splice(i,1); drawHome();}
+  else if(b.id==="clear"){S.have=[]; drawHome();}
+  else if(b.id==="rand"){go(R[Math.floor(Math.random()*R.length)].id);}
+  else if(b.dataset.cat){S.cat=b.dataset.cat; drawHome();}
+  else if(b.dataset.id){go(b.dataset.id);}
+  else if("home" in b.dataset){go(null);}
+  else if(b.id==="less"&&S.serv>1){S.serv--; drawDetail();}
+  else if(b.id==="more"&&S.serv<24){S.serv++; drawDetail();}
+});
+$("#q").addEventListener("input",e=>{S.q=e.target.value; drawGrid();});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1), id=byId(h)?h:null; if(id!==S.id){S.id=id; if(id) S.serv=byId(id).base; draw();}});
+try{const s=localStorage.getItem(KEY); if(s&&LANGS[s]) S.lang=s;}catch(_){}
+try{const f=JSON.parse(localStorage.getItem(FKEY)||"[]"); if(Array.isArray(f)) S.fav=f.filter(x=>byId(x));}catch(_){}
+const h0=location.hash.slice(1); if(byId(h0)){S.id=h0; S.serv=byId(h0).base;}
+draw();
+</script>
+</body>
+</html>
