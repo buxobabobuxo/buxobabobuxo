@@ -110,7 +110,7 @@ button,input{font:inherit;color:inherit}
 .pick h2{font-size:1.25rem;font-weight:800;margin-bottom:12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
 .tiles button{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;cursor:pointer;display:grid;justify-items:center;gap:4px;font-size:.8rem;line-height:1.3}
-.tiles button span:first-child{font-size:1.8rem;line-height:1.2}
+.tiles img{width:60px;height:60px;border-radius:50%;object-fit:cover}
 .tiles button[aria-pressed="true"]{border-color:var(--mint);background:var(--card);box-shadow:inset 0 0 0 2px var(--mint)}
 .pick details{margin-top:12px}
 .pickgo{margin-top:14px;text-align:center}
@@ -185,6 +185,28 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;paddi
 </style>
 <div class="wrap" id="detail" hidden></div>
 </main>
+<style>
+/* depth: raised cards and buttons, a floating plate, pointer tilt on hover devices */
+.cardr{box-shadow:0 2px 0 var(--line),0 12px 24px -10px rgba(40,20,10,.32);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease,box-shadow .18s ease}
+.cardr:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);box-shadow:0 2px 0 var(--line),0 26px 42px -14px rgba(40,20,10,.42)}
+.cardr:active{transform:perspective(900px) translateY(2px) scale(.985);box-shadow:0 1px 0 var(--line),0 4px 10px -6px rgba(40,20,10,.3)}
+.cardr .plate img{transition:transform .5s ease}
+.cardr:hover .plate img{transform:scale(1.06)}
+.cta,.cta2,.rand,.cats button,.langs button,.tiles button,.facts button,.fav{box-shadow:0 3px 0 rgba(0,0,0,.2),0 8px 14px -8px rgba(0,0,0,.35);transition:transform .1s ease,box-shadow .1s ease}
+.cta:active,.cta2:active,.rand:active,.cats button:active,.langs button:active,.tiles button:active,.facts button:active,.fav:active{transform:translateY(3px);box-shadow:0 0 0 rgba(0,0,0,.2)}
+.tiles button{background:linear-gradient(180deg,var(--card),var(--bg))}
+.tiles img{box-shadow:0 5px 10px -3px rgba(0,0,0,.35),0 0 0 3px var(--card)}
+.tiles button[aria-pressed="true"] img{box-shadow:0 5px 10px -3px rgba(0,0,0,.35),0 0 0 3px var(--mint)}
+.colls img{box-shadow:0 4px 0 var(--line),0 14px 20px -10px rgba(40,20,10,.45);transition:transform .15s ease}
+.colls button:active img{transform:translateY(3px)}
+.box,.pick,.menu{box-shadow:0 2px 0 var(--line),0 16px 28px -18px rgba(40,20,10,.35)}
+.nav{box-shadow:0 6px 12px -6px rgba(0,0,0,.45);position:relative;z-index:1}
+.logo img{filter:drop-shadow(0 2px 1px rgba(79,28,5,.22))}
+.feat .plate{box-shadow:0 34px 54px -14px rgba(0,0,0,.7),0 0 0 10px rgba(255,255,255,.07),0 0 0 11px rgba(0,0,0,.3);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:perspective(900px) rotateX(9deg) rotateY(-9deg) translateY(0)}50%{transform:perspective(900px) rotateX(4deg) rotateY(-3deg) translateY(-12px)}}
+.rhead .plate{box-shadow:0 26px 44px -18px rgba(40,20,10,.55);transform:perspective(900px) rotateY(-5deg) rotateX(2deg)}
+:root[dir="rtl"] .rhead .plate{transform:perspective(900px) rotateY(5deg) rotateX(2deg)}
+</style>
 <footer class="wrap"><span dir="ltr">Buxo Babo Buxo · 2026</span><span data-i18n="art">Wêne: Pexels</span></footer>
 
 <script src="recipes-1.js"></script>
@@ -315,7 +337,7 @@ Object.assign(UI.bad,{show:"خوارنان نیشان بدە",more:"پێدڤیێ
 Object.assign(UI.ckb,{show:"خواردنەکان پیشان بدە",more:"پێداویستییەکانی تر",quick:"لە 15 خولەکدا",veg:"بێ گۆشت",kurd:"کلاسیکە کوردییەکان",guest:"بۆ میوان"});
 Object.assign(UI.ar,{show:"اعرض الأكلات",more:"مكوّنات أخرى",quick:"في 15 دقيقة",veg:"بلا لحم",kurd:"كلاسيكيات كردية",guest:"للضيوف"});
 Object.assign(UI.en,{show:"Show recipes",more:"More ingredients",quick:"In 15 minutes",veg:"Meatless",kurd:"Kurdish classics",guest:"For guests"});
-const TILES=[["tomato","🍅"],["onion","🧅"],["gpepper","🫑"],["carrot","🥕"],["lettuce","🥬"],["potato","🥔"],["eggplant","🍆"],["cucumber","🥒"],["garlic","🧄"],["egg","🥚"],["chicken","🍗"],["meat","🥩"],["rice","🍚"],["cheese","🧀"],["milk","🥛"],["yogurt","🥣"],["flour","🌾"],["banana","🍌"]].filter(x=>ING[x[0]]);
+const TILES=["tomato","onion","gpepper","carrot","lettuce","potato","eggplant","cucumber","garlic","egg","chicken","meat","rice","cheese","milk","yogurt","banana"].filter(k=>ING[k]);
 const MEAT=["meat","beef","chicken","cwings","chbreast","steakm","fishw"];
 const KURD=["niskan","yaprax","savar","dew","biryani","tepsi","fasuli","nok","kifte","cay","dolmeis","bamya","kebab","mastsoup","dolmamix","friedegg"];
 const GUEST=["yaprax","biryani","baklava","kunefe","kebab","tepsi","dolmamix","choccake","roastpot","karni"];
@@ -334,7 +356,7 @@ function drawHome(){
   $("#feat").innerHTML=`<div><div class="tag">${esc(t.featured)} · ${esc(t[f.cat])}</div><h1>${esc(f.name[L])}</h1><p>${esc(f.desc[L])}</p><div class="meta"><span>${f.min} ${esc(t.min)}</span><span>${f.base} ${esc(t.serv)}</span><span>${esc(t[f.lvl])}</span></div><button type="button" class="cta" data-id="${f.id}">${esc(t.view)}</button></div>${plate(f)}`;
   $("#cats").innerHTML=["all","soup","main","salad","dough","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
   $("#colls").innerHTML=Object.keys(COLLS).map(k=>`<button type="button" data-col="${k}" aria-pressed="${S.col===k}"><img src="img/${COLLS[k][1]}.jpg" alt="" loading="lazy"><span>${esc(t[k])}</span></button>`).join("");
-  $("#tiles").innerHTML=TILES.map(([k,e])=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}"><span aria-hidden="true">${e}</span><span>${esc(ING[k][L])}</span></button>`).join("");
+  $("#tiles").innerHTML=TILES.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}"><img src="img/ing/${k}.jpg" width="160" height="160" alt="" loading="lazy"><span>${esc(ING[k][L])}</span></button>`).join("");
   $("#chips").innerHTML=PICK.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}">${esc(ING[k][L])}</button>`).join("")+(S.have.length?`<button type="button" class="clr" id="clear">× ${esc(t.clear)}</button>`:"");
   $("#menus").innerHTML=MENUS.map(([k,ids])=>`<section class="menu"><h3>${esc(t[k])}</h3>${ids.map(id=>{const r=byId(id);return `<button type="button" data-id="${id}"><img src="img/${id}.jpg" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`}).join("")}</section>`).join("");
   drawGrid();
@@ -388,6 +410,10 @@ $("#q").addEventListener("input",e=>{S.q=e.target.value; drawGrid();});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1), id=byId(h)?h:null; if(id!==S.id){S.id=id; if(id) S.serv=byId(id).base; draw();}});
 try{const s=localStorage.getItem(KEY); if(s&&LANGS[s]) S.lang=s;}catch(_){}
 try{const f=JSON.parse(localStorage.getItem(FKEY)||"[]"); if(Array.isArray(f)) S.fav=f.filter(x=>byId(x));}catch(_){}
+if(window.matchMedia&&matchMedia("(hover:hover)").matches){
+  document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".cardr"); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*8).toFixed(2)+"deg"); c.style.setProperty("--rx",((.5-(e.clientY-r.top)/r.height)*8).toFixed(2)+"deg");});
+  document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".cardr"); if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty("--rx"); c.style.removeProperty("--ry");}});
+}
 const h0=location.hash.slice(1); if(byId(h0)){S.id=h0; S.serv=byId(h0).base;}
 draw();
 </script>
