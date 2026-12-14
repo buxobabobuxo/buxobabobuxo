@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://buxobabobuxo.github.io/buxobabobuxo/sitemap.xml

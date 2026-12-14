@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>buxobabobuxo</title>
 <meta name="claude:search" content="buxobabobuxo is a Kurdish recipe website with soups, main dishes, breakfast and baking, cakes, desserts and drinks such as lentil soup, biryani, stuffed grape leaves, baklava and Kurdish tea. Visitors search, filter by category, save favourites, change the number of servings, browse collections such as Kurdish classics and meatless dishes, get a random pick for today, find recipes from the ingredients they have, browse set menus, and read every recipe in Kurmanji, Badini, Sorani, Arabic or English. A multilingual cookbook portal with a featured recipe, a photo card grid, and full recipe pages.">
+<meta name="description" content="100 Kurdish and regional home recipes with photos, in Kurmancî, Badînî, Soranî, Arabic and English.">
+<link rel="canonical" href="https://buxobabobuxo.github.io/buxobabobuxo/">
+<meta property="og:title" content="Buxo Babo Buxo">
+<meta property="og:description" content="100 Kurdish and regional home recipes with photos, in five languages.">
+<meta property="og:image" content="https://buxobabobuxo.github.io/buxobabobuxo/img/yaprax.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
@@ -207,7 +212,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;paddi
 .rhead .plate{box-shadow:0 26px 44px -18px rgba(40,20,10,.55);transform:perspective(900px) rotateY(-5deg) rotateX(2deg)}
 :root[dir="rtl"] .rhead .plate{transform:perspective(900px) rotateY(5deg) rotateX(2deg)}
 </style>
-<footer class="wrap"><span dir="ltr">Buxo Babo Buxo · 2026</span><span data-i18n="art">Wêne: Pexels</span></footer>
+<footer class="wrap"><span dir="ltr">Buxo Babo Buxo · 2026</span><nav id="langlinks" style="display:flex;flex-wrap:wrap;gap:6px 14px"><a href="ku/">Kurmancî</a><a href="bad/">بادینی</a><a href="ckb/">سۆرانی</a><a href="ar/">العربية</a><a href="en/">English</a></nav><span data-i18n="art">Wêne: Pexels</span></footer>
 
 <script src="recipes-1.js"></script>
 <script src="recipes-2.js"></script>
@@ -414,6 +419,7 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){
   document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".cardr"); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*8).toFixed(2)+"deg"); c.style.setProperty("--rx",((.5-(e.clientY-r.top)/r.height)*8).toFixed(2)+"deg");});
   document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".cardr"); if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty("--rx"); c.style.removeProperty("--ry");}});
 }
+if(/claude/.test(location.hostname)) document.getElementById("langlinks").hidden=true;
 const h0=location.hash.slice(1); if(byId(h0)){S.id=h0; S.serv=byId(h0).base;}
 draw();
 </script>
