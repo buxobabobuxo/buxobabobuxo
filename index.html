@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>buxobabobuxo</title>
-<meta name="claude:search" content="buxobabobuxo is a Kurdish recipe website with soups, main dishes, drinks, cakes and desserts such as lentil soup, stuffed grape leaves, orange cake and rice pudding. Visitors search, filter by category, save favourites, change the number of servings, get a random pick for today, find recipes from the ingredients they have, browse set menus, and read every recipe in Kurmanji, Badini, Sorani, Arabic or English. A multilingual cookbook portal with a featured recipe, a photo card grid, and full recipe pages.">
+<meta name="claude:search" content="buxobabobuxo is a Kurdish recipe website with soups, main dishes, breakfast and baking, cakes, desserts and drinks such as lentil soup, biryani, stuffed grape leaves, baklava and Kurdish tea. Visitors search, filter by category, save favourites, change the number of servings, get a random pick for today, find recipes from the ingredients they have, browse set menus, and read every recipe in Kurmanji, Badini, Sorani, Arabic or English. A multilingual cookbook portal with a featured recipe, a photo card grid, and full recipe pages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -154,6 +154,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;paddi
 </main>
 <footer class="wrap"><span dir="ltr">buxobabobuxo · 2026</span><span data-i18n="art">Wêne: Pexels</span></footer>
 
+<script src="recipes-1.js"></script>
 <script>
 const LANGS={kmr:{dir:"ltr",lang:"kmr"},bad:{dir:"rtl",lang:"kmr-Arab"},ckb:{dir:"rtl",lang:"ckb"},ar:{dir:"rtl",lang:"ar"},en:{dir:"ltr",lang:"en"}};
 const UI={
@@ -168,6 +169,7 @@ Object.assign(UI.bad,{today:"ئەڤرۆ چ چێکەم؟",pickTitle:"ل مال چ
 Object.assign(UI.ckb,{today:"ئەمڕۆ چی لێبنێم؟",pickTitle:"لە ماڵەوە چیت هەیە؟",clear:"پاکی بکەرەوە",menus:"مێنو",m1:"نانی ئێوارەی زستان",m2:"سفرەی میوان",m3:"کاتی چا",prep:"ئامادەکردن",cook:"لێنان"});
 Object.assign(UI.ar,{today:"ماذا أطبخ اليوم؟",pickTitle:"ماذا يوجد في مطبخك؟",clear:"مسح",menus:"قوائم الطعام",m1:"عشاء شتوي",m2:"سفرة الضيوف",m3:"وقت الشاي",prep:"التحضير",cook:"الطهي"});
 Object.assign(UI.en,{today:"What should I cook today?",pickTitle:"What's in your kitchen?",clear:"Clear",menus:"Menus",m1:"Winter dinner",m2:"Guest table",m3:"Tea time",prep:"Prep",cook:"Cook"});
+UI.kmr.dough="Taştê û hevîr"; UI.bad.dough="تێشت و هەڤیر"; UI.ckb.dough="نانی بەیانی و هەویر"; UI.ar.dough="فطور ومعجنات"; UI.en.dough="Breakfast & baking";
 const ING={
  lentil:{kmr:"Nîskên sor",bad:"نیسکێن سۆر",ckb:"نیسکی سوور",ar:"عدس أحمر",en:"Red lentils"},
  onion:{kmr:"Pîvaz",bad:"پیڤاز",ckb:"پیاز",ar:"بصل",en:"Onion"},
@@ -265,16 +267,17 @@ const R=[
    ar:["اخفق اللبن حتى يصبح ناعماً.","أضف الماء البارد والملح واخفق حتى تظهر الرغوة.","قدّمه بارداً مع النعناع المجفف."],
    en:["Whisk the yogurt until smooth.","Add the cold water and salt. Whisk until foamy.","Serve cold with dried mint on top."]}}
 ];
-const PREP={cake:15,niskan:10,yaprax:30,sutlac:5,savar:5,helva:5,cookie:20,dew:5}; R.forEach(r=>r.prep=PREP[r.id]);
+(window.BATCHES||[]).forEach(b=>{Object.assign(ING,b.ING);R.push(...b.R);});
+const PREP={cake:15,niskan:10,yaprax:30,sutlac:5,savar:5,helva:5,cookie:20,dew:5}; R.forEach(r=>{if(r.prep==null)r.prep=PREP[r.id]});
 const PANTRY=["water","hot","cold","salt"];
-const need=r=>r.ing.map(i=>i[0]).filter(k=>!PANTRY.includes(k));
+const need=r=>r.ing.map(i=>i[0]).filter(k=>!PANTRY.includes(k)&&!k.startsWith("x_"));
 const PICK=[...new Set(R.flatMap(need))];
 const MENUS=[["m1",["niskan","savar","sutlac"]],["m2",["yaprax","dew","cake"]],["m3",["cookie","helva","cake"]]];
 const KEY="kurdhd-recipes-lang", FKEY="kurdhd-recipes-fav";
 const S={lang:"kmr",cat:"all",q:"",id:null,serv:4,fav:[],have:[]};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const plate=r=>`<div class="plate"><img src="img/${r.id}.jpg" width="1000" height="750" alt="${esc(r.name[S.lang])}"></div>`;
+const plate=r=>`<div class="plate"><img src="img/${r.id}.jpg" width="1000" height="750" loading="lazy" alt="${esc(r.name[S.lang])}"></div>`;
 const byId=id=>R.find(r=>r.id===id);
 function qty(v,u,r){v=v*S.serv/r.base;
   if(u==="g"||u==="ml") return String(v>=50?Math.round(v/5)*5:Math.max(1,Math.round(v)));
@@ -282,7 +285,7 @@ function qty(v,u,r){v=v*S.serv/r.base;
 function drawHome(){
   const t=UI[S.lang], L=S.lang, f=R[0];
   $("#feat").innerHTML=`<div><div class="tag">${esc(t.featured)} · ${esc(t[f.cat])}</div><h1>${esc(f.name[L])}</h1><p>${esc(f.desc[L])}</p><div class="meta"><span>${f.min} ${esc(t.min)}</span><span>${f.base} ${esc(t.serv)}</span><span>${esc(t[f.lvl])}</span></div><button type="button" class="cta" data-id="${f.id}">${esc(t.view)}</button></div>${plate(f)}`;
-  $("#cats").innerHTML=["all","soup","main","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
+  $("#cats").innerHTML=["all","soup","main","dough","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
   $("#chips").innerHTML=PICK.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}">${esc(ING[k][L])}</button>`).join("")+(S.have.length?`<button type="button" class="clr" id="clear">× ${esc(t.clear)}</button>`:"");
   $("#menus").innerHTML=MENUS.map(([k,ids])=>`<section class="menu"><h3>${esc(t[k])}</h3>${ids.map(id=>{const r=byId(id);return `<button type="button" data-id="${id}"><img src="img/${id}.jpg" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`}).join("")}</section>`).join("");
   drawGrid();
