@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>buxobabobuxo</title>
-<meta name="claude:search" content="buxobabobuxo is a Kurdish recipe website with soups, main dishes, breakfast and baking, cakes, desserts and drinks such as lentil soup, biryani, stuffed grape leaves, baklava and Kurdish tea. Visitors search, filter by category, save favourites, change the number of servings, get a random pick for today, find recipes from the ingredients they have, browse set menus, and read every recipe in Kurmanji, Badini, Sorani, Arabic or English. A multilingual cookbook portal with a featured recipe, a photo card grid, and full recipe pages.">
+<meta name="claude:search" content="buxobabobuxo is a Kurdish recipe website with soups, main dishes, breakfast and baking, cakes, desserts and drinks such as lentil soup, biryani, stuffed grape leaves, baklava and Kurdish tea. Visitors search, filter by category, save favourites, change the number of servings, browse collections such as Kurdish classics and meatless dishes, get a random pick for today, find recipes from the ingredients they have, browse set menus, and read every recipe in Kurmanji, Badini, Sorani, Arabic or English. A multilingual cookbook portal with a featured recipe, a photo card grid, and full recipe pages.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
@@ -50,6 +50,20 @@ button,input{font:inherit;color:inherit}
     </div>
   </div>
 </header>
+<style>
+.nav{background:#4f1c05}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto}
+.nav button{background:none;border:0;color:#fbf1e7;padding:12px 14px;font-weight:600;font-size:.92rem;white-space:nowrap;cursor:pointer}
+.nav button:hover{background:#6c2a10}
+.nav button:focus-visible{outline-offset:-3px}
+</style>
+<nav class="nav"><div class="wrap">
+  <button type="button" data-nav="gridhead" data-i18n="recipes">Xwarin</button>
+  <button type="button" data-nav="menushead" data-i18n="menus">Menû</button>
+  <button type="button" data-nav="rand" data-i18n="today">Îro çi çêkim?</button>
+  <button type="button" data-nav="pick" data-i18n="pickTitle">Li malê çi heye?</button>
+  <button type="button" data-nav="fav" data-i18n="fav">Tomarkirî</button>
+</div></nav>
 
 <style>
 .feat{background:var(--table);color:var(--ontable);padding-block:clamp(20px,4vw,44px) clamp(32px,6vw,64px)}
@@ -92,7 +106,22 @@ button,input{font:inherit;color:inherit}
 .fav[aria-pressed="true"]{background:#f0a13c;color:#241d22}
 .empty{color:var(--mute);padding:8px 0 24px}
 .rand{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 18px;font-weight:600;cursor:pointer}
-.pick{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:10px}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;scroll-margin-top:12px}
+.pick h2{font-size:1.25rem;font-weight:800;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.tiles button{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;cursor:pointer;display:grid;justify-items:center;gap:4px;font-size:.8rem;line-height:1.3}
+.tiles button span:first-child{font-size:1.8rem;line-height:1.2}
+.tiles button[aria-pressed="true"]{border-color:var(--mint);background:var(--card);box-shadow:inset 0 0 0 2px var(--mint)}
+.pick details{margin-top:12px}
+.pickgo{margin-top:14px;text-align:center}
+.cta2{background:var(--sumac);color:var(--bg);border:0;border-radius:999px;padding:12px 26px;font-weight:600;cursor:pointer}
+.cta2:disabled{opacity:.45;cursor:default}
+.colls{display:flex;gap:18px;overflow-x:auto;padding-block:24px 2px}
+.colls button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:8px;min-width:96px;text-align:center;font-size:.88rem;font-weight:600}
+.colls img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
+.colls button[aria-pressed="true"] img{border-color:var(--sumac)}
+.colls button:focus-visible img{outline:2px solid var(--gold);outline-offset:2px}
+.head{scroll-margin-top:12px}
 .pick summary{cursor:pointer;font-weight:600}
 .pick .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .pick .chips button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:.88rem}
@@ -107,16 +136,19 @@ button,input{font:inherit;color:inherit}
 .menu img{width:56px;height:42px;object-fit:cover;border-radius:8px;flex:none}
 </style>
 <div class="wrap">
+  <div class="colls" id="colls" role="group"></div>
   <div class="tools">
     <input id="q" type="search" placeholder="Li xwarinan bigere" autocomplete="off">
     <button type="button" class="rand" id="rand" data-i18n="today">Îro çi çêkim?</button>
     <div class="cats" id="cats" role="group"></div>
   </div>
-  <details class="pick"><summary data-i18n="pickTitle">Li malê çi heye?</summary><div class="chips" id="chips"></div></details>
-  <div class="head"><h2 data-i18n="recipes">Xwarin</h2><small id="count"></small></div>
+  <section class="pick" id="pick"><h2 data-i18n="pickTitle">Li malê çi heye?</h2><div class="tiles" id="tiles"></div>
+    <details><summary data-i18n="more">Pêdiviyên din</summary><div class="chips" id="chips"></div></details>
+    <div class="pickgo"><button type="button" class="cta2" id="show" disabled></button></div></section>
+  <div class="head" id="gridhead"><h2 data-i18n="recipes">Xwarin</h2><small id="count"></small></div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden></p>
-  <div class="head"><h2 data-i18n="menus">Menû</h2></div>
+  <div class="head" id="menushead"><h2 data-i18n="menus">Menû</h2></div>
   <div class="menus" id="menus"></div>
 </div>
 </div>
@@ -158,6 +190,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;paddi
 <script src="recipes-1.js"></script>
 <script src="recipes-2.js"></script>
 <script src="recipes-3.js"></script>
+<script src="recipes-4.js"></script>
 <script>
 const LANGS={kmr:{dir:"ltr",lang:"kmr"},bad:{dir:"rtl",lang:"kmr-Arab"},ckb:{dir:"rtl",lang:"ckb"},ar:{dir:"rtl",lang:"ar"},en:{dir:"ltr",lang:"en"}};
 const UI={
@@ -277,8 +310,18 @@ const PANTRY=["water","hot","cold","salt"];
 const need=r=>r.ing.map(i=>i[0]).filter(k=>!PANTRY.includes(k)&&!k.startsWith("x_"));
 const PICK=[...new Set(R.flatMap(need))];
 const MENUS=[["m1",["niskan","savar","sutlac"]],["m2",["yaprax","dew","cake"]],["m3",["cookie","helva","cake"]]];
+Object.assign(UI.kmr,{show:"Tarîfan nîşan bide",more:"Pêdiviyên din",quick:"Di 15 deqîqeyan de",veg:"Bê goşt",kurd:"Klasîkên kurdî",guest:"Ji bo mêvanan"});
+Object.assign(UI.bad,{show:"خوارنان نیشان بدە",more:"پێدڤیێن دی",quick:"د 15 خولەکان دا",veg:"بێ گۆشت",kurd:"کلاسیکێن کوردی",guest:"بۆ مێڤانان"});
+Object.assign(UI.ckb,{show:"خواردنەکان پیشان بدە",more:"پێداویستییەکانی تر",quick:"لە 15 خولەکدا",veg:"بێ گۆشت",kurd:"کلاسیکە کوردییەکان",guest:"بۆ میوان"});
+Object.assign(UI.ar,{show:"اعرض الأكلات",more:"مكوّنات أخرى",quick:"في 15 دقيقة",veg:"بلا لحم",kurd:"كلاسيكيات كردية",guest:"للضيوف"});
+Object.assign(UI.en,{show:"Show recipes",more:"More ingredients",quick:"In 15 minutes",veg:"Meatless",kurd:"Kurdish classics",guest:"For guests"});
+const TILES=[["tomato","🍅"],["onion","🧅"],["gpepper","🫑"],["carrot","🥕"],["lettuce","🥬"],["potato","🥔"],["eggplant","🍆"],["cucumber","🥒"],["garlic","🧄"],["egg","🥚"],["chicken","🍗"],["meat","🥩"],["rice","🍚"],["cheese","🧀"],["milk","🥛"],["yogurt","🥣"],["flour","🌾"],["banana","🍌"]].filter(x=>ING[x[0]]);
+const MEAT=["meat","beef","chicken","cwings","chbreast","steakm","fishw"];
+const KURD=["niskan","yaprax","savar","dew","biryani","tepsi","fasuli","nok","kifte","cay","dolmeis","bamya","kebab","mastsoup","dolmamix","friedegg"];
+const GUEST=["yaprax","biryani","baklava","kunefe","kebab","tepsi","dolmamix","choccake","roastpot","karni"];
+const COLLS={quick:[r=>r.min<=15,"friedegg"],veg:[r=>["soup","main","salad","dough"].includes(r.cat)&&!r.ing.some(i=>MEAT.includes(i[0])),"falafel"],kurd:[r=>KURD.includes(r.id),"yaprax"],guest:[r=>GUEST.includes(r.id),"baklava"]};
 const KEY="kurdhd-recipes-lang", FKEY="kurdhd-recipes-fav";
-const S={lang:"kmr",cat:"all",q:"",id:null,serv:4,fav:[],have:[]};
+const S={lang:"kmr",cat:"all",q:"",id:null,serv:4,fav:[],have:[],col:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const plate=r=>`<div class="plate"><img src="img/${r.id}.jpg" width="1000" height="750" loading="lazy" alt="${esc(r.name[S.lang])}"></div>`;
@@ -290,16 +333,19 @@ function drawHome(){
   const t=UI[S.lang], L=S.lang, f=R[0];
   $("#feat").innerHTML=`<div><div class="tag">${esc(t.featured)} · ${esc(t[f.cat])}</div><h1>${esc(f.name[L])}</h1><p>${esc(f.desc[L])}</p><div class="meta"><span>${f.min} ${esc(t.min)}</span><span>${f.base} ${esc(t.serv)}</span><span>${esc(t[f.lvl])}</span></div><button type="button" class="cta" data-id="${f.id}">${esc(t.view)}</button></div>${plate(f)}`;
   $("#cats").innerHTML=["all","soup","main","salad","dough","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
+  $("#colls").innerHTML=Object.keys(COLLS).map(k=>`<button type="button" data-col="${k}" aria-pressed="${S.col===k}"><img src="img/${COLLS[k][1]}.jpg" alt="" loading="lazy"><span>${esc(t[k])}</span></button>`).join("");
+  $("#tiles").innerHTML=TILES.map(([k,e])=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}"><span aria-hidden="true">${e}</span><span>${esc(ING[k][L])}</span></button>`).join("");
   $("#chips").innerHTML=PICK.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}">${esc(ING[k][L])}</button>`).join("")+(S.have.length?`<button type="button" class="clr" id="clear">× ${esc(t.clear)}</button>`:"");
   $("#menus").innerHTML=MENUS.map(([k,ids])=>`<section class="menu"><h3>${esc(t[k])}</h3>${ids.map(id=>{const r=byId(id);return `<button type="button" data-id="${id}"><img src="img/${id}.jpg" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`}).join("")}</section>`).join("");
   drawGrid();
 }
 function drawGrid(){
   const t=UI[S.lang], L=S.lang, q=S.q.trim().toLowerCase();
-  let rows=R.filter(r=>(S.cat==="all"||(S.cat==="fav"?S.fav.includes(r.id):r.cat===S.cat))&&(!q||Object.values(r.name).concat(r.desc[L]).join(" ").toLowerCase().includes(q)));
+  let rows=R.filter(r=>(S.cat==="all"||(S.cat==="fav"?S.fav.includes(r.id):r.cat===S.cat))&&(!S.col||COLLS[S.col][0](r))&&(!q||Object.values(r.name).concat(r.desc[L]).join(" ").toLowerCase().includes(q)));
   const hit=r=>need(r).filter(k=>S.have.includes(k)).length;
   if(S.have.length) rows=rows.filter(r=>hit(r)>0).sort((a,b)=>hit(b)/need(b).length-hit(a)/need(a).length);
   $("#grid").innerHTML=rows.map(r=>`<article class="cardr">${S.have.length?`<span class="match">✓ ${hit(r)} / ${need(r).length}</span>`:""}<button type="button" class="open" data-id="${r.id}">${plate(r)}<span class="txt"><span class="c">${esc(t[r.cat])}</span><h3>${esc(r.name[L])}</h3><span class="d">${esc(r.desc[L])}</span><span class="m"><span>${r.min} ${esc(t.min)}</span><span>${r.base} ${esc(t.serv)}</span><span>${esc(t[r.lvl])}</span></span></span></button><button type="button" class="fav" data-fav="${r.id}" aria-pressed="${S.fav.includes(r.id)}" aria-label="${esc(t.save)}">♥</button></article>`).join("");
+  $("#show").textContent=t.show+(S.have.length?" ("+rows.length+")":""); $("#show").disabled=!S.have.length;
   $("#count").textContent=rows.length+" / "+R.length;
   $("#empty").hidden=rows.length>0; $("#empty").textContent=t.none;
 }
@@ -327,6 +373,9 @@ document.addEventListener("click",e=>{
   if(b.dataset.lang){S.lang=b.dataset.lang; try{localStorage.setItem(KEY,S.lang)}catch(_){} draw();}
   else if(b.dataset.fav){const id=b.dataset.fav,i=S.fav.indexOf(id); if(i<0) S.fav.push(id); else S.fav.splice(i,1); try{localStorage.setItem(FKEY,JSON.stringify(S.fav))}catch(_){} draw();}
   else if(b.dataset.have){const k=b.dataset.have,i=S.have.indexOf(k); if(i<0) S.have.push(k); else S.have.splice(i,1); drawHome();}
+  else if(b.dataset.col){S.col=S.col===b.dataset.col?null:b.dataset.col; drawHome();}
+  else if(b.id==="show"){$("#gridhead").scrollIntoView({behavior:"smooth"});}
+  else if(b.dataset.nav){const n=b.dataset.nav; if(n==="rand"){go(R[Math.floor(Math.random()*R.length)].id); return;} if(S.id) go(null); if(n==="fav"){S.cat="fav"; drawHome();} const el=document.getElementById(n==="fav"?"gridhead":n); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"});}
   else if(b.id==="clear"){S.have=[]; drawHome();}
   else if(b.id==="rand"){go(R[Math.floor(Math.random()*R.length)].id);}
   else if(b.dataset.cat){S.cat=b.dataset.cat; drawHome();}
