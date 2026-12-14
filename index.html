@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>buxobabobuxo</title>
 <meta name="claude:search" content="buxobabobuxo is a Kurdish recipe website with soups, main dishes, breakfast and baking, cakes, desserts and drinks such as lentil soup, biryani, stuffed grape leaves, baklava and Kurdish tea. Visitors search, filter by category, save favourites, change the number of servings, get a random pick for today, find recipes from the ingredients they have, browse set menus, and read every recipe in Kurmanji, Badini, Sorani, Arabic or English. A multilingual cookbook portal with a featured recipe, a photo card grid, and full recipe pages.">
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -29,17 +30,17 @@ button,input{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{background:var(--table);color:var(--ontable)}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-block:14px}
-.logo{font-family:"Fraunces",serif;font-weight:800;font-size:1.5rem;direction:ltr;letter-spacing:-.02em;background:none;border:0;color:inherit;cursor:pointer;padding:0}
-.logo b{color:#f0a13c}
+.top{background:#fbf1e7;color:#4f1c05;border-bottom:1px solid #ecd9c8}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-block:10px}
+.logo{background:none;border:0;cursor:pointer;padding:0;display:block;border-radius:6px}
+.logo img{display:block;height:clamp(50px,9vw,66px);width:auto}
 .langs{display:flex;flex-wrap:wrap;gap:6px}
-.langs button{font:600 .85rem/1 "Vazirmatn","Bricolage Grotesque",sans-serif;background:transparent;border:1px solid #5a4d55;border-radius:999px;padding:8px 12px;cursor:pointer}
-.langs button[aria-pressed="true"]{background:var(--ontable);color:#241d22;border-color:var(--ontable)}
+.langs button{font:600 .85rem/1 "Vazirmatn","Bricolage Grotesque",sans-serif;background:transparent;border:1px solid #dcc5b3;border-radius:999px;padding:8px 12px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#4f1c05;color:#fbf1e7;border-color:#4f1c05}
 </style>
 <header class="top">
   <div class="wrap bar">
-    <button type="button" class="logo" data-home aria-label="buxobabobuxo">buxo<b>babo</b>buxo</button>
+    <button type="button" class="logo" data-home aria-label="Buxo Babo Buxo"><img src="img/logo.png" width="671" height="214" alt="Buxo Babo Buxo"></button>
     <div class="langs" role="group" aria-label="Ziman / زمان / Language">
       <button type="button" data-lang="kmr" aria-pressed="true">Kurmancî</button>
       <button type="button" data-lang="bad" aria-pressed="false">بادینی</button>
@@ -152,7 +153,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;paddi
 </style>
 <div class="wrap" id="detail" hidden></div>
 </main>
-<footer class="wrap"><span dir="ltr">buxobabobuxo · 2026</span><span data-i18n="art">Wêne: Pexels</span></footer>
+<footer class="wrap"><span dir="ltr">Buxo Babo Buxo · 2026</span><span data-i18n="art">Wêne: Pexels</span></footer>
 
 <script src="recipes-1.js"></script>
 <script>
