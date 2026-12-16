@@ -105,8 +105,8 @@ nav.nav .wrap{overflow:visible;gap:2px}nav.nav button{flex:1;min-width:0;white-s
 .catd{flex:1 1 100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.catd h3{margin:0;font-family:var(--body);font-size:.95rem;font-weight:600}.catd #cats{margin-top:10px}.catd small{color:var(--mint)}
 #home>.wrap>#pick{margin-top:20px}
 .pgd{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}.pgd h3{margin:0;font-family:var(--body);font-size:.95rem;font-weight:600}.pgd small{color:var(--mint)}.pgd .trow{margin-top:12px}.pgd .gch{margin-top:10px}.pgd .trow:empty{display:none}
-.collrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:start}
-@media (min-width:900px){.collrow{grid-template-columns:190px minmax(0,1fr);gap:26px}.collrow .qday{margin-top:58px;position:sticky;top:14px}}
+.collrow{position:relative;display:block}.collrow .qday{display:block;margin:20px 0 6px}
+@media (min-width:1500px){.collrow .qday{position:absolute;top:58px;inset-inline-start:calc((100% - 100vw) / 2 + 14px);width:172px;margin:0;z-index:1}}
 /* a small ruled notebook page in the site's own colours */
 .qday{position:relative;justify-self:start;width:100%;max-width:210px;margin:20px 0 0;padding:14px 12px 10px 30px;padding-inline:30px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px 12px 12px 6px;
   background-image:linear-gradient(90deg,transparent 21px,var(--sumac) 21px,var(--sumac) 22px,transparent 22px),repeating-linear-gradient(180deg,transparent 0 21px,var(--line) 21px 22px);background-position:0 0,0 12px;
