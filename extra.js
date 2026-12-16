@@ -113,11 +113,14 @@ function footer(){
 /* hook the app's render functions */
 const _dd=drawDetail, _dh=drawHome, _dr=draw;
 drawDetail=function(){ _dd(); decorate(); };
-drawHome=function(){ _dh(); drawPlan(); drawShop(); };
+drawHome=function(){ _dh(); drawPlan(); drawShop(); const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
+const pickOpen=on=>{ const b=document.getElementById("picktog"), d=document.getElementById("pickbody"); if(!b||!d) return; if(on==null) on=d.hidden; d.hidden=!on; b.setAttribute("aria-expanded",String(on)); };
 draw=function(){ _dr(); footer(); };
 
 const jump=id=>{ const el=document.getElementById(id); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"}); };
 document.addEventListener("click",e=>{
+  if(e.target.closest("#picktog")){ pickOpen(); return; }
+  if(e.target.closest('[data-nav="pick"]')){ pickOpen(true); return; }
   const b=e.target.closest("[data-x]"); if(!b) return; const x=b.dataset.x;
   if(x==="goto"){ if(S.id) go(null); setTimeout(()=>jump(b.dataset.t),30); }
   else if(x==="shop"){ const id=b.dataset.xid, i=shop.findIndex(s=>s.id===id); if(i<0) shop.push({id,serv:S.serv}); else shop.splice(i,1); save(SKEY,shop); drawDetail(); }
