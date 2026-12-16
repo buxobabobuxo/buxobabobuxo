@@ -60,7 +60,7 @@ const fmt=(v,u)=>{ if(u==="g"||u==="ml") return String(v>=50?Math.round(v/5)*5:M
 
 /* ---- sections on the home page ---- */
 const style=document.createElement("style");
-style.textContent=`.xsec{margin-top:26px}.xsec h2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+style.textContent=`.xsec{margin-top:26px}.xsum{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none}.xsum::-webkit-details-marker{display:none}.xsum h2{margin:0}.xsum small{font-family:var(--body);font-size:.85rem;color:var(--mint);margin-inline-start:8px}.xsum i{font-style:normal;color:var(--mute);transition:transform .2s}details[open]>.xsum i{transform:rotate(180deg)}details[open]>.xsum{margin-bottom:4px}.xsec h2{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .nut{margin-top:22px}.nutg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.nutg div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px;display:grid}.nutg b{font-size:1.05rem;color:var(--sumac);font-variant-numeric:tabular-nums}.nutg span{font-size:.78rem;color:var(--mute)}
 .xbtn{font:600 .9rem/1.2 var(--body);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;text-decoration:none;display:inline-block}
 .xbtn.on{background:var(--mint);border-color:var(--mint);color:var(--bg)}.xbtn.go{background:var(--sumac);border-color:var(--sumac);color:var(--bg)}.xbtn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
@@ -73,7 +73,7 @@ style.textContent=`.xsec{margin-top:26px}.xsec h2{display:flex;justify-content:s
 @media print{.nav,.xrow,.xbtn{display:none!important}}`;
 document.head.appendChild(style);
 const wrap=document.querySelector("#home>.wrap");
-if(wrap){ wrap.insertAdjacentHTML("beforeend",`<section class="pick xsec" id="plan"></section><section class="pick xsec" id="shop"></section>`); }
+if(wrap){ wrap.insertAdjacentHTML("beforeend",`<details class="pick xsec" id="plan"></details><section class="pick xsec" id="shop"></section>`); }
 const navw=document.querySelector(".nav .wrap");
 if(navw){ navw.insertAdjacentHTML("beforeend",`<button type="button" data-x="goto" data-t="plan" data-i18n="plan"></button><button type="button" data-x="goto" data-t="shop" data-i18n="shop"></button>`); }
 const foot=document.querySelector("footer");
@@ -96,7 +96,8 @@ function drawShop(){
 const MAINS=()=>R.filter(r=>r.cat==="main");
 function drawPlan(){
   const el=document.getElementById("plan"); if(!el) return; const t=UI[S.lang], L=S.lang, any=plan.some(Boolean);
-  el.innerHTML=`<h2>${esc(t.plan)}</h2><div class="planl">${plan.map((id,i)=>{const r=id&&byId(id); return `<div><span class="d">${esc(t.days[i])}</span>${r?`<button type="button" class="r" data-id="${r.id}"><img src="img/s/${r.id}.webp" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`:`<span class="r"></span>`}<button type="button" class="i" data-x="swap" data-i="${i}" aria-label="${esc(t.days[i])}: ${esc(t.today)}">${r?"↻":"+"}</button>${r?`<button type="button" class="i" data-x="unplan" data-i="${i}" aria-label="${esc(t.days[i])}: ${esc(t.clear)}">×</button>`:""}</div>`;}).join("")}</div>
+  const n=plan.filter(Boolean).length;
+  el.innerHTML=`<summary class="xsum"><h2>${esc(t.plan)}${n?`<small>(${n})</small>`:""}</h2><i aria-hidden="true">▾</i></summary><div class="planl">${plan.map((id,i)=>{const r=id&&byId(id); return `<div><span class="d">${esc(t.days[i])}</span>${r?`<button type="button" class="r" data-id="${r.id}"><img src="img/s/${r.id}.webp" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`:`<span class="r"></span>`}<button type="button" class="i" data-x="swap" data-i="${i}" aria-label="${esc(t.days[i])}: ${esc(t.today)}">${r?"↻":"+"}</button>${r?`<button type="button" class="i" data-x="unplan" data-i="${i}" aria-label="${esc(t.days[i])}: ${esc(t.clear)}">×</button>`:""}</div>`;}).join("")}</div>
   <div class="xrow"><button type="button" class="xbtn go" data-x="fill">${esc(t.fill)}</button>${any?`<button type="button" class="xbtn" data-x="planshop">${esc(t.planShop)}</button><button type="button" class="xbtn" data-x="planclear">× ${esc(t.clear)}</button>`:""}</div>`;
 }
 function decorate(){
@@ -116,7 +117,7 @@ drawDetail=function(){ _dd(); decorate(); };
 drawHome=function(){ _dh(); drawPlan(); drawShop(); const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
 draw=function(){ _dr(); footer(); };
 
-const jump=id=>{ const el=document.getElementById(id); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"}); };
+const jump=id=>{ const el=document.getElementById(id); if(el&&el.tagName==="DETAILS") el.open=true; if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"}); };
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-x]"); if(!b) return; const x=b.dataset.x;
   if(x==="goto"){ if(S.id) go(null); setTimeout(()=>jump(b.dataset.t),30); }
