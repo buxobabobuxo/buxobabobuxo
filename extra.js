@@ -112,7 +112,7 @@ nav.nav .wrap{overflow:visible;gap:2px}nav.nav button{flex:1;min-width:0;white-s
 .qday::before{content:"";position:absolute;top:-9px;inset-inline-start:50%;width:74px;height:20px;margin-inline-start:-37px;background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-3deg)}
 .qday h2{font-family:var(--body);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8f1e40;margin:0 0 6px}
 .qday blockquote{margin:0;font-family:var(--display);font-size:1.02rem;line-height:1.5;font-weight:500;font-style:italic}.qday blockquote[lang="ar"]{font-family:"Vazirmatn",Tahoma,sans-serif;font-style:normal;font-size:1.1rem;line-height:1.8}
-.qday .qm{margin:8px 0 0;font-size:.82rem;line-height:1.45}.qday .qm b{color:#8f1e40;font-weight:600}.qday .qs2{margin:6px 0 0;font-size:.74rem;opacity:.8;text-align:end}
+.qday .qm{margin:8px 0 0;font-size:.82rem;line-height:1.45}.qday .qm b{color:#8f1e40;font-weight:600}.qday .qs2{margin:8px 0 0;padding-top:6px;border-top:1px dashed rgba(58,44,18,.35);font-size:.78rem}.qday .qs2 b{color:#8f1e40;font-weight:600}.qday .qm span{font-style:italic}.qday .qm span[lang="ar"]{font-style:normal;font-family:"Vazirmatn",Tahoma,sans-serif;font-size:.95rem}
 @media (min-width:900px){.qday{margin:0;align-self:center}}
 .tipday{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:10px;font-size:.95rem}.tipday b{color:var(--sumac)}
 #xs{flex:none;font:600 .88rem/1 var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
@@ -234,8 +234,9 @@ function drawTiles(){
 /* words of the day: the original text, who said it, and its meaning in the page language */
 function drawQuote(){
   const el=document.getElementById("qday"), Q=window.QUOTES, X=window.QSRC; if(!el||!Q||!X) return; const L=S.lang, x=X[L]||X.en, q=Q[DAY%Q.length];
-  const src=q.k==="q"?x.q+" "+q.ref:q.k==="g"?x.g:x[q.by], same=q.ol===L, rtl=q.ol==="ar";
-  el.innerHTML=`<h2>${esc(x.title)}</h2><blockquote lang="${q.ol}" dir="${rtl?"rtl":"ltr"}">${esc(q.o).replace(/\n/g,"<br>")}</blockquote>${same||!q.m[L]?"":`<p class="qm"><b>${esc(x.mean)}:</b> ${esc(q.m[L])}</p>`}<p class="qs2">— <span dir="auto">${esc(src)}</span></p>`;
+  const rf=(q.ref||"").split(":"), src=q.k==="q"?x.q.replace("{s}",rf[0]).replace("{a}",rf[1]):q.k==="g"?x.g:x[q.by], same=q.ol===L||!q.m[L], odir=q.ol==="ar"?"rtl":"ltr", br=s=>esc(s).replace(/\n/g,"<br>");
+  /* main text in the page language; the original underneath when it is another language; always who it belongs to */
+  el.innerHTML=`<h2>${esc(x.title)}</h2>`+(same?`<blockquote lang="${q.ol}" dir="${odir}">${br(q.o)}</blockquote>`:`<blockquote>${esc(q.m[L])}</blockquote><p class="qm"><b>${esc(x.orig)}:</b> <span lang="${q.ol}" dir="${odir}">${br(q.o)}</span></p>`)+`<p class="qs2"><b>${esc(x.by)}:</b> <span dir="auto">${esc(src)}</span></p>`;
 }
 drawHome=function(){ _dh(); drawTiles(); drawColls(); drawQuote(); drawPlan(); drawShop(); const td=document.getElementById("tipday"); if(td) td.innerHTML=`<b>${esc(UI[S.lang].tipDay)}:</b> ${esc(window.dailyTip(S.lang))}`; const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
 draw=function(){ _dr(); footer(); if(window.BBBui) BBBui(); };
