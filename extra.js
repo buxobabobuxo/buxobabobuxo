@@ -34,10 +34,12 @@ Object.keys(XS).forEach(l=>{ if(UI[l]) Object.assign(UI[l],XS[l]); });
 const DIR=l=>l==="kmr"?"ku":l;
 
 /* ---- seasonal collections ---- */
-const SETS={ramadan:["niskan","chsoup","dew","yaprax","biryani","kifte","fattoush","hummus","dateball","kunefe","mahalabi","sutlac","lemonade"],
-  newroz:["yaprax","dolmamix","dolmeis","biryani","kebab","shish","salad","tabule","cay","baklava"],
-  eid:["baklava","kunefe","cookie","revani","helva","cake","choccake","ccookie","donut","cheesecake"],
-  winter:["fasuli","nok","stew","bamya","hotchoc","cay","helva"]};
+KURD.push("klecha","dajaj","samoon","kubbahamuz","kubbahalab","kubbamosul","favastew");
+GUEST.push("dajaj","kubbahalab","kubbamosul","kubbahamuz","klecha");
+const SETS={ramadan:["kubbahamuz","dajaj","kubbahalab","niskan","chsoup","dew","yaprax","biryani","kifte","fattoush","hummus","dateball","kunefe","mahalabi","sutlac","lemonade"],
+  newroz:["klecha","dajaj","kubbamosul","yaprax","dolmamix","dolmeis","biryani","kebab","shish","salad","tabule","cay","baklava"],
+  eid:["klecha","baklava","kunefe","cookie","revani","helva","cake","choccake","ccookie","donut","cheesecake"],
+  winter:["casserole","favastew","fasuli","nok","stew","bamya","hotchoc","cay","helva"]};
 COLLS.ramadan=[r=>SETS.ramadan.includes(r.id),"dateball"];
 COLLS.newroz=[r=>SETS.newroz.includes(r.id),"kebab"];
 COLLS.eid=[r=>SETS.eid.includes(r.id),"cookie"];
@@ -63,7 +65,7 @@ spinach:[23,2.9,.4,3.6],bread:[265,9,3.2,49,{pc:30}],kadayif:[290,8,1,62],schees
 banana:[89,1.1,.3,23,{pc:120}],broccoli:[34,2.8,.4,7],kcheese:[350,25,27,2],cwings:[120,10,8,0],penne:[371,13,1.5,75],chbreast:[120,22.5,2.6,0,{pc:200}],buns:[280,9,4.5,50,{pc:60}],
 lettuce:[15,1.4,.2,2.9,{pc:15}],flatbread:[275,9,1.2,56,{pc:70}],sumac:[240,4,8,60,{tsp:2.5}],mayo:[680,1,75,.6,{tbsp:14}],dims:[290,0,0,72,{tbsp:20}],sesame:[573,18,50,23],
 creamcheese:[342,6,34,4],biscuit:[450,7,15,72],cream:[340,2,36,3],ladyfinger:[380,8,5,75],mascarpone:[429,5,44,4],oranges:[47,.9,.1,12,{pc:130}],okra:[33,1.9,.2,7.5],
-steakm:[210,21,14,0,{pc:200}],zucchini:[17,1.2,.3,3.1,{pc:200}],cabbage:[25,1.3,.1,5.8],strawberry:[32,.7,.3,7.7],cmilk:[321,8,8.7,54],honey:[304,.3,0,82,{tbsp:21}],oats:[379,13,6.5,68],ginger:[80,1.8,.8,18],glentil:[352,25,1,60]};
+steakm:[210,21,14,0,{pc:200}],zucchini:[17,1.2,.3,3.1,{pc:200}],cabbage:[25,1.3,.1,5.8],strawberry:[32,.7,.3,7.7],cmilk:[321,8,8.7,54],honey:[304,.3,0,82,{tbsp:21}],cardamom:[311,11,7,68,{tsp:2}],fava:[341,26,1.5,58],wchicken:[215,18,15,0,{pc:1000}],oats:[379,13,6.5,68],ginger:[80,1.8,.8,18],glentil:[352,25,1,60]};
 const ALIAS={x_milk:"milk",x_sugar:"sugar",x_cocoa:"cocoa",x_ssugar:"sugar",fbulgur:"bulgur"};
 window.nutrition=function(r){
   const s=[0,0,0,0];
