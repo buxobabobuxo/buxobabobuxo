@@ -12,6 +12,8 @@ ckb:{nutTitle:"بەهای خۆراکی (بۆ یەک کەس، نزیکەیی)",pr
 ar:{nutTitle:"القيمة الغذائية (للشخص الواحد، تقريبية)",protein:"بروتين",fat:"دهون",carbs:"كربوهيدرات",shop:"قائمة التسوق",addShop:"أضف إلى قائمة التسوق",inShop:"في القائمة ✓",shopEmpty:"قائمتك فارغة. افتح وصفة وأضفها.",send:"أرسل عبر واتساب",copyL:"نسخ",plan:"خطة الأسبوع",fill:"خطّط أسبوعي",planShop:"أضف الأسبوع إلى قائمة التسوق",days:["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],ramadan:"مائدة رمضان",newroz:"نوروز",eid:"حلويات العيد",winter:"أكلات الشتاء",i_about:"من نحن",i_contact:"اتصل بنا",i_privacy:"سياسة الخصوصية"}};
 const X2={en:{f_gf:"Gluten-free",tipsTitle:"Tips & swaps"},tr:{f_gf:"Glütensiz",tipsTitle:"Püf noktaları ve alternatifler"},kmr:{f_gf:"Bê gluten",tipsTitle:"Şîret û alternatîf"},bad:{f_gf:"بێ گلوتین",tipsTitle:"شیرەت و جهگر"},ckb:{f_gf:"بێ گلوتین",tipsTitle:"ئامۆژگاری و جێگرەوە"},ar:{f_gf:"خالٍ من الغلوتين",tipsTitle:"نصائح وبدائل"}};
 Object.keys(X2).forEach(l=>Object.assign(XS[l],X2[l]));
+const X3={en:{diab:"No added sugar, lower carb",protein2:"High protein",lowcal:"Diet (under 300 kcal)",dsweet:"Diet desserts",natural:"Natural drinks"},tr:{diab:"Şeker ilavesiz, düşük karbonhidrat",protein2:"Yüksek protein",lowcal:"Diyet (300 kcal altı)",dsweet:"Diyet tatlılar",natural:"Doğal içecekler"},kmr:{diab:"Bê şekirê zêdekirî, karbohîdrata kêm",protein2:"Proteîna zêde",lowcal:"Parêz (di bin 300 kcal de)",dsweet:"Şîrîniyên parêzê",natural:"Vexwarinên xwezayî"},bad:{diab:"بێ شەکرێ زێدەکری، کاربۆهیدراتا کێم",protein2:"پرۆتینا زۆر",lowcal:"ڕێجیم (د بن 300 kcal دا)",dsweet:"شرینیێن ڕێجیمێ",natural:"ڤەخوارنێن سروشتی"},ckb:{diab:"بێ شەکری زیادکراو، کاربۆهیدراتی کەم",protein2:"پرۆتینی زۆر",lowcal:"ڕێجیم (لە خوار 300 kcal)",dsweet:"شیرینیی ڕێجیم",natural:"خواردنەوەی سروشتی"},ar:{diab:"بلا سكر مضاف وقليل الكربوهيدرات",protein2:"غني بالبروتين",lowcal:"حمية (أقل من 300 سعرة)",dsweet:"حلويات الحمية",natural:"مشروبات طبيعية"}};
+Object.keys(X3).forEach(l=>{Object.assign(XS[l],X3[l]); XS[l].health=(window.HEALTH&&HEALTH[l]||{}).title||"Diet & sport";});
 /* tips shown when a recipe uses the ingredient */
 const TIPS={
 butter:{en:"No butter? Use the same amount of oil.",tr:"Tereyağı yoksa aynı miktarda sıvı yağ kullanın.",kmr:"Nivîşk tune? Bi heman pîvanê rûn bi kar bîne.",bad:"نڤیشک نینە؟ ب هەمان پیڤانێ ڕوین ب کار بینە.",ckb:"کەرەت نییە؟ هەمان بڕ ڕۆن بەکاربهێنە.",ar:"لا توجد زبدة؟ استخدم الكمية نفسها من الزيت."},
@@ -35,6 +37,12 @@ COLLS.ramadan=[r=>SETS.ramadan.includes(r.id),"dateball"];
 COLLS.newroz=[r=>SETS.newroz.includes(r.id),"kebab"];
 COLLS.eid=[r=>SETS.eid.includes(r.id),"cookie"];
 COLLS.winter=[r=>r.cat==="soup"||SETS.winter.includes(r.id),"pumpsoup"];
+const SUGARY=["sugar","psugar","x_sugar","x_ssugar","honey","dims","cmilk","cchips","choc","biscuit","ladyfinger"], sweetened=r=>r.ing.some(i=>SUGARY.includes(i[0]));
+COLLS.diab=[r=>r.cat!=="drink"&&!sweetened(r)&&window.nutrition(r).c<=35,"lentilbowl"];
+COLLS.protein2=[r=>window.nutrition(r).p>=25,"grillchicken"];
+COLLS.lowcal=[r=>["soup","main","salad","dough"].includes(r.cat)&&window.nutrition(r).kcal<=300,"niskan"];
+COLLS.dsweet=[r=>r.cat==="sweet"&&!sweetened(r),"bakedapple"];
+COLLS.natural=[r=>r.cat==="drink"&&!sweetened(r),"cucwater"];
 
 /* ---- approximate nutrition: [kcal, protein, fat, carbs] per 100 g, and grams per unit ---- */
 const N={egg:[143,12.6,9.5,.7,{pc:50}],sugar:[387,0,0,100,{tbsp:12.5,tsp:4}],ojuice:[45,.7,.2,10.4],oil:[884,0,100,0,{ml:.92,tbsp:13.5}],flour:[364,10,1,76,{tbsp:8}],bp:[53,0,0,28],
@@ -50,7 +58,7 @@ spinach:[23,2.9,.4,3.6],bread:[265,9,3.2,49,{pc:30}],kadayif:[290,8,1,62],schees
 banana:[89,1.1,.3,23,{pc:120}],broccoli:[34,2.8,.4,7],kcheese:[350,25,27,2],cwings:[120,10,8,0],penne:[371,13,1.5,75],chbreast:[120,22.5,2.6,0,{pc:200}],buns:[280,9,4.5,50,{pc:60}],
 lettuce:[15,1.4,.2,2.9,{pc:15}],flatbread:[275,9,1.2,56,{pc:70}],sumac:[240,4,8,60,{tsp:2.5}],mayo:[680,1,75,.6,{tbsp:14}],dims:[290,0,0,72,{tbsp:20}],sesame:[573,18,50,23],
 creamcheese:[342,6,34,4],biscuit:[450,7,15,72],cream:[340,2,36,3],ladyfinger:[380,8,5,75],mascarpone:[429,5,44,4],oranges:[47,.9,.1,12,{pc:130}],okra:[33,1.9,.2,7.5],
-steakm:[210,21,14,0,{pc:200}],zucchini:[17,1.2,.3,3.1,{pc:200}],cabbage:[25,1.3,.1,5.8],strawberry:[32,.7,.3,7.7],cmilk:[321,8,8.7,54],honey:[304,.3,0,82,{tbsp:21}]};
+steakm:[210,21,14,0,{pc:200}],zucchini:[17,1.2,.3,3.1,{pc:200}],cabbage:[25,1.3,.1,5.8],strawberry:[32,.7,.3,7.7],cmilk:[321,8,8.7,54],honey:[304,.3,0,82,{tbsp:21}],oats:[379,13,6.5,68],ginger:[80,1.8,.8,18],glentil:[352,25,1,60]};
 const ALIAS={x_milk:"milk",x_sugar:"sugar",x_cocoa:"cocoa",x_ssugar:"sugar",fbulgur:"bulgur"};
 window.nutrition=function(r){
   const s=[0,0,0,0];
@@ -88,7 +96,7 @@ document.head.appendChild(style);
 const wrap=document.querySelector("#home>.wrap");
 if(wrap){ wrap.insertAdjacentHTML("beforeend",`<details class="pick xsec" id="plan"></details><section class="pick xsec" id="shop"></section>`); }
 const navw=document.querySelector(".nav .wrap");
-if(navw){ navw.insertAdjacentHTML("beforeend",`<button type="button" data-x="goto" data-t="plan" data-i18n="plan"></button><button type="button" data-x="goto" data-t="shop" data-i18n="shop"></button>`); }
+if(navw){ navw.insertAdjacentHTML("beforeend",`<button type="button" data-x="goto" data-t="plan" data-i18n="plan"></button><button type="button" data-x="goto" data-t="shop" data-i18n="shop"></button><button type="button" data-x="health" data-i18n="health"></button>`); }
 const foot=document.querySelector("footer");
 if(foot){ foot.insertAdjacentHTML("beforeend",`<nav id="infolinks" style="display:flex;flex-wrap:wrap;gap:6px 14px"></nav>`); }
 
@@ -153,6 +161,7 @@ const jump=id=>{ const el=document.getElementById(id); if(el&&el.tagName==="DETA
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-x]"); if(!b) return; const x=b.dataset.x;
   if(x==="filt"){ const k=b.dataset.f; if(F.has(k)) F.delete(k); else F.add(k); drawGrid(); }
+  else if(x==="health"){ location.href=DIR(S.lang)+"/health/"; }
   else if(x==="goto"){ if(S.id) go(null); setTimeout(()=>jump(b.dataset.t),30); }
   else if(x==="shop"){ const id=b.dataset.xid, i=shop.findIndex(s=>s.id===id); if(i<0) shop.push({id,serv:S.serv}); else shop.splice(i,1); save(SKEY,shop); drawDetail(); }
   else if(x==="unshop"){ shop=shop.filter(s=>s.id!==b.dataset.xid); save(SKEY,shop); drawShop(); }

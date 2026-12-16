@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buxo Babo Buxo – Tarîfên xwarinên kurdî · ڕێچەتەی خواردنی کوردی · وصفات كردية · Kurdish recipes · Kürt yemek tarifleri</title>
 <meta name="claude:search" content="buxobabobuxo is a Kurdish recipe website with soups, main dishes, breakfast and baking, cakes, desserts and drinks such as lentil soup, biryani, stuffed grape leaves, baklava and Kurdish tea. Visitors search, filter by category, save favourites, change the number of servings, browse collections such as Kurdish classics and meatless dishes, get a random pick for today, find recipes from the ingredients they have, browse set menus, and read every recipe in Kurmanji, Badini, Sorani, Arabic, English or Turkish. They can also build a shopping list and a weekly meal plan. A multilingual cookbook portal with a featured recipe, a photo card grid, and full recipe pages.">
-<meta name="description" content="100 Kurdish and regional home recipes with photos, in Kurmancî, Badînî, Soranî, Arabic, English and Turkish.">
+<meta name="description" content="Kurdish and regional home recipes with photos, in Kurmancî, Badînî, Soranî, Arabic, English and Turkish.">
 <link rel="canonical" href="https://buxobabobuxo.github.io/buxobabobuxo/">
 <link rel="alternate" hreflang="kmr" href="https://buxobabobuxo.github.io/buxobabobuxo/ku/">
 <link rel="alternate" hreflang="kmr-Arab" href="https://buxobabobuxo.github.io/buxobabobuxo/bad/">
@@ -19,12 +19,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Buxo Babo Buxo","alternateName":["buxobabobuxo","Tarîfên xwarinên kurdî","ڕێچەتەی خواردنی کوردی","وصفات الأكلات الكردية","Kurdish recipes","Kürt yemek tarifleri"],"url":"https://buxobabobuxo.github.io/buxobabobuxo/","inLanguage":["kmr","kmr-Arab","ckb","ar","en","tr"]}</script>
 <meta property="og:title" content="Buxo Babo Buxo">
-<meta property="og:description" content="100 Kurdish and regional home recipes with photos, in six languages.">
+<meta property="og:description" content="Kurdish and regional home recipes with photos, in six languages.">
 <meta property="og:image" content="https://buxobabobuxo.github.io/buxobabobuxo/img/yaprax.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fbf1e7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buxo Babo Buxo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -244,11 +248,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;paddi
 </style>
 <footer class="wrap"><span dir="ltr">Buxo Babo Buxo · 2026</span><nav id="langlinks" style="display:flex;flex-wrap:wrap;gap:6px 14px"><a href="ku/">Kurmancî</a><a href="bad/">بادینی</a><a href="ckb/">سۆرانی</a><a href="ar/">العربية</a><a href="en/">English</a><a href="tr/">Türkçe</a></nav></footer>
 
-<script src="recipes-1.js?v=1216174601"></script>
-<script src="recipes-2.js?v=1216174601"></script>
-<script src="recipes-3.js?v=1216174601"></script>
-<script src="recipes-4.js?v=1216174601"></script>
-<script src="recipes-tr.js?v=1216174601"></script>
+<script src="recipes-1.js?v=1216175557"></script>
+<script src="recipes-2.js?v=1216175557"></script>
+<script src="recipes-3.js?v=1216175557"></script>
+<script src="recipes-4.js?v=1216175557"></script>
+<script src="recipes-5.js?v=1216175557"></script>
+<script src="recipes-tr.js?v=1216175557"></script>
 <script>
 const LANGS={kmr:{dir:"ltr",lang:"kmr"},bad:{dir:"rtl",lang:"kmr-Arab"},ckb:{dir:"rtl",lang:"ckb"},ar:{dir:"rtl",lang:"ar"},en:{dir:"ltr",lang:"en"},tr:{dir:"ltr",lang:"tr"}};
 const UI={
@@ -363,7 +368,7 @@ const R=[
    en:["Whisk the yogurt until smooth.","Add the cold water and salt. Whisk until foamy.","Serve cold with dried mint on top."]}}
 ];
 (window.BATCHES||[]).forEach(b=>{Object.assign(ING,b.ING);R.push(...b.R);});
-if(window.TR){UI.tr=TR.UI; Object.keys(ING).forEach(k=>{ING[k].tr=TR.ING[k]||ING[k].en}); R.forEach(r=>{const x=TR.R[r.id]; r.name.tr=x?x[0]:r.name.en; r.desc.tr=x?x[1]:r.desc.en; r.steps.tr=x?x[2]:r.steps.en;});}
+if(window.TR){UI.tr=TR.UI; Object.keys(ING).forEach(k=>{ING[k].tr=TR.ING[k]||ING[k].tr||ING[k].en}); R.forEach(r=>{const x=TR.R[r.id]; r.name.tr=x?x[0]:(r.name.tr||r.name.en); r.desc.tr=x?x[1]:(r.desc.tr||r.desc.en); r.steps.tr=x?x[2]:(r.steps.tr||r.steps.en);});}
 const PREP={cake:15,niskan:10,yaprax:30,sutlac:5,savar:5,helva:5,cookie:20,dew:5}; R.forEach(r=>{if(r.prep==null)r.prep=PREP[r.id]});
 const PANTRY=["water","hot","cold","salt"];
 const need=r=>r.ing.map(i=>i[0]).filter(k=>!PANTRY.includes(k)&&!k.startsWith("x_"));
@@ -488,7 +493,8 @@ if(/claude/.test(location.hostname)) document.getElementById("langlinks").hidden
 const h0=location.hash.slice(1); if(byId(h0)){S.id=h0; S.serv=byId(h0).base;}
 draw();
 </script>
-<script src="ui.js?v=1216174601"></script>
-<script src="extra.js?v=1216174601"></script>
+<script src="health.js?v=1216175557"></script>
+<script src="ui.js?v=1216175557"></script>
+<script src="extra.js?v=1216175557"></script>
 </body>
 </html>

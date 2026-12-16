@@ -61,6 +61,9 @@ ${alternates.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">
 <link rel="apple-touch-icon" href="${up}img/icon-180.png">
 <link rel="manifest" href="${up}manifest.webmanifest">
 <meta name="theme-color" content="#fbf1e7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buxo Babo Buxo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}site.css?v=${VER}">
@@ -76,7 +79,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 </div></header>
 ${nav}
 ${body}
-<footer class="wrap"><span dir="ltr">${SITE} · 2026</span><nav class="fl">${["about", "contact", "privacy"].map(k => `<a href="${up}${dir}/${k}/">${esc(PAGES[L].labels[k])}</a>`).join("")}<a href="${up}?l=${L}#shop">${esc(XS[L].shop)}</a><a href="${up}?l=${L}#plan">${esc(XS[L].plan)}</a></nav></footer>
+<footer class="wrap"><span dir="ltr">${SITE} · 2026</span><nav class="fl">${["about", "contact", "privacy"].map(k => `<a href="${up}${dir}/${k}/">${esc(PAGES[L].labels[k])}</a>`).join("")}<a href="${up}${dir}/health/">${esc(XS[L].health)}</a><a href="${up}?l=${L}#shop">${esc(XS[L].shop)}</a><a href="${up}?l=${L}#plan">${esc(XS[L].plan)}</a></nav></footer>
 </body>
 </html>
 `;
@@ -108,9 +111,13 @@ ${body}
       write(`${dir}/col/${c}/index.html`, page({ L, dir, hl, d, up: "../../../", nav: nav("../../../", "-"), title: `${t[c]} – ${HOME[L][0]} | ${SITE}`,
         desc: `${list.length} · ${t[c]}: ${list.slice(0, 6).map(r => r.name[L]).join(SEP(d))}…`, canonical: url, alternates: alt, image: `${BASE}img/${COLLS[c][1]}.jpg`,
         jsonld: { "@context": "https://schema.org", "@type": "ItemList", name: t[c], itemListElement: list.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}${dir}/${r.id}/`, name: r.name[L] })) },
-        body: `<main class="wrap"><p class="crumb"><a href="../../">${esc(t.back)}</a> › ${esc(t[c])}</p><h1>${esc(t[c])}</h1><p class="lead">${list.length} · ${esc(HOME[L][0])}</p><div class="grid">${list.map(r => card(r, "../../../")).join("")}</div></main>` }));
+        body: `<main class="wrap"><p class="crumb"><a href="../../">${esc(t.back)}</a> › ${esc(t[c])}</p><h1>${esc(t[c])}</h1><p class="lead">${list.length} · ${esc(HOME[L][0])}</p><div class="grid">${list.map(r => card(r, "../../../")).join("")}</div>${["diab", "lowcal", "protein2", "dsweet"].includes(c) ? `<p class="hn">${esc(w.HEALTH[L].note)}</p>` : ""}</main>` }));
       urls.push([url, alt]);
     }
+    { const url = `${BASE}${dir}/health/`, alt = LANGS.map(([, dd, h, , n]) => [h, `${BASE}${dd}/health/`, n]).concat([["x-default", `${BASE}ku/health/`]]), HH = w.HEALTH[L];
+      write(`${dir}/health/index.html`, page({ L, dir, hl, d, up: "../../", nav: nav("../../", "-"), title: `${HH.title} – ${HOME[L][0]} | ${SITE}`, desc: HH.lead, canonical: url, alternates: alt, image: `${BASE}img/grillchicken.jpg`,
+        body: `<main class="wrap prose"><p class="crumb"><a href="../">${esc(t.back)}</a></p>${w.healthHTML(L, XS[L])}</main><script src="../../health.js?v=${VER}" defer></script>` }));
+      urls.push([url, alt]); }
     const mail = `<a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>`;
     for (const k of ["about", "contact", "privacy"]) {
       const P = PAGES[L], url = `${BASE}${dir}/${k}/`, alt = LANGS.map(([, dd, h, , n]) => [h, `${BASE}${dd}/${k}/`, n]).concat([["x-default", `${BASE}ku/${k}/`]]);
@@ -124,7 +131,7 @@ ${body}
     const homeAlt = LANGS.map(([, dd, h, , n]) => [h, `${BASE}${dd}/`, n]).concat([["x-default", BASE]]);
     write(`${dir}/index.html`, page({ L, dir, hl, d, up: "../", nav: nav("../", null), title: `${HOME[L][0]} | ${SITE}`, desc: `${R.length} ${HOME[L][1]}`, canonical: `${BASE}${dir}/`, alternates: homeAlt, image: `${BASE}img/yaprax.jpg`,
       body: `<main class="wrap"><h1>${esc(HOME[L][0])}</h1><p class="lead">${R.length} ${esc(HOME[L][1])}</p>
-<nav class="cats" style="flex-wrap:wrap;overflow:visible">${Object.keys(COLLS).map(c => `<a href="col/${c}/">${esc(t[c])}</a>`).join("")}</nav>
+<nav class="cats" style="flex-wrap:wrap;overflow:visible"><a href="health/" aria-current="page">${esc(XS[L].health)}</a>${Object.keys(COLLS).map(c => `<a href="col/${c}/">${esc(t[c])}</a>`).join("")}</nav>
 ${CATS.map(c => `<section><h2><a href="cat/${c}/" style="color:inherit;text-decoration:none">${esc(t[c])}</a></h2><div class="grid">${R.filter(r => r.cat === c).map(r => card(r, "../")).join("")}</div></section>`).join("\n")}</main>` }));
     urls.push([`${BASE}${dir}/`, homeAlt]);
     for (const r of R) {

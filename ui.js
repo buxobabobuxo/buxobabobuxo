@@ -36,6 +36,7 @@ css.textContent='body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}'+
 ':root[dir="rtl"] .cm .tx{line-height:1.8}'+
 '.cm .tm{align-self:center;margin-bottom:14px;background:var(--card);border:2px solid var(--gold);color:var(--ink);border-radius:999px;padding:12px 22px;font:600 1.25rem/1 var(--body);font-variant-numeric:tabular-nums;cursor:pointer}.cm .tm.run{background:var(--gold);color:#1f1a1e}.cm .tm.end{background:var(--sumac);border-color:var(--sumac);color:#fff}'+
 '.cm footer{display:flex;gap:10px;border:0;padding:0}.cm footer button{flex:1;border-radius:14px;padding:16px;font:600 1.1rem/1 var(--body);cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cm .nx{flex:2;background:var(--sumac);border-color:var(--sumac)}.cm button:disabled{opacity:.35}'+
+'.inst{position:fixed;inset-inline:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);font-size:.9rem;max-width:520px;margin-inline:auto}.inst img{border-radius:10px;flex:none}.inst span{flex:1;min-width:0}.inst .ib{flex:none;background:var(--sumac);color:#fff;border:0;border-radius:10px;padding:10px 12px;font:600 .88rem/1 var(--body);cursor:pointer}.inst .ix{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1.1rem}@media print{.inst{display:none!important}}'+
 '@keyframes bbbpop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes bbbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}'+
 '[aria-pressed="true"].fav,[aria-pressed="true"].favb,.acts [data-act="fav"][aria-pressed="true"]{animation:bbbpop .35s ease}.cardr,.card{animation:bbbin .35s ease both}.cm{animation:bbbin .2s ease}'+
 '@media (prefers-reduced-motion:reduce){.cardr,.card,.cm,[aria-pressed="true"]{animation:none!important}}'+
@@ -102,7 +103,22 @@ function cookBtn(){
   b.addEventListener("click",function(){ var st=[].map.call(ol.querySelectorAll("li"),function(li){ return li.textContent.trim(); }), h=document.querySelector("#detail h1, article h1"); cook(st,h?h.textContent:""); });
   ol.parentNode.insertBefore(b,ol);
 }
+/* ---- add to home screen: Android shows the browser's install dialog, iPhone gets a short instruction ---- */
+var INS={"en": ["Install the app", "On iPhone: tap the Share button, then “Add to Home Screen”."], "tr": ["Uygulamayı yükle", "iPhone'da: Paylaş düğmesine, sonra “Ana Ekrana Ekle”ye dokun."], "kmr": ["Sepanê saz bike", "Li iPhone: pê li bişkoka Parvekirinê bike, paşê “Add to Home Screen” hilbijêre."], "bad": ["ئەپی دابەزینە", "ل ئایفۆنێ: دوگما پارڤەکرنێ بگرە، پاشی “Add to Home Screen” هەلبژێرە."], "ckb": ["ئەپەکە دابمەزرێنە", "لە ئایفۆن: دوگمەی هاوبەشکردن دابگرە، پاشان “Add to Home Screen” هەڵبژێرە."], "ar": ["ثبّت التطبيق", "على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»."]}, IKEY="kurdhd-inst", deferred=null;
+function standalone(){ return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true; }
+function instBar(ios){
+  if(standalone()||document.querySelector(".inst")) return; try{ if(localStorage.getItem(IKEY)) return; }catch(_){}
+  var x=INS[lang()]||INS.en, el=document.createElement("div"); el.className="inst";
+  el.innerHTML='<img src="'+ROOT+'img/icon-192.png" alt="" width="40" height="40"><span>'+esc(ios?x[1]:x[0])+'</span>'+(ios?"":'<button type="button" class="ib">'+esc(x[0])+'</button>')+'<button type="button" class="ix" aria-label="×">×</button>';
+  el.querySelector(".ix").addEventListener("click",function(){ try{localStorage.setItem(IKEY,"1");}catch(_){} el.remove(); });
+  var ib=el.querySelector(".ib"); if(ib) ib.addEventListener("click",function(){ if(!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; el.remove(); },function(){}); });
+  document.body.appendChild(el);
+}
+window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e; instBar(false); });
+window.addEventListener("appinstalled",function(){ var el=document.querySelector(".inst"); if(el) el.remove(); });
+function iosHint(){ var ua=navigator.userAgent||""; if(/iphone|ipad|ipod/i.test(ua)&&!/crios|fxios|edgios/i.test(ua)) setTimeout(function(){ instBar(true); },4000); }
 function refresh(){ themeBtn(); nav(); cookBtn(); }
 window.BBBui=refresh;
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",refresh); else refresh();
+iosHint();
 })();
