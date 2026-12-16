@@ -105,7 +105,7 @@ nav.nav .wrap{overflow:visible;gap:2px}nav.nav button{flex:1;min-width:0;white-s
 .catd{flex:1 1 100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.catd h3{margin:0;font-family:var(--body);font-size:.95rem;font-weight:600}.catd #cats{margin-top:10px}.catd small{color:var(--mint)}
 #home>.wrap>#pick{margin-top:20px}
 .pgd{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}.pgd h3{margin:0;font-family:var(--body);font-size:.95rem;font-weight:600}.pgd small{color:var(--mint)}.pgd .trow{margin-top:12px}.pgd .gch{margin-top:10px}.pgd .trow:empty{display:none}
-.loved{margin:26px 0 8px}.lvh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.lvh h2{margin:0;font-size:1.35rem}.lvh p{margin:0;color:var(--mute);font-size:.9rem}.lvg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.lvg .big{grid-column:span 2;grid-row:span 2}.lvg button{all:unset;cursor:pointer;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.12);transition:transform .2s}.lvg .big{aspect-ratio:auto}.lvg button:hover{transform:translateY(-3px)}.lvg button:focus-visible{outline:3px solid var(--gold)}.lvg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lvg span{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;display:flex;flex-direction:column;gap:2px}.lvg strong{font-size:.95rem;line-height:1.2}.lvg .big strong{font-size:1.35rem}.lvg small{font-size:.75rem;opacity:.85}@media (max-width:700px){.lvg{grid-template-columns:repeat(2,minmax(0,1fr))}.lvg .big{grid-row:span 1;aspect-ratio:16/10}}.feat{position:relative}.feat>.qday{display:block;margin:0 0 14px;margin-inline-start:max(clamp(16px,4vw,36px),calc((100% - 1160px) / 2 + clamp(16px,4vw,36px)))}
+.feat{position:relative}.feat>.qday{display:block;margin:0 0 14px;margin-inline-start:max(clamp(16px,4vw,36px),calc((100% - 1160px) / 2 + clamp(16px,4vw,36px)))}
 #home>.qday{display:block;margin:28px 0 96px;margin-inline-start:clamp(16px,4vw,36px)}@media (min-width:1500px){.feat>.qday{position:absolute;top:14px;inset-inline-start:18px;width:172px;margin:0;z-index:2}}
 /* a small ruled notebook page in the site's own colours */
 .qday{position:relative;justify-self:start;width:100%;max-width:210px;margin:20px 0 0;padding:14px 12px 10px 30px;padding-inline:30px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px 12px 12px 6px;
@@ -217,22 +217,15 @@ go=function(id){ if(document.startViewTransition&&!(window.matchMedia&&matchMedi
 const X5={en:{cgA:"Collections",cgB:"Healthy & light"},tr:{cgA:"Koleksiyonlar",cgB:"Sağlıklı ve hafif"},kmr:{cgA:"Berhevok",cgB:"Saxlem û sivik"},bad:{cgA:"کۆمەلە",cgB:"ساخلەم و سڤک"},ckb:{cgA:"کۆمەڵەکان",cgB:"تەندروست و سووک"},ar:{cgA:"مجموعات",cgB:"صحي وخفيف"}}; Object.keys(X5).forEach(l=>{Object.assign(XS[l],X5[l]); if(UI[l]) Object.assign(UI[l],X5[l]);});
 /* collections as a photo mosaic in two groups, instead of one sideways-scrolling row */
 const CG=[["cgA",["kurd","guest","ramadan","newroz","eid","winter","quick","veg"]],["cgB",["protein2","lowcal","diab","dsweet","natural"]]];
+
+/* collection covers: the most-loved recipe that fits each collection, no cover used twice */
+const LOVED=["kunefe","baklava","lahmacun","kebab","kubbahalab","maqluba","tiramisu","brownie","biryani","shawarma","falafel","yaprax","merckofte","harira","cheesecake","choccake","dolmamix","sutlac","hummus","revani","klecha","grillchicken","chanamasala","glenbrownie","greensmoothie","lemonade","asure","talbina","noksoup","bakedapple","yogurtbowl","oatcookie","tagine","fatteh","dateball","mahalabi"];
+(function(){ const used=new Set(), PREF={protein2:"shish"}; Object.keys(PREF).forEach(k=>{ if(COLLS[k]&&byId(PREF[k])){ COLLS[k][1]=PREF[k]; used.add(PREF[k]); } }); Object.keys(COLLS).forEach(k=>{ if(PREF[k]) return; const f=COLLS[k][0]; const id=LOVED.find(i=>{const r=byId(i); return r&&!used.has(i)&&f(r);}); if(id){ COLLS[k][1]=id; used.add(id); } else used.add(COLLS[k][1]); }); })();
 function drawColls(){
   const el=document.getElementById("colls"); if(!el) return; const t=UI[S.lang];
   el.innerHTML=CG.map(([g,ks])=>`<h2 class="cgh">${esc(t[g])}</h2><div class="cg">${ks.filter(k=>COLLS[k]).map((k,i)=>`<button type="button" data-col="${k}" aria-pressed="${S.col===k}"><img src="img/${i?"s":"w"}/${COLLS[k][1]}.webp" alt="" loading="lazy"><span><strong>${esc(t[k])}</strong><small>${R.filter(COLLS[k][0]).length}</small></span></button>`).join("")}</div>`).join("");
 }
 
-/* everyone's favourites: a rotating set of crowd-pleasers near the top of the home page */
-const LOVED=["kunefe","baklava","lahmacun","merckofte","kubbahalab","maqluba","harira","tiramisu","brownie","sutlac","kebab","falafel","biryani","shawarma","yaprax","cheesecake","revani","hummus","klecha","dolmamix","asure","choccake","chanamasala","glenbrownie"];
-const LT={kmr:["Tarîfên ku her kes jê hez dike","Îro yên herî zêde têne meraqkirin"],bad:["تاریفێن هەمی کەس حەز ژێ دکەن","ئەڤرۆ یێن پتر دهێنە مەراقکرن"],ckb:["ئەو ڕەچەتانەی هەمووان حەزیان لێیە","ئەمڕۆ ئەوانەی زیاتر سەرنج ڕادەکێشن"],ar:["وصفات يحبها الجميع","الأكثر إثارة للفضول اليوم"],en:["Everyone's favourites","What people are curious about today"],tr:["Herkesin sevdiği tarifler","Bugün en çok merak edilenler"]};
-function drawLoved(){
-  let el=document.getElementById("loved"); const cl=document.getElementById("colls");
-  if(!el&&cl){ cl.insertAdjacentHTML("beforebegin",`<section class="loved" id="loved"></section>`); el=document.getElementById("loved"); }
-  if(!el) return; const L=S.lang, t=LT[L]||LT.en, d=Math.floor(Date.now()/864e5);
-  const pool=LOVED.map(byId).filter(Boolean), n=pool.length, pick=[];
-  for(let i=0;i<9&&i<n;i++) pick.push(pool[(d*3+i)%n]);
-  el.innerHTML=`<div class="lvh"><h2>${esc(t[0])}</h2><p>${esc(t[1])}</p></div><div class="lvg">${pick.map((r,i)=>`<button type="button" data-id="${r.id}" class="${i===0?"big":""}"><img src="img/${i===0?"w":"s"}/${r.id}.webp" alt="" loading="lazy"><span><strong>${esc(r.name[L])}</strong><small>♥ ${r.min} ${esc(UI[L].min)}</small></span></button>`).join("")}</div>`;
-}
 /* kitchen picker: every ingredient of every recipe, in three foldable groups (meals, sweets and drinks, diet recipes) */
 const X7={en:{pgSav:"For meals",pgSwt:"For sweets & drinks",pgDiet:"For diet recipes"},tr:{pgSav:"Yemek malzemeleri",pgSwt:"Tatlı ve içecek malzemeleri",pgDiet:"Diyet tarif malzemeleri"},kmr:{pgSav:"Pêdiviyên xwarinê",pgSwt:"Pêdiviyên şîrînî û vexwarinan",pgDiet:"Pêdiviyên tarîfên parêzê"},bad:{pgSav:"پێدڤیێن خوارنێ",pgSwt:"پێدڤیێن شرینی و ڤەخوارنان",pgDiet:"پێدڤیێن خوارنێن ڕێجیمێ"},ckb:{pgSav:"پێداویستیی خواردن",pgSwt:"پێداویستیی شیرینی و خواردنەوە",pgDiet:"پێداویستیی ڕێچەتەی ڕێجیم"},ar:{pgSav:"مكوّنات الأطباق",pgSwt:"مكوّنات الحلويات والمشروبات",pgDiet:"مكوّنات وصفات الحمية"}}; Object.keys(X7).forEach(l=>{Object.assign(XS[l],X7[l]); if(UI[l]) Object.assign(UI[l],X7[l]);});
 const PGO=new Set(["pgSav"]); let PGK=null;
@@ -253,7 +246,7 @@ function drawQuote(){
   /* main text in the page language; the original underneath when it is another language; always who it belongs to */
   el.innerHTML=`<h2>${esc(x.title)}</h2>`+(same?`<blockquote lang="${q.ol}" dir="${odir}">${br(q.o)}</blockquote>`:`<blockquote>${esc(q.m[L])}</blockquote><p class="qm"><b>${esc(x.orig)}:</b> <span lang="${q.ol}" dir="${odir}">${br(q.o)}</span></p>`)+`<p class="qs2"><b>${esc(x.by)}:</b> <span dir="auto">${esc(src)}</span></p>`;
 }
-drawHome=function(){ _dh(); drawTiles(); drawLoved(); drawColls(); drawQuote(); drawPlan(); drawShop(); const td=document.getElementById("tipday"); if(td) td.innerHTML=`<b>${esc(UI[S.lang].tipDay)}:</b> ${esc(window.dailyTip(S.lang))}`; const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
+drawHome=function(){ _dh(); drawTiles(); drawColls(); drawQuote(); drawPlan(); drawShop(); const td=document.getElementById("tipday"); if(td) td.innerHTML=`<b>${esc(UI[S.lang].tipDay)}:</b> ${esc(window.dailyTip(S.lang))}`; const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
 draw=function(){ _dr(); footer(); if(window.BBBui) BBBui(); };
 
 const jump=id=>{ const el=document.getElementById(id); if(el&&el.tagName==="DETAILS") el.open=true; if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"}); };
