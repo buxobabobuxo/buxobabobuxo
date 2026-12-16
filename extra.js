@@ -105,9 +105,15 @@ nav.nav .wrap{overflow:visible;gap:2px}nav.nav button{flex:1;min-width:0;white-s
 .catd{flex:1 1 100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.catd h3{margin:0;font-family:var(--body);font-size:.95rem;font-weight:600}.catd #cats{margin-top:10px}.catd small{color:var(--mint)}
 #home>.wrap>#pick{margin-top:20px}
 .pgd{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}.pgd h3{margin:0;font-family:var(--body);font-size:.95rem;font-weight:600}.pgd small{color:var(--mint)}.pgd .trow{margin-top:12px}.pgd .gch{margin-top:10px}.pgd .trow:empty{display:none}
-.qday{margin:22px 0 0;padding:18px 18px 14px;background:var(--table,#241d22);color:var(--ontable,#f4ede9);border-radius:18px;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}.qday h2{font-family:var(--body);font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--gold);margin:0 0 10px}
-.qday blockquote{margin:0;font-family:var(--display);font-size:clamp(1.25rem,4.6vw,1.7rem);line-height:1.55;font-weight:500}.qday blockquote[lang="ar"]{font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9}
-.qday .qm{margin:12px 0 0;font-size:.98rem;opacity:.92}.qday .qm b{color:var(--gold);font-weight:600}.qday .qs2{margin:10px 0 0;font-size:.88rem;opacity:.75;text-align:end}
+.feat .wrap.featrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:center}.feat .qday p{color:#3a2c12;max-width:none}.featrow>#feat.wrap{padding-inline:0;max-width:none;margin:0}
+@media (min-width:900px){.feat .wrap.featrow{grid-template-columns:250px minmax(0,1fr);gap:40px}}
+.qday{position:relative;justify-self:start;max-width:270px;margin:22px 0 4px;padding:20px 16px 12px;background:#fff3b0;color:#3a2c12;border-radius:3px 3px 14px 3px;transform:rotate(-2deg);box-shadow:0 14px 22px -10px rgba(0,0,0,.6),inset 0 -18px 22px -18px rgba(120,90,20,.35)}
+:root[dir="rtl"] .qday{transform:rotate(2deg)}
+.qday::before{content:"";position:absolute;top:-9px;inset-inline-start:50%;width:74px;height:20px;margin-inline-start:-37px;background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-3deg)}
+.qday h2{font-family:var(--body);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8f1e40;margin:0 0 6px}
+.qday blockquote{margin:0;font-family:var(--display);font-size:1.02rem;line-height:1.5;font-weight:500;font-style:italic}.qday blockquote[lang="ar"]{font-family:"Vazirmatn",Tahoma,sans-serif;font-style:normal;font-size:1.1rem;line-height:1.8}
+.qday .qm{margin:8px 0 0;font-size:.82rem;line-height:1.45}.qday .qm b{color:#8f1e40;font-weight:600}.qday .qs2{margin:6px 0 0;font-size:.74rem;opacity:.8;text-align:end}
+@media (min-width:900px){.qday{margin:0;align-self:center}}
 .tipday{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:10px;font-size:.95rem}.tipday b{color:var(--sumac)}
 #xs{flex:none;font:600 .88rem/1 var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
 .tipl{margin:0;padding-inline-start:1.2em}.tipl li{padding:4px 0}.xf{margin-top:8px}.qs{margin-top:8px}.shopl,.planl{scroll-margin-top:12px}
@@ -193,7 +199,8 @@ document.addEventListener("change",e=>{ if(e.target&&e.target.id==="xs"){ SORT=e
 const X6={en:{catf:"Categories & filters"},tr:{catf:"Kategoriler ve filtreler"},kmr:{catf:"Beş û fîlter"},bad:{catf:"پشک و فلتەر"},ckb:{catf:"بەش و فلتەرەکان"},ar:{catf:"الأقسام والفلاتر"}}; Object.keys(X6).forEach(l=>{Object.assign(XS[l],X6[l]); if(UI[l]) Object.assign(UI[l],X6[l]);});
 (function(){ const w=document.querySelector("#home>.wrap"), pk=document.getElementById("pick"), tl=document.querySelector(".tools"), td=document.getElementById("tipday"), ct=document.getElementById("cats"), xf=document.getElementById("xf");
   if(w&&pk) w.insertBefore(pk,w.firstChild);
-  if(tl&&td){ tl.parentNode.insertBefore(td,tl); td.insertAdjacentHTML("beforebegin",`<section class="qday" id="qday"></section>`); }
+  if(tl&&td){ tl.parentNode.insertBefore(td,tl); }
+  const fs=document.querySelector("#home>.feat"), fw=document.getElementById("feat"); if(fs&&fw){ const row=document.createElement("div"); row.className="wrap featrow"; fs.insertBefore(row,fw); row.insertAdjacentHTML("beforeend",`<aside class="qday" id="qday"></aside>`); row.appendChild(fw); }
   if(ct&&xf){ const d=document.createElement("details"); d.className="catd"; d.id="catd"; d.innerHTML=`<summary class="xsum"><h3><span data-i18n="catf"></span><small id="catn"></small></h3><i aria-hidden="true">▾</i></summary>`; ct.parentNode.insertBefore(d,ct); d.appendChild(ct); d.appendChild(xf); } })();
 /* instant search suggestions */
 const qi=document.getElementById("q");
