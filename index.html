@@ -133,7 +133,16 @@ button,input{font:inherit;color:inherit}
 .tiles button{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;cursor:pointer;display:grid;justify-items:center;gap:4px;font-size:.8rem;line-height:1.3}
 .tiles img{width:60px;height:60px;border-radius:50%;object-fit:cover}
 .tiles button[aria-pressed="true"]{border-color:var(--mint);background:var(--card);box-shadow:inset 0 0 0 2px var(--mint)}
-.pick details{margin-top:12px}
+.pickhint{color:var(--mute);margin:-6px 0 12px;font-size:.95rem}
+.basket{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.basket:empty,.pick .chips:empty,.sugg:empty{display:none}
+.basket button{background:var(--mint);color:var(--bg);border:0;border-radius:999px;padding:8px 13px;font-size:.88rem;cursor:pointer}
+.basket .clr{background:transparent;border:1px dashed var(--line);color:var(--sumac)}
+.addrow{margin-top:14px}#ingq{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:1rem}
+.sugg{display:grid;gap:8px;margin-top:14px}
+.sugg button{display:flex;align-items:center;gap:12px;text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px;cursor:pointer}
+.sugg img{width:64px;height:48px;object-fit:cover;border-radius:10px;flex:none}
+.sugg button>span{display:grid;min-width:0;flex:1}.sugg strong{font-family:var(--display);line-height:1.3}.sugg span span{color:var(--mute);font-size:.85rem}.sugg span .ok{color:var(--mint);font-weight:600}
+.sugg em{font-style:normal;font-weight:700;color:var(--sumac);font-variant-numeric:tabular-nums;padding-inline:6px}
 .pickgo{margin-top:14px;text-align:center}
 .cta2{background:var(--sumac);color:var(--bg);border:0;border-radius:999px;padding:12px 26px;font-weight:600;cursor:pointer}
 .cta2:disabled{opacity:.45;cursor:default}
@@ -163,8 +172,8 @@ button,input{font:inherit;color:inherit}
     <button type="button" class="rand" id="rand" data-i18n="today">Îro çi çêkim?</button>
     <div class="cats" id="cats" role="group"></div>
   </div>
-  <section class="pick" id="pick"><h2 data-i18n="pickTitle">Li malê çi heye?</h2><div class="tiles" id="tiles"></div>
-    <details><summary data-i18n="more">Pêdiviyên din</summary><div class="chips" id="chips"></div></details>
+  <section class="pick" id="pick"><h2 data-i18n="pickTitle">Li malê çi heye?</h2><p class="pickhint" data-i18n="pickHint"></p><div class="basket" id="basket"></div><div class="tiles" id="tiles"></div>
+    <div class="addrow"><input id="ingq" type="search" autocomplete="off" enterkeyhint="search"></div><div class="chips" id="chips"></div><div class="sugg" id="sugg"></div>
     <div class="pickgo"><button type="button" class="cta2" id="show" disabled></button></div></section>
   <div class="head" id="gridhead"><h2 data-i18n="recipes">Xwarin</h2><small id="count"></small></div>
   <div class="grid" id="grid"></div>
@@ -357,6 +366,11 @@ Object.assign(UI.kmr,{show:"Tarîfan nîşan bide",more:"Pêdiviyên din",quick:
 Object.assign(UI.bad,{show:"خوارنان نیشان بدە",more:"پێدڤیێن دی",quick:"د 15 خولەکان دا",veg:"بێ گۆشت",kurd:"کلاسیکێن کوردی",guest:"بۆ مێڤانان"});
 Object.assign(UI.ckb,{show:"خواردنەکان پیشان بدە",more:"پێداویستییەکانی تر",quick:"لە 15 خولەکدا",veg:"بێ گۆشت",kurd:"کلاسیکە کوردییەکان",guest:"بۆ میوان"});
 Object.assign(UI.ar,{show:"اعرض الأكلات",more:"مكوّنات أخرى",quick:"في 15 دقيقة",veg:"بلا لحم",kurd:"كلاسيكيات كردية",guest:"للضيوف"});
+Object.assign(UI.kmr,{pickHint:"Tiştên ku li malê hene hilbijêre, em ê xwarinan nîşan bidin.",addIng:"Pêdiviyek binivîse…",miss:"Kêm e",ready:"Her tişt heye"});
+Object.assign(UI.bad,{pickHint:"تشتێن ل مال هەین هەلبژێرە، ئەم دێ خوارنان نیشا دەین.",addIng:"پێدڤیەکێ بنڤیسە…",miss:"کێمە",ready:"هەمی تشت هەیە"});
+Object.assign(UI.ckb,{pickHint:"ئەوەی لە ماڵەوە هەتە هەڵیبژێرە، خواردنەکانت پیشان دەدەین.",addIng:"پێداویستییەک بنووسە…",miss:"کەمە",ready:"هەموو شتێک هەیە"});
+Object.assign(UI.ar,{pickHint:"اختر ما لديك في المطبخ وسنعرض لك ما يمكنك طبخه.",addIng:"اكتب مكوّنًا…",miss:"ينقصك",ready:"كل المكوّنات متوفرة"});
+Object.assign(UI.en,{pickHint:"Tap what you have and we'll show what you can cook.",addIng:"Type an ingredient…",miss:"Missing",ready:"You have everything"});
 Object.assign(UI.en,{show:"Show recipes",more:"More ingredients",quick:"In 15 minutes",veg:"Meatless",kurd:"Kurdish classics",guest:"For guests"});
 const TILES=["tomato","onion","gpepper","carrot","lettuce","potato","eggplant","cucumber","garlic","egg","chicken","meat","rice","cheese","milk","yogurt","banana"].filter(k=>ING[k]);
 const MEAT=["meat","beef","chicken","cwings","chbreast","steakm","fishw"];
@@ -364,7 +378,9 @@ const KURD=["niskan","yaprax","savar","dew","biryani","tepsi","fasuli","nok","ki
 const GUEST=["yaprax","biryani","baklava","kunefe","kebab","tepsi","dolmamix","choccake","roastpot","karni"];
 const COLLS={quick:[r=>r.min<=15,"friedegg"],veg:[r=>["soup","main","salad","dough"].includes(r.cat)&&!r.ing.some(i=>MEAT.includes(i[0])),"falafel"],kurd:[r=>KURD.includes(r.id),"yaprax"],guest:[r=>GUEST.includes(r.id),"baklava"]};
 const KEY="kurdhd-recipes-lang", FKEY="kurdhd-recipes-fav";
-const S={lang:"kmr",cat:"all",q:"",id:null,serv:4,fav:[],have:[],col:null};
+const HKEY="kurdhd-recipes-have";
+const S={lang:"kmr",cat:"all",q:"",iq:"",id:null,serv:4,fav:[],have:[],col:null};
+const keepHave=()=>{try{localStorage.setItem(HKEY,JSON.stringify(S.have))}catch(_){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const plate=r=>`<div class="plate"><img src="img/w/${r.id}.webp" width="1000" height="750" loading="lazy" alt="${esc(r.name[S.lang])}"></div>`;
@@ -378,9 +394,19 @@ function drawHome(){
   $("#cats").innerHTML=["all","soup","main","salad","dough","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
   $("#colls").innerHTML=Object.keys(COLLS).map(k=>`<button type="button" data-col="${k}" aria-pressed="${S.col===k}"><img src="img/s/${COLLS[k][1]}.webp" alt="" loading="lazy"><span>${esc(t[k])}</span></button>`).join("");
   $("#tiles").innerHTML=TILES.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}"><img src="img/ing/${k}.jpg" width="160" height="160" alt="" loading="lazy"><span>${esc(ING[k][L])}</span></button>`).join("");
-  $("#chips").innerHTML=PICK.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}">${esc(ING[k][L])}</button>`).join("")+(S.have.length?`<button type="button" class="clr" id="clear">× ${esc(t.clear)}</button>`:"");
+  drawPick();
   $("#menus").innerHTML=MENUS.map(([k,ids])=>`<section class="menu"><h3>${esc(t[k])}</h3>${ids.map(id=>{const r=byId(id);return `<button type="button" data-id="${id}"><img src="img/s/${id}.webp" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`}).join("")}</section>`).join("");
   drawGrid();
+}
+function drawPick(){
+  const t=UI[S.lang], L=S.lang, q=S.iq.trim().toLowerCase(), sep=L==="kmr"||L==="en"?", ":"، ";
+  $("#ingq").placeholder=t.addIng; $("#ingq").setAttribute("aria-label",t.addIng);
+  $("#basket").innerHTML=S.have.map(k=>`<button type="button" data-have="${k}">${esc(ING[k][L])} <b aria-hidden="true">×</b></button>`).join("")+(S.have.length>1?`<button type="button" class="clr" id="clear">× ${esc(t.clear)}</button>`:"");
+  $("#chips").innerHTML=q?PICK.filter(k=>!S.have.includes(k)&&Object.values(ING[k]).join(" ").toLowerCase().includes(q)).slice(0,10).map(k=>`<button type="button" data-have="${k}" aria-pressed="false">+ ${esc(ING[k][L])}</button>`).join(""):"";
+  const hit=r=>need(r).filter(k=>S.have.includes(k)).length;
+  const top=S.have.length?R.filter(r=>hit(r)>0).sort((a,b)=>hit(b)/need(b).length-hit(a)/need(a).length||a.min-b.min).slice(0,4):[];
+  $("#sugg").innerHTML=top.map(r=>{const miss=need(r).filter(k=>!S.have.includes(k));
+    return `<button type="button" data-id="${r.id}"><img src="img/s/${r.id}.webp" alt="" loading="lazy"><span><strong>${esc(r.name[L])}</strong><span class="${miss.length?"":"ok"}">${miss.length?`${esc(t.miss)}: ${miss.slice(0,4).map(k=>esc(ING[k][L])).join(sep)}${miss.length>4?" +"+(miss.length-4):""}`:`✓ ${esc(t.ready)}`}</span></span><em dir="ltr">${hit(r)}/${need(r).length}</em></button>`}).join("");
 }
 function drawGrid(){
   const t=UI[S.lang], L=S.lang, q=S.q.trim().toLowerCase();
@@ -416,13 +442,13 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.lang){S.lang=b.dataset.lang; try{localStorage.setItem(KEY,S.lang)}catch(_){} draw();}
   else if(b.dataset.fav){const id=b.dataset.fav,i=S.fav.indexOf(id); if(i<0) S.fav.push(id); else S.fav.splice(i,1); try{localStorage.setItem(FKEY,JSON.stringify(S.fav))}catch(_){} draw();}
-  else if(b.dataset.have){const k=b.dataset.have,i=S.have.indexOf(k); if(i<0) S.have.push(k); else S.have.splice(i,1); drawHome();}
+  else if(b.dataset.have){const k=b.dataset.have,i=S.have.indexOf(k); if(i<0) S.have.push(k); else S.have.splice(i,1); S.iq=""; $("#ingq").value=""; keepHave(); drawHome();}
   else if(b.dataset.col){S.col=S.col===b.dataset.col?null:b.dataset.col; drawHome();}
   else if(b.dataset.copy){ if(navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="✓"},()=>{}); }
   else if("print" in b.dataset){ window.print(); }
   else if(b.id==="show"){$("#gridhead").scrollIntoView({behavior:"smooth"});}
   else if(b.dataset.nav){const n=b.dataset.nav; if(n==="rand"){go(R[Math.floor(Math.random()*R.length)].id); return;} if(S.id) go(null); if(n==="fav"){S.cat="fav"; drawHome();} const el=document.getElementById(n==="fav"?"gridhead":n); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"});}
-  else if(b.id==="clear"){S.have=[]; drawHome();}
+  else if(b.id==="clear"){S.have=[]; keepHave(); drawHome();}
   else if(b.id==="rand"){go(R[Math.floor(Math.random()*R.length)].id);}
   else if(b.dataset.cat){S.cat=b.dataset.cat; drawHome();}
   else if(b.dataset.id){go(b.dataset.id);}
@@ -431,9 +457,11 @@ document.addEventListener("click",e=>{
   else if(b.id==="more"&&S.serv<24){S.serv++; drawDetail();}
 });
 $("#q").addEventListener("input",e=>{S.q=e.target.value; drawGrid();});
+$("#ingq").addEventListener("input",e=>{S.iq=e.target.value; drawPick();});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1), id=byId(h)?h:null; if(id!==S.id){S.id=id; if(id) S.serv=byId(id).base; draw();}});
 try{const s=localStorage.getItem(KEY); if(s&&LANGS[s]) S.lang=s;}catch(_){}
 try{const f=JSON.parse(localStorage.getItem(FKEY)||"[]"); if(Array.isArray(f)) S.fav=f.filter(x=>byId(x));}catch(_){}
+try{const v=JSON.parse(localStorage.getItem(HKEY)||"[]"); if(Array.isArray(v)) S.have=v.filter(k=>PICK.includes(k));}catch(_){}
 if(window.matchMedia&&matchMedia("(hover:hover)").matches){
   document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".cardr"); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*8).toFixed(2)+"deg"); c.style.setProperty("--rx",((.5-(e.clientY-r.top)/r.height)*8).toFixed(2)+"deg");});
   document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".cardr"); if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty("--rx"); c.style.removeProperty("--ry");}});
