@@ -1,0 +1,278 @@
+{
+"kmr": {
+"labels": {
+"about": "Derbarê me",
+"contact": "Têkilî",
+"privacy": "Nepenîtî"
+},
+"about": [
+"Buxo Babo Buxo malpereke belaş a tarîfên xwarinê bi kurdî ye. Xwarinên malê yên metbexa kurdî û xwarinên rojane li vir bi Kurmancî, Badînî, Soranî, Erebî, Îngilîzî û Tirkî hatine nivîsandin.",
+"Her tarîf wêneyek, pîvanên rast û gavên zelal hene. Tu dikarî hejmara kesan biguherînî, tarîfan tomar bikî û li gorî tiştên li mala te hene xwarinan bibînî.",
+"Tarîf ji bo vê malperê hatine amadekirin û bo şeş zimanan hatine wergerandin. Wêne ji Pexels in, bi lîsansa wê ya belaş.",
+"Te şaşiyek dît an dixwazî tarîfa xwe bişînî? Ji me re binivîse:"
+],
+"contact": [
+"Ji bo pirs, rastkirin, pêşniyarên tarîfan û daxwazên reklam an hevkariyê, bi e-nameyê ji me re binivîse. Em hewl didin di nav çend rojan de bersivê bidin."
+],
+"privacy": [
+[
+"",
+"Nûkirina dawî: 16 Kanûna Pêşîn 2026."
+],
+[
+"Hesab tune.",
+"Tu ne tomar dibî ne jî têketinê dikî; em nav, e-name an hejmara telefona te napirsin."
+],
+[
+"Li ser cîhaza te tê hilanîn.",
+"Zimanê te, tarîfên tomarkirî û pêdiviyên ku tu hildibijêrî tenê di geroka te de tên hilanîn (local storage). Ji me re nayên şandin. Gava tu daneyên gerokê paqij bikî, ew jî tên jêbirin."
+],
+[
+"Xizmetên ku malperê bar dikin.",
+"Malper li ser GitHub Pages e û tîpên Google Fonts bi kar tîne. Mîna her mêvandarê malperan, ev xizmet dema rûpel vedibe navnîşana IP û agahiyên geroka te dibînin, li gorî polîtîkayên xwe yên nepenîtiyê."
+],
+[
+"Parvekirin.",
+"Bişkokên WhatsApp, Telegram û Facebook tenê lînk in. Heta tu pê li wan nekî, tiştek ji wan xizmetan re nayê şandin."
+],
+[
+"Reklam û statîstîk.",
+"Niha li malperê reklam tune û amûrek şopandina mêvanan nayê bikaranîn. Heke paşê reklamên wek Google AdSense an amûrek statîstîkê bên zêdekirin, dibe ku cookie bi kar bînin; berî wê ev rûpel dê bê nûkirin."
+],
+[
+"Têkilî.",
+"Ji bo pirsên li ser vê polîtîkayê:"
+]
+]
+},
+"bad": {
+"labels": {
+"about": "دەربارەی مە",
+"contact": "پەیوەندی",
+"privacy": "نهێنیپارێزی"
+},
+"about": [
+"Buxo Babo Buxo مالپەڕەکێ بێ بەرامبەرە بۆ ڕێکێن چێکرنا خوارنێ ب کوردی. خوارنێن مالێ یێن مەتبەخا کوردی و خوارنێن ڕۆژانە ل ڤێرە ب کورمانجی، بادینی، سۆرانی، عەرەبی، ئینگلیزی و ترکی هاتینە نڤیسین.",
+"هەر خوارنەکێ وێنەیەک، پیڤانێن دروست و پێنگاڤێن ڕوهن هەنە. تو دشێی هژمارا کەسان بگوهۆڕی، خوارنان پاشکەفت بکەی و ل دویڤ تشتێن ل مالا تە هەین خوارنان ببینی.",
+"ئەڤ ڕێکە بۆ ڤێ مالپەڕێ هاتینە ئامادەکرن و بۆ شەش زمانان هاتینە وەرگێڕان. وێنە ژ Pexels نە، ب مۆلەتا وێ یا بێ بەرامبەر.",
+"تە خەلەتیەک دیت یان دڤێت ڕێکا خۆ بهنێری؟ بۆ مە بنڤیسە:"
+],
+"contact": [
+"بۆ پرسیار، ڕاستڤەکرن، پێشنیارێن خوارنان و داخوازێن ڕیکلام یان هەڤکاریێ، ب ئیمەیلێ بۆ مە بنڤیسە. ئەم هەول ددەین د ناڤ چەند ڕۆژان دا بەرسڤێ بدەین."
+],
+"privacy": [
+[
+"",
+"دویماهیک نویکرن: 16 کانوینا ئێکێ 2026."
+],
+[
+"هەژمار نینە.",
+"تو نە خۆ تۆمار دکەی و نە دچیە ژوور؛ ئەم ناڤ، ئیمەیل یان ژمارا تەلەفۆنا تە ناخوازین."
+],
+[
+"ل سەر ئامیرێ تە دهێتە پاراستن.",
+"زمانێ تە، خوارنێن پاشکەفتکری و ئەو پێدڤیێن تو هەلدبژێری ب تنێ د گەڕۆکا تە دا دهێنە پاراستن (local storage). بۆ مە ناهێنە هنارتن. دەمێ تو داتایێن گەڕۆکێ پاقژ دکەی، ئەو ژی دهێنە ژێبرن."
+],
+[
+"خزمەتێن مالپەڕێ بار دکەن.",
+"مالپەڕ ل سەر GitHub Pages ە و فۆنتێن Google Fonts ب کار دئینیت. وەکی هەر خودانەکێ مالپەڕان، ئەڤ خزمەتە دەمێ لاپەڕ ڤەدبیت ناڤنیشانا IP و پێزانینێن گەڕۆکا تە دبینن، ل دویڤ سیاسەتێن خۆ یێن نهێنیپارێزیێ."
+],
+[
+"پارڤەکرن.",
+"دوگمێن WhatsApp، Telegram و Facebook ب تنێ لینکن. هەتا تو ل سەر وان نەدەی، چ تشت بۆ وان خزمەتان ناهێتە هنارتن."
+],
+[
+"ڕیکلام و ئامار.",
+"نوکە ل مالپەڕێ ڕیکلام نینە و چ ئامیرێن شوینپێهەلگرتنا سەرەدانکەران ناهێنە ب کار ئینان. ئەگەر پاشی ڕیکلامێن وەکی Google AdSense یان ئامیرەکێ ئامارێ بهێنە زێدەکرن، دبیت cookie ب کار بینن؛ بەری هینگێ ئەڤ لاپەڕە دێ هێتە نویکرن."
+],
+[
+"پەیوەندی.",
+"بۆ پرسیارێن ل دۆر ڤێ سیاسەتێ:"
+]
+]
+},
+"ckb": {
+"labels": {
+"about": "دەربارەی ئێمە",
+"contact": "پەیوەندی",
+"privacy": "تایبەتمەندێتی"
+},
+"about": [
+"Buxo Babo Buxo ماڵپەڕێکی بێبەرامبەرە بۆ ڕێچەتەی خواردن بە کوردی. خواردنە ماڵییەکانی چێشتخانەی کوردی و خواردنە ڕۆژانەکان لێرە بە کورمانجی، بادینی، سۆرانی، عەرەبی، ئینگلیزی و تورکی نووسراون.",
+"هەر ڕێچەتەیەک وێنەیەک، پێوانەی ورد و هەنگاوی ڕوونی هەیە. دەتوانیت ژمارەی کەسەکان بگۆڕیت، ڕێچەتەکان پاشەکەوت بکەیت و بەپێی ئەوەی لە ماڵەوە هەتە خواردن بدۆزیتەوە.",
+"ڕێچەتەکان بۆ ئەم ماڵپەڕە ئامادە کراون و بۆ شەش زمان وەرگێڕدراون. وێنەکان لە Pexels ـەوە هاتوون، بە مۆڵەتە بێبەرامبەرەکەی.",
+"هەڵەیەکت بینی یان دەتەوێت ڕێچەتەی خۆت بنێریت؟ بۆمان بنووسە:"
+],
+"contact": [
+"بۆ پرسیار، ڕاستکردنەوە، پێشنیاری ڕێچەتە و داواکاریی ڕیکلام یان هاوکاری، بە ئیمەیڵ بۆمان بنووسە. هەوڵ دەدەین لە ماوەی چەند ڕۆژێکدا وەڵام بدەینەوە."
+],
+"privacy": [
+[
+"",
+"دوایین نوێکردنەوە: 16ی کانوونی یەکەمی 2026."
+],
+[
+"هەژمار نییە.",
+"نە خۆت تۆمار دەکەیت و نە دەچیتە ژوورەوە؛ داوای ناو، ئیمەیڵ یان ژمارەی تەلەفۆنت لێ ناکەین."
+],
+[
+"لەسەر ئامێرەکەت هەڵدەگیرێت.",
+"زمانەکەت، ڕێچەتە پاشەکەوتکراوەکان و ئەو پێداویستییانەی هەڵیاندەبژێریت تەنها لە وێبگەڕەکەی خۆتدا هەڵدەگیرێن (local storage). بۆ ئێمە نانێردرێن. کاتێک داتای وێبگەڕەکەت پاک دەکەیتەوە، ئەوانیش دەسڕێنەوە."
+],
+[
+"ئەو خزمەتگوزارییانەی ماڵپەڕەکە بار دەکەن.",
+"ماڵپەڕەکە لەسەر GitHub Pages ـە و فۆنتی Google Fonts بەکاردەهێنێت. وەک هەر خانەخوێیەکی ماڵپەڕ، ئەم خزمەتگوزارییانە کاتێک پەڕەیەک دەکرێتەوە ناونیشانی IP و زانیاریی وێبگەڕەکەت وەردەگرن، بەپێی سیاسەتی تایبەتمەندێتیی خۆیان."
+],
+[
+"هاوبەشکردن.",
+"دوگمەکانی WhatsApp، Telegram و Facebook تەنها بەستەرن. تا کلیکیان لێ نەکەیت، هیچ شتێک بۆ ئەو خزمەتگوزارییانە نانێردرێت."
+],
+[
+"ڕیکلام و ئامار.",
+"لە ئێستادا ماڵپەڕەکە ڕیکلامی تێدا نییە و هیچ ئامرازێکی بەدواداچوونی سەردانکەران بەکارناهێنێت. ئەگەر دواتر ڕیکلامی وەک Google AdSense یان ئامرازێکی ئامار زیاد بکرێت، لەوانەیە cookie بەکاربهێنێت؛ پێش ئەوە ئەم پەڕەیە نوێ دەکرێتەوە."
+],
+[
+"پەیوەندی.",
+"بۆ پرسیار دەربارەی ئەم سیاسەتە:"
+]
+]
+},
+"ar": {
+"labels": {
+"about": "من نحن",
+"contact": "اتصل بنا",
+"privacy": "سياسة الخصوصية"
+},
+"about": [
+"Buxo Babo Buxo موقع مجاني لوصفات الطبخ الكردية. يجمع أكلات البيت من المطبخ الكردي والأكلات اليومية، وكل وصفة مكتوبة بالكرمانجية والبادينية والسورانية والعربية والإنجليزية والتركية.",
+"لكل وصفة صورة ومقادير دقيقة وخطوات واضحة. يمكنك تغيير عدد الأشخاص، وحفظ الوصفات، والبحث عن أكلات بحسب ما يتوفر في مطبخك.",
+"أُعدّت الوصفات لهذا الموقع وتُرجمت إلى ست لغات. الصور من موقع Pexels وفق رخصته المجانية.",
+"وجدت خطأ أو تريد أن ترسل وصفتك؟ راسلنا على:"
+],
+"contact": [
+"للأسئلة والتصحيحات واقتراح الوصفات وطلبات الإعلان أو التعاون، راسلنا عبر البريد الإلكتروني. نحاول الرد خلال أيام قليلة."
+],
+"privacy": [
+[
+"",
+"آخر تحديث: 16 كانون الأول 2026."
+],
+[
+"لا يوجد حساب.",
+"لا تحتاج إلى التسجيل أو تسجيل الدخول، ولا نطلب اسمك أو بريدك الإلكتروني أو رقم هاتفك."
+],
+[
+"تُحفظ على جهازك.",
+"لغتك والوصفات المحفوظة والمكوّنات التي تختارها تُحفظ في متصفحك فقط (التخزين المحلي) ولا تُرسل إلينا. عند مسح بيانات المتصفح تُحذف."
+],
+[
+"الخدمات التي تشغّل الموقع.",
+"الموقع مستضاف على GitHub Pages ويستخدم خطوطًا من Google Fonts. وكأي مستضيف مواقع، تتلقى هذه الخدمات عنوان IP ومعلومات متصفحك عند فتح الصفحة، وفق سياسات الخصوصية الخاصة بها."
+],
+[
+"المشاركة.",
+"أزرار WhatsApp و Telegram و Facebook روابط عادية. لا يُرسل أي شيء إلى تلك الخدمات ما لم تضغط عليها."
+],
+[
+"الإعلانات والإحصاءات.",
+"لا يعرض الموقع حاليًا إعلانات ولا يستخدم أي أداة لتتبع الزوار. إذا أُضيفت لاحقًا إعلانات مثل Google AdSense أو أداة إحصاءات فقد تستخدم ملفات تعريف الارتباط (cookies)، وسنحدّث هذه الصفحة قبل ذلك."
+],
+[
+"للتواصل.",
+"للأسئلة حول هذه السياسة:"
+]
+]
+},
+"en": {
+"labels": {
+"about": "About",
+"contact": "Contact",
+"privacy": "Privacy"
+},
+"about": [
+"Buxo Babo Buxo is a free recipe site in Kurdish. It brings together home dishes from Kurdish kitchens and everyday favourites, each written in Kurmancî, Badînî, Soranî, Arabic, English and Turkish.",
+"Every recipe has a photo, exact amounts and clear steps. You can change the number of servings, save recipes, and find dishes from what you already have in your kitchen.",
+"The recipes are prepared for this site and translated into six languages. Photos come from Pexels under its free licence.",
+"Found a mistake, or want to send us your own recipe? Write to:"
+],
+"contact": [
+"For questions, corrections, recipe suggestions and advertising or partnership requests, write to us by e-mail. We try to reply within a few days."
+],
+"privacy": [
+[
+"",
+"Last updated: 16 December 2026."
+],
+[
+"No account.",
+"You do not sign up or log in, and we do not ask for your name, e-mail or phone number."
+],
+[
+"Stored on your device.",
+"Your language, saved recipes and the ingredients you pick are kept only in your own browser (local storage). They are not sent to us. Clearing your browser data removes them."
+],
+[
+"Services that load the site.",
+"The site is hosted on GitHub Pages and uses fonts from Google Fonts. Like every website host, these services receive your IP address and browser details when a page loads, under their own privacy policies."
+],
+[
+"Sharing.",
+"The WhatsApp, Telegram and Facebook buttons are plain links. Nothing is sent to those services unless you tap them."
+],
+[
+"Advertising and statistics.",
+"The site currently shows no ads and uses no visitor-tracking tool. If advertising such as Google AdSense or a statistics tool is added later, it may use cookies; this page will be updated first."
+],
+[
+"Contact.",
+"Questions about this policy:"
+]
+]
+},
+"tr": {
+"labels": {
+"about": "Hakkında",
+"contact": "İletişim",
+"privacy": "Gizlilik"
+},
+"about": [
+"Buxo Babo Buxo ücretsiz bir Kürt yemek tarifleri sitesidir. Kürt mutfağının ev yemeklerini ve her gün pişen sevilen tarifleri bir araya getirir; her tarif Kurmancî, Badînî, Soranî, Arapça, İngilizce ve Türkçe yazılmıştır.",
+"Her tarifte fotoğraf, net ölçüler ve anlaşılır adımlar bulunur. Kişi sayısını değiştirebilir, tarifleri kaydedebilir, mutfağınızdaki malzemelere göre yemek bulabilir, alışveriş listesi ve haftalık plan hazırlayabilirsiniz.",
+"Tarifler bu site için hazırlanmış ve altı dile çevrilmiştir. Fotoğraflar Pexels'ten, ücretsiz lisansıyla alınmıştır. Besin değerleri yaklaşık hesaplanmıştır.",
+"Bir hata mı gördünüz ya da kendi tarifinizi mi göndermek istiyorsunuz? Bize yazın:"
+],
+"contact": [
+"Sorular, düzeltmeler, tarif önerileri ve reklam ya da iş birliği talepleri için bize e-posta ile yazın. Birkaç gün içinde yanıt vermeye çalışıyoruz."
+],
+"privacy": [
+[
+"",
+"Son güncelleme: 16 Aralık 2026."
+],
+[
+"Hesap yok.",
+"Üye olmanız ya da giriş yapmanız gerekmez; adınızı, e-posta adresinizi veya telefon numaranızı istemeyiz."
+],
+[
+"Cihazınızda saklanır.",
+"Diliniz, kaydettiğiniz tarifler, seçtiğiniz malzemeler, alışveriş listeniz ve haftalık planınız yalnızca kendi tarayıcınızda saklanır (yerel depolama). Bize gönderilmez. Tarayıcı verilerinizi temizlediğinizde silinir. Site, internet yokken de açılabilmesi için sayfaları ve fotoğrafları cihazınızda önbelleğe alır."
+],
+[
+"Siteyi yükleyen hizmetler.",
+"Site GitHub Pages üzerinde barındırılır ve Google Fonts yazı tiplerini kullanır. Her barındırma hizmeti gibi bu hizmetler de sayfa açılırken IP adresinizi ve tarayıcı bilgilerinizi, kendi gizlilik politikaları çerçevesinde alır."
+],
+[
+"Paylaşım.",
+"WhatsApp, Telegram ve Facebook düğmeleri düz bağlantılardır. Siz dokunmadıkça bu hizmetlere hiçbir şey gönderilmez."
+],
+[
+"Reklam ve istatistik.",
+"Sitede şu anda reklam gösterilmiyor ve ziyaretçi takip aracı kullanılmıyor. İleride Google AdSense gibi reklamlar veya bir istatistik aracı eklenirse çerez kullanabilir; bu sayfa önceden güncellenecektir."
+],
+[
+"İletişim.",
+"Bu politika hakkındaki sorularınız için:"
+]
+]
+}
+}
