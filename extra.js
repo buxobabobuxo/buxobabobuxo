@@ -102,6 +102,8 @@ nav.nav .wrap{overflow:visible;gap:2px}nav.nav button{flex:1;min-width:0;white-s
 #colls .cg small{flex:none;background:rgba(255,255,255,.92);color:#241d22;border-radius:999px;padding:2px 9px;font:700 .78rem/1.5 var(--body);font-variant-numeric:tabular-nums}
 #colls .cg button[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:2px}#colls .cg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (min-width:760px){.cg{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:140px;gap:14px}#colls .cg button{height:auto}#colls .cg button:first-child{grid-column:span 2;grid-row:span 2;height:auto}#colls .cg button:first-child strong{font-size:1.7rem}#colls .cg button:last-child:nth-child(even){grid-column:span 2}}
+.catd{flex:1 1 100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.catd h3{margin:0;font-family:var(--body);font-size:.95rem;font-weight:600}.catd #cats{margin-top:10px}.catd small{color:var(--mint)}
+#picktop{padding-block:12px}#picktop #pick{margin-top:0}
 .tipday{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:10px;font-size:.95rem}.tipday b{color:var(--sumac)}
 #xs{flex:none;font:600 .88rem/1 var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
 .tipl{margin:0;padding-inline-start:1.2em}.tipl li{padding:4px 0}.xf{margin-top:8px}.qs{margin-top:8px}.shopl,.planl{scroll-margin-top:12px}
@@ -180,8 +182,15 @@ drawGrid=function(){ _dg(); const x=document.getElementById("xf"), t=UI[S.lang];
   let n=0; rows.forEach(x=>{ const ok=[...F].every(k=>FT[k](x.r)); if(ok) n++; x.c.style.display=ok&&n<=LIM?"":"none"; });
   const old=document.getElementById("morew"); if(old) old.remove();
   if(n>LIM) g.insertAdjacentHTML("afterend",`<div class="pickgo" id="morew"><button type="button" class="cta2" data-x="more">${esc(t.show)} (+${Math.min(24,n-LIM)})</button></div>`);
+  const cn=document.getElementById("catn"); if(cn) cn.textContent=[S.cat==="all"?"":(S.cat==="fav"?t.fav:t[S.cat]),F.size?"+"+F.size:"",SORT?"↕":""].filter(Boolean).join(" · ");
   const cnt=document.getElementById("count"), em=document.getElementById("empty"); if(cnt) cnt.textContent=n+" / "+R.length; if(em){ em.hidden=n>0; em.textContent=t.none; } };
 document.addEventListener("change",e=>{ if(e.target&&e.target.id==="xs"){ SORT=e.target.value; drawGrid(); } });
+/* home order: kitchen picker first, tip of the day above the search, categories and filters fold away */
+const X6={en:{catf:"Categories & filters"},tr:{catf:"Kategoriler ve filtreler"},kmr:{catf:"Beş û fîlter"},bad:{catf:"پشک و فلتەر"},ckb:{catf:"بەش و فلتەرەکان"},ar:{catf:"الأقسام والفلاتر"}}; Object.keys(X6).forEach(l=>{Object.assign(XS[l],X6[l]); if(UI[l]) Object.assign(UI[l],X6[l]);});
+(function(){ const w=document.querySelector("#home>.wrap"), pk=document.getElementById("pick"), tl=document.querySelector(".tools"), td=document.getElementById("tipday"), ct=document.getElementById("cats"), xf=document.getElementById("xf");
+  const ft=document.querySelector("#home>.feat"); if(ft&&pk){ const top=document.createElement("div"); top.className="wrap"; top.id="picktop"; ft.parentNode.insertBefore(top,ft); top.appendChild(pk); } else if(w&&pk) w.insertBefore(pk,w.firstChild);
+  if(tl&&td) tl.parentNode.insertBefore(td,tl);
+  if(ct&&xf){ const d=document.createElement("details"); d.className="catd"; d.id="catd"; d.innerHTML=`<summary class="xsum"><h3><span data-i18n="catf"></span><small id="catn"></small></h3><i aria-hidden="true">▾</i></summary>`; ct.parentNode.insertBefore(d,ct); d.appendChild(ct); d.appendChild(xf); } })();
 /* instant search suggestions */
 const qi=document.getElementById("q");
 if(qi){ qi.insertAdjacentHTML("afterend",`<div class="sugg qs" id="qs"></div>`);
