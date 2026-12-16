@@ -129,7 +129,9 @@ button,input{font:inherit;color:inherit}
 .rand{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 18px;font-weight:600;cursor:pointer}
 .pick{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;scroll-margin-top:12px}
 .pick h2{font-size:1.25rem;font-weight:800;margin-bottom:12px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.tiles h3{font-family:var(--body);font-size:.82rem;font-weight:600;color:var(--mute);text-transform:none;margin:14px 0 8px}.tiles h3:first-child{margin-top:0}
+.trow{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+@media (max-width:700px){.trow{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:82px;overflow-x:auto;padding:2px 2px 10px;margin-inline:-4px;scroll-snap-type:x proximity;scrollbar-width:thin}.trow button{scroll-snap-align:start}}
 .tiles button{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;cursor:pointer;display:grid;justify-items:center;gap:4px;font-size:.8rem;line-height:1.3}
 .tiles img{width:60px;height:60px;border-radius:50%;object-fit:cover}
 .tiles button[aria-pressed="true"]{border-color:var(--mint);background:var(--card);box-shadow:inset 0 0 0 2px var(--mint)}
@@ -372,7 +374,15 @@ Object.assign(UI.ckb,{pickHint:"ئەوەی لە ماڵەوە هەتە هەڵیب
 Object.assign(UI.ar,{pickHint:"اختر ما لديك في المطبخ وسنعرض لك ما يمكنك طبخه.",addIng:"اكتب مكوّنًا…",miss:"ينقصك",ready:"كل المكوّنات متوفرة"});
 Object.assign(UI.en,{pickHint:"Tap what you have and we'll show what you can cook.",addIng:"Type an ingredient…",miss:"Missing",ready:"You have everything"});
 Object.assign(UI.en,{show:"Show recipes",more:"More ingredients",quick:"In 15 minutes",veg:"Meatless",kurd:"Kurdish classics",guest:"For guests"});
-const TILES=["tomato","onion","gpepper","carrot","lettuce","potato","eggplant","cucumber","garlic","egg","chicken","meat","rice","cheese","milk","yogurt","banana"].filter(k=>ING[k]);
+const TGROUPS=[["g1",["tomato","onion","gpepper","bpepper","carrot","lettuce","potato","eggplant","cucumber","garlic","parsley","fmint","lemon","banana","apple","strawberry","oranges"]],
+ ["g2",["egg","chicken","meat","beef","cheese","milk","yogurt","butter","cream"]],
+ ["g3",["rice","lentil","chickpeas","flour","sugar","oil","ooil","paste","bread","penne","walnut","honey","choc","cocoa"]]].map(([g,ks])=>[g,ks.filter(k=>ING[k]&&PICK.includes(k))]);
+const TILES=TGROUPS.flatMap(g=>g[1]);
+Object.assign(UI.kmr,{g1:"Sebze û fêkî",g2:"Goşt, hêk û şîr",g3:"Ji dolabê"});
+Object.assign(UI.bad,{g1:"زەرزەوات و فێقی",g2:"گۆشت، هێک و شیر",g3:"ژ دۆلابێ"});
+Object.assign(UI.ckb,{g1:"سەوزە و میوە",g2:"گۆشت، هێلکە و شیرەمەنی",g3:"لە دۆڵابەکە"});
+Object.assign(UI.ar,{g1:"خضار وفواكه",g2:"لحوم وبيض وألبان",g3:"من الخزانة"});
+Object.assign(UI.en,{g1:"Vegetables & fruit",g2:"Meat, eggs & dairy",g3:"From the cupboard"});
 const MEAT=["meat","beef","chicken","cwings","chbreast","steakm","fishw"];
 const KURD=["niskan","yaprax","savar","dew","biryani","tepsi","fasuli","nok","kifte","cay","dolmeis","bamya","kebab","mastsoup","dolmamix","friedegg"];
 const GUEST=["yaprax","biryani","baklava","kunefe","kebab","tepsi","dolmamix","choccake","roastpot","karni"];
@@ -393,7 +403,9 @@ function drawHome(){
   $("#feat").innerHTML=`<div><div class="tag">${esc(t.featured)} · ${esc(t[f.cat])}</div><h1>${esc(f.name[L])}</h1><p>${esc(f.desc[L])}</p><div class="meta"><span>${f.min} ${esc(t.min)}</span><span>${f.base} ${esc(t.serv)}</span><span>${esc(t[f.lvl])}</span></div><button type="button" class="cta" data-id="${f.id}">${esc(t.view)}</button></div>${plate(f)}`;
   $("#cats").innerHTML=["all","soup","main","salad","dough","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
   $("#colls").innerHTML=Object.keys(COLLS).map(k=>`<button type="button" data-col="${k}" aria-pressed="${S.col===k}"><img src="img/s/${COLLS[k][1]}.webp" alt="" loading="lazy"><span>${esc(t[k])}</span></button>`).join("");
-  $("#tiles").innerHTML=TILES.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}"><img src="img/ing/${k}.jpg" width="160" height="160" alt="" loading="lazy"><span>${esc(ING[k][L])}</span></button>`).join("");
+  {const sl=[...document.querySelectorAll("#tiles .trow")].map(e=>e.scrollLeft);
+  $("#tiles").innerHTML=TGROUPS.map(([g,ks])=>`<h3>${esc(t[g])}</h3><div class="trow">${ks.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}"><img src="img/ing/${k}.jpg" width="160" height="160" alt="" loading="lazy"><span>${esc(ING[k][L])}</span></button>`).join("")}</div>`).join("");
+  document.querySelectorAll("#tiles .trow").forEach((e,i)=>{if(sl[i]) e.scrollLeft=sl[i];});}
   drawPick();
   $("#menus").innerHTML=MENUS.map(([k,ids])=>`<section class="menu"><h3>${esc(t[k])}</h3>${ids.map(id=>{const r=byId(id);return `<button type="button" data-id="${id}"><img src="img/s/${id}.webp" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`}).join("")}</section>`).join("");
   drawGrid();
