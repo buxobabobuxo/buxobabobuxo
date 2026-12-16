@@ -65,7 +65,7 @@ spinach:[23,2.9,.4,3.6],bread:[265,9,3.2,49,{pc:30}],kadayif:[290,8,1,62],schees
 banana:[89,1.1,.3,23,{pc:120}],broccoli:[34,2.8,.4,7],kcheese:[350,25,27,2],cwings:[120,10,8,0],penne:[371,13,1.5,75],chbreast:[120,22.5,2.6,0,{pc:200}],buns:[280,9,4.5,50,{pc:60}],
 lettuce:[15,1.4,.2,2.9,{pc:15}],flatbread:[275,9,1.2,56,{pc:70}],sumac:[240,4,8,60,{tsp:2.5}],mayo:[680,1,75,.6,{tbsp:14}],dims:[290,0,0,72,{tbsp:20}],sesame:[573,18,50,23],
 creamcheese:[342,6,34,4],biscuit:[450,7,15,72],cream:[340,2,36,3],ladyfinger:[380,8,5,75],mascarpone:[429,5,44,4],oranges:[47,.9,.1,12,{pc:130}],okra:[33,1.9,.2,7.5],
-steakm:[210,21,14,0,{pc:200}],zucchini:[17,1.2,.3,3.1,{pc:200}],cabbage:[25,1.3,.1,5.8],strawberry:[32,.7,.3,7.7],cmilk:[321,8,8.7,54],honey:[304,.3,0,82,{tbsp:21}],cardamom:[311,11,7,68,{tsp:2}],fava:[341,26,1.5,58],wchicken:[215,18,15,0,{pc:1000}],oats:[379,13,6.5,68],ginger:[80,1.8,.8,18],glentil:[352,25,1,60]};
+steakm:[210,21,14,0,{pc:200}],zucchini:[17,1.2,.3,3.1,{pc:200}],cabbage:[25,1.3,.1,5.8],strawberry:[32,.7,.3,7.7],cmilk:[321,8,8.7,54],honey:[304,.3,0,82,{tbsp:21}],cardamom:[311,11,7,68,{tsp:2}],fava:[341,26,1.5,58],wchicken:[215,18,15,0,{pc:1000}],oats:[379,13,6.5,68],ginger:[80,1.8,.8,18],glentil:[352,25,1,60],bpeas:[336,23.5,1.3,60],mung:[347,24,1.2,63],kbeans:[343,23,1.2,60],wheatb:[340,13,2,72],corn:[86,3.3,1.4,19],nori:[35,6,.3,5,{pc:3}],vinegar:[18,0,0,.6,{tbsp:15}],gonion:[32,1.8,.2,7.3,{pc:15}],dill:[43,3.5,1.1,7,{tbsp:2}],chili:[282,12,14,50,{tsp:2}],pmol:[250,0,0,63,{tbsp:20}]};
 const ALIAS={x_milk:"milk",x_sugar:"sugar",x_cocoa:"cocoa",x_ssugar:"sugar",fbulgur:"bulgur"};
 window.nutrition=function(r){
   const s=[0,0,0,0];
