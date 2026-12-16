@@ -457,6 +457,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="more"&&S.serv<24){S.serv++; drawDetail();}
 });
 $("#q").addEventListener("input",e=>{S.q=e.target.value; drawGrid();});
+document.addEventListener("error",e=>{const i=e.target; if(i&&i.tagName==="IMG"&&!i.dataset.fb&&/img\/[sw]\//.test(i.src)){i.dataset.fb="1"; i.src=i.src.replace(/img\/[sw]\/([^.\/]+)\.webp/,"img/$1.jpg");}},true);
 $("#ingq").addEventListener("input",e=>{S.iq=e.target.value; drawPick();});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1), id=byId(h)?h:null; if(id!==S.id){S.id=id; if(id) S.serv=byId(id).base; draw();}});
 try{const s=localStorage.getItem(KEY); if(s&&LANGS[s]) S.lang=s;}catch(_){}
