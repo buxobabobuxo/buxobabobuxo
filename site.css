@@ -1,7 +1,8 @@
 /* Styles for the static recipe pages (the pages search engines read). Same palette as index.html. */
 :root{--bg:#f3f5f0;--card:#fff;--ink:#1f1a1e;--mute:#6a626a;--line:#d9dfd5;--sumac:#8f1e40;--mint:#2c6a4a;--gold:#b9831d;
   --display:"Fraunces","Vazirmatn",Georgia,serif;--body:"Bricolage Grotesque","Vazirmatn",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#141113;--card:#1e1a1d;--ink:#efe9e6;--mute:#aaa1a6;--line:#383036;--sumac:#ee7090;--mint:#7cc79d;--gold:#e2b458;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141113;--card:#1e1a1d;--ink:#efe9e6;--mute:#aaa1a6;--line:#383036;--sumac:#ee7090;--mint:#7cc79d;--gold:#e2b458;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141113;--card:#1e1a1d;--ink:#efe9e6;--mute:#aaa1a6;--line:#383036;--sumac:#ee7090;--mint:#7cc79d;--gold:#e2b458;color-scheme:dark}}
 :root[dir="rtl"]{--display:"Vazirmatn",Tahoma,sans-serif;--body:"Vazirmatn",Tahoma,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
@@ -81,3 +82,5 @@ footer{flex-wrap:wrap}
 .nutg b{font-size:1.05rem;color:var(--sumac);font-variant-numeric:tabular-nums}.nutg span{font-size:.78rem;color:var(--mute)}
 .fl{display:flex;flex-wrap:wrap;gap:6px 14px}
 @media print{.sf{display:none!important}}
+
+.tipl{margin:0;padding-inline-start:1.2em}.tipl li{padding:4px 0}

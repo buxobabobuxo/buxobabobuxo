@@ -10,6 +10,18 @@ kmr:{nutTitle:"Nirxê xurekî (ji bo kesekî, nêzîkî)",protein:"Proteîn",fat
 bad:{nutTitle:"بهایێ خوارنێ (بۆ ئێک کەسی، نێزیکی)",protein:"پرۆتین",fat:"چەوری",carbs:"کاربۆهیدرات",shop:"لیستا کڕینێ",addShop:"ل لیستا کڕینێ زێدە بکە",inShop:"د لیستێ دا ✓",shopEmpty:"لیستا تە ڤالایە. خوارنەکێ ڤەکە و لێ زێدە بکە.",send:"ب WhatsApp بهنێرە",copyL:"کۆپی بکە",plan:"پلانا حەفتیێ",fill:"حەفتیا من پلان بکە",planShop:"حەفتیێ ل لیستا کڕینێ زێدە بکە",days:["شەمبی","ئێکشەمب","دوشەمب","سێشەمب","چارشەمب","پێنجشەمب","ئەینی"],ramadan:"سفرا ڕەمەزانێ",newroz:"نەورۆز",eid:"شرینیێن جەژنێ",winter:"خوارنێن زڤستانێ",i_about:"دەربارەی مە",i_contact:"پەیوەندی",i_privacy:"نهێنیپارێزی"},
 ckb:{nutTitle:"بەهای خۆراکی (بۆ یەک کەس، نزیکەیی)",protein:"پرۆتین",fat:"چەوری",carbs:"کاربۆهیدرات",shop:"لیستی بازاڕکردن",addShop:"بیخە لیستی بازاڕکردن",inShop:"لە لیستەکەدایە ✓",shopEmpty:"لیستەکەت بەتاڵە. ڕێچەتەیەک بکەرەوە و زیادی بکە.",send:"بە WhatsApp بینێرە",copyL:"کۆپی بکە",plan:"پلانی هەفتە",fill:"هەفتەکەم پلان بکە",planShop:"هەفتەکە بخە لیستی بازاڕکردن",days:["شەممە","یەکشەممە","دووشەممە","سێشەممە","چوارشەممە","پێنجشەممە","هەینی"],ramadan:"سفرەی ڕەمەزان",newroz:"نەورۆز",eid:"شیرینیی جەژن",winter:"خواردنی زستان",i_about:"دەربارەی ئێمە",i_contact:"پەیوەندی",i_privacy:"تایبەتمەندێتی"},
 ar:{nutTitle:"القيمة الغذائية (للشخص الواحد، تقريبية)",protein:"بروتين",fat:"دهون",carbs:"كربوهيدرات",shop:"قائمة التسوق",addShop:"أضف إلى قائمة التسوق",inShop:"في القائمة ✓",shopEmpty:"قائمتك فارغة. افتح وصفة وأضفها.",send:"أرسل عبر واتساب",copyL:"نسخ",plan:"خطة الأسبوع",fill:"خطّط أسبوعي",planShop:"أضف الأسبوع إلى قائمة التسوق",days:["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],ramadan:"مائدة رمضان",newroz:"نوروز",eid:"حلويات العيد",winter:"أكلات الشتاء",i_about:"من نحن",i_contact:"اتصل بنا",i_privacy:"سياسة الخصوصية"}};
+const X2={en:{f_gf:"Gluten-free",tipsTitle:"Tips & swaps"},tr:{f_gf:"Glütensiz",tipsTitle:"Püf noktaları ve alternatifler"},kmr:{f_gf:"Bê gluten",tipsTitle:"Şîret û alternatîf"},bad:{f_gf:"بێ گلوتین",tipsTitle:"شیرەت و جهگر"},ckb:{f_gf:"بێ گلوتین",tipsTitle:"ئامۆژگاری و جێگرەوە"},ar:{f_gf:"خالٍ من الغلوتين",tipsTitle:"نصائح وبدائل"}};
+Object.keys(X2).forEach(l=>Object.assign(XS[l],X2[l]));
+/* tips shown when a recipe uses the ingredient */
+const TIPS={
+butter:{en:"No butter? Use the same amount of oil.",tr:"Tereyağı yoksa aynı miktarda sıvı yağ kullanın.",kmr:"Nivîşk tune? Bi heman pîvanê rûn bi kar bîne.",bad:"نڤیشک نینە؟ ب هەمان پیڤانێ ڕوین ب کار بینە.",ckb:"کەرەت نییە؟ هەمان بڕ ڕۆن بەکاربهێنە.",ar:"لا توجد زبدة؟ استخدم الكمية نفسها من الزيت."},
+yogurt:{en:"No yogurt? Milk with a spoon of lemon juice works too.",tr:"Yoğurt yoksa bir kaşık limon suyu eklenmiş süt de olur.",kmr:"Mast tune? Şîrê bi kevçiyek ava lîmonê jî dibe.",bad:"ماست نینە؟ شیرێ دگەل کەڤچیەکێ ئاڤا لیمۆنێ ژی دبیت.",ckb:"ماستت نییە؟ شیر لەگەڵ کەوچکێک ئاوی لیمۆ دەبێت.",ar:"لا يوجد لبن؟ يصلح الحليب مع ملعقة عصير ليمون."},
+lemon:{en:"No lemon? Use half the amount of vinegar.",tr:"Limon yoksa yarısı kadar sirke kullanın.",kmr:"Lîmon tune? Nîvê pîvanê sihik bi kar bîne.",bad:"لیمۆن نینە؟ نیڤا پیڤانێ سهک ب کار بینە.",ckb:"لیمۆت نییە؟ نیوەی بڕەکە سرکە بەکاربهێنە.",ar:"لا يوجد ليمون؟ استخدم نصف الكمية من الخل."},
+paste:{en:"No tomato paste? Use three times as much grated tomato and cook a little longer.",tr:"Salça yoksa üç katı rendelenmiş domates kullanıp biraz daha uzun pişirin.",kmr:"Salçe tune? Sê qat bacansorê rendekirî bi kar bîne û hinekî bêtir bipêje.",bad:"دۆشاڤا باجانسۆران نینە؟ سێ جاران باجانسۆرێن ڕەندەکری ب کار بینە و پیچەک پتر بپەژینە.",ckb:"دۆشاوی تەماتەت نییە؟ سێ ئەوەندە تەماتەی ڕەندەکراو بەکاربهێنە و کەمێک زیاتر لێی بنێ.",ar:"لا يوجد معجون طماطم؟ استخدم ثلاثة أضعافه طماطم مبشورة واطبخ مدة أطول قليلًا."},
+meat:{en:"For a meatless version, use boiled lentils or chickpeas instead of the meat.",tr:"Etsiz yapmak için et yerine haşlanmış mercimek veya nohut kullanın.",kmr:"Ji bo bê goşt, li şûna goşt nîsk an nokên kelandî bi kar bîne.",bad:"بۆ بێ گۆشت، ل جهێ گۆشتی نیسک یان نۆکێن کەلاندی ب کار بینە.",ckb:"بۆ بێ گۆشت، لەجیاتی گۆشت نیسک یان نۆکی کوڵاو بەکاربهێنە.",ar:"لنسخة بلا لحم، استخدم العدس أو الحمص المسلوق بدل اللحم."},
+bp:{en:"No baking powder? Use half a teaspoon of baking soda with a little lemon juice.",tr:"Kabartma tozu yoksa yarım çay kaşığı karbonat ve biraz limon suyu kullanın.",kmr:"Baking powder tune? Nîv kevçiyê biçûk karbonat bi hinek ava lîmonê bi kar bîne.",bad:"بێکینگ پاودەر نینە؟ نیڤ کەڤچیێ بچویک کاربۆنات دگەل پیچەک ئاڤا لیمۆنێ ب کار بینە.",ckb:"بێکینگ پاودەرت نییە؟ نیو کەوچکی بچووک سۆدا لەگەڵ کەمێک ئاوی لیمۆ بەکاربهێنە.",ar:"لا يوجد بيكنغ باودر؟ استخدم نصف ملعقة صغيرة من بيكربونات الصودا مع قليل من عصير الليمون."},
+rice:{en:"Rinse the rice until the water runs clear so it cooks fluffy.",tr:"Pirinci suyu berraklaşana kadar yıkarsanız tane tane olur.",kmr:"Birincê bişo heta av zelal bibe; wê demê dane dane dipije.",bad:"برنجێ بشۆ هەتا ئاڤ زەلال دبیت؛ هینگێ دانە دانە دپەژیت.",ckb:"برنجەکە بشۆ تا ئاوەکەی ڕوون دەبێتەوە؛ ئەو کاتە دەنک دەنک دەکوڵێت.",ar:"اغسل الأرز حتى يصفو الماء ليصبح مفلفلًا."}};
+window.tipsFor=(r,L)=>Object.keys(TIPS).filter(k=>r.ing.some(i=>i[0]===k)).slice(0,3).map(k=>TIPS[k][L]||TIPS[k].en);
 window.XS=XS;
 Object.keys(XS).forEach(l=>{ if(UI[l]) Object.assign(UI[l],XS[l]); });
 const DIR=l=>l==="kmr"?"ku":l;
@@ -61,6 +73,7 @@ const fmt=(v,u)=>{ if(u==="g"||u==="ml") return String(v>=50?Math.round(v/5)*5:M
 /* ---- sections on the home page ---- */
 const style=document.createElement("style");
 style.textContent=`.xsec{margin-top:26px}.xsum{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none}.xsum::-webkit-details-marker{display:none}.xsum h2{margin:0}.xsum small{font-family:var(--body);font-size:.85rem;color:var(--mint);margin-inline-start:8px}.xsum i{font-style:normal;color:var(--mute);transition:transform .2s}details[open]>.xsum i{transform:rotate(180deg)}details[open]>.xsum{margin-bottom:4px}.xsec h2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tipl{margin:0;padding-inline-start:1.2em}.tipl li{padding:4px 0}.xf{margin-top:8px}.qs{margin-top:8px}.shopl,.planl{scroll-margin-top:12px}
 .nut{margin-top:22px}.nutg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.nutg div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px;display:grid}.nutg b{font-size:1.05rem;color:var(--sumac);font-variant-numeric:tabular-nums}.nutg span{font-size:.78rem;color:var(--mute)}
 .xbtn{font:600 .9rem/1.2 var(--body);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;text-decoration:none;display:inline-block}
 .xbtn.on{background:var(--mint);border-color:var(--mint);color:var(--bg)}.xbtn.go{background:var(--sumac);border-color:var(--sumac);color:var(--bg)}.xbtn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
@@ -104,7 +117,8 @@ function decorate(){
   const r=byId(S.id), d=document.getElementById("detail"); if(!r||!d) return; const t=UI[S.lang];
   const shr=d.querySelector(".shr"), on=shop.some(x=>x.id===r.id);
   if(shr) shr.insertAdjacentHTML("afterbegin",`<button type="button" class="xbtn${on?" on":""}" data-x="shop" data-xid="${r.id}">${esc(on?t.inShop:t.addShop)}</button>`);
-  const cols=d.querySelector(".cols"); if(cols) cols.insertAdjacentHTML("afterend",nutBox(r,t));
+  const tips=window.tipsFor(r,S.lang);
+  const cols=d.querySelector(".cols"); if(cols) cols.insertAdjacentHTML("afterend",nutBox(r,t)+(tips.length?`<section class="box nut"><h2>${esc(t.tipsTitle)}</h2><ul class="tipl">${tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""));
 }
 function footer(){
   const el=document.getElementById("infolinks"); if(!el) return; const t=UI[S.lang], d=DIR(S.lang);
@@ -113,14 +127,33 @@ function footer(){
 
 /* hook the app's render functions */
 const _dd=drawDetail, _dh=drawHome, _dr=draw;
-drawDetail=function(){ _dd(); decorate(); };
+drawDetail=function(){ _dd(); decorate(); if(window.BBBui) BBBui(); };
+/* filters: quick, easy, meatless, gluten-free, light */
+const GLUTEN=["flour","bread","bulgur","fbulgur","semolina","penne","spaghetti","yufka","phyllo","crumbs","vermicelli","biscuit","kadayif","buns","flatbread","ladyfinger"];
+const FT={fast:r=>r.min<=30,easy:r=>r.lvl==="easy",veg:r=>!r.ing.some(i=>MEAT.includes(i[0])),gf:r=>!r.ing.some(i=>GLUTEN.includes(i[0])),light:r=>window.nutrition(r).kcal<=400};
+const F=new Set();
+const fl=(k,t)=>k==="fast"?"≤ 30 "+t.min:k==="easy"?t.easy:k==="veg"?t.veg:k==="gf"?t.f_gf:"≤ 400 kcal";
+const cats=document.getElementById("cats"); if(cats) cats.insertAdjacentHTML("afterend",`<div class="cats xf" id="xf" role="group"></div>`);
+const _dg=drawGrid;
+drawGrid=function(){ _dg(); const x=document.getElementById("xf"), t=UI[S.lang]; if(x) x.innerHTML=Object.keys(FT).map(k=>`<button type="button" data-x="filt" data-f="${k}" aria-pressed="${F.has(k)}">${esc(fl(k,t))}</button>`).join("");
+  if(!F.size) return; let n=0; document.querySelectorAll("#grid .cardr").forEach(c=>{ const o=c.querySelector("[data-id]"), r=o&&byId(o.dataset.id), ok=r&&[...F].every(k=>FT[k](r)); c.style.display=ok?"":"none"; if(ok) n++; });
+  const cnt=document.getElementById("count"), em=document.getElementById("empty"); if(cnt) cnt.textContent=n+" / "+R.length; if(em){ em.hidden=n>0; em.textContent=t.none; } };
+/* instant search suggestions */
+const qi=document.getElementById("q");
+if(qi){ qi.insertAdjacentHTML("afterend",`<div class="sugg qs" id="qs"></div>`);
+  const qs=document.getElementById("qs"), paint=()=>{ const q=qi.value.trim().toLowerCase(), L=S.lang; qs.innerHTML=q.length<2?"":R.filter(r=>Object.values(r.name).join(" ").toLowerCase().includes(q)).slice(0,5).map(r=>`<button type="button" data-id="${r.id}"><img src="img/s/${r.id}.webp" alt="" loading="lazy"><span><strong>${esc(r.name[L])}</strong><span>${r.min} ${esc(UI[L].min)} · ${esc(UI[L][r.cat])}</span></span></button>`).join(""); };
+  qi.addEventListener("input",paint); qi.addEventListener("search",paint); document.addEventListener("click",e=>{ if(e.target.closest("#qs [data-id]")){ qs.innerHTML=""; } }); }
+/* smooth page change where the browser supports it */
+const _go=go;
+go=function(id){ if(document.startViewTransition&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)) document.startViewTransition(()=>_go(id)); else _go(id); };
 drawHome=function(){ _dh(); drawPlan(); drawShop(); const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
-draw=function(){ _dr(); footer(); };
+draw=function(){ _dr(); footer(); if(window.BBBui) BBBui(); };
 
 const jump=id=>{ const el=document.getElementById(id); if(el&&el.tagName==="DETAILS") el.open=true; if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"}); };
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-x]"); if(!b) return; const x=b.dataset.x;
-  if(x==="goto"){ if(S.id) go(null); setTimeout(()=>jump(b.dataset.t),30); }
+  if(x==="filt"){ const k=b.dataset.f; if(F.has(k)) F.delete(k); else F.add(k); drawGrid(); }
+  else if(x==="goto"){ if(S.id) go(null); setTimeout(()=>jump(b.dataset.t),30); }
   else if(x==="shop"){ const id=b.dataset.xid, i=shop.findIndex(s=>s.id===id); if(i<0) shop.push({id,serv:S.serv}); else shop.splice(i,1); save(SKEY,shop); drawDetail(); }
   else if(x==="unshop"){ shop=shop.filter(s=>s.id!==b.dataset.xid); save(SKEY,shop); drawShop(); }
   else if(x==="shopclear"){ shop=[]; done=[]; save(SKEY,shop); save(CKEY,done); drawShop(); }
@@ -135,13 +168,19 @@ document.addEventListener("change",e=>{ const k=e.target&&e.target.dataset&&e.ta
   if(e.target.checked){ if(!done.includes(k)) done.push(k); } else done=done.filter(x=>x!==k); save(CKEY,done);
   const wa=document.querySelector("#shop .wa"); if(wa) wa.href="https://wa.me/?text="+encodeURIComponent(shopText()); });
 
+window.BBBgo=function(k){ if(S.id) _go(null); const i=document.getElementById("q");
+  if(k==="home"){ window.scrollTo({top:0,behavior:"smooth"}); }
+  else if(k==="search"){ jump("q"); if(i) setTimeout(()=>i.focus(),250); }
+  else if(k==="saved"){ S.cat="fav"; drawHome(); jump("gridhead"); }
+  else if(k==="list"){ jump("shop"); } else if(k==="plan"){ jump("plan"); } };
 /* links from the static pages: ?q=…&l=… and #shop / #plan */
 let target=null;
 try{
   const p=new URLSearchParams(location.search), l=p.get("l"), q=p.get("q");
   if(l&&LANGS[l]){ S.lang=l; try{localStorage.setItem("kurdhd-recipes-lang",l);}catch(_){} }
   if(q){ S.q=q; const i=document.getElementById("q"); if(i) i.value=q; target="gridhead"; }
-  if(l||q){ try{history.replaceState(null,"",location.pathname+location.hash);}catch(_){} }
+  const g=p.get("go"); if(g) setTimeout(()=>window.BBBgo(g),160);
+  if(l||q||g){ try{history.replaceState(null,"",location.pathname+location.hash);}catch(_){} }
 }catch(_){}
 const h=location.hash.slice(1); if(h==="shop"||h==="plan") target=h;
 window.addEventListener("hashchange",()=>{ const x=location.hash.slice(1); if(x==="shop"||x==="plan") setTimeout(()=>jump(x),60); });

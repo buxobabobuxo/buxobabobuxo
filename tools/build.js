@@ -65,6 +65,7 @@ ${alternates.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}site.css?v=${VER}">
 <script src="${up}site.js?v=${VER}" defer></script>
+<script src="${up}ui.js?v=${VER}" defer></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
 <body>
@@ -75,7 +76,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 </div></header>
 ${nav}
 ${body}
-<footer class="wrap"><span dir="ltr">${SITE} · 2026</span><nav class="fl">${["about", "contact", "privacy"].map(k => `<a href="${up}${dir}/${k}/">${esc(PAGES[L].labels[k])}</a>`).join("")}<a href="${up}?l=${L}#shop">${esc(XS[L].shop)}</a><a href="${up}?l=${L}#plan">${esc(XS[L].plan)}</a></nav><a href="https://www.pexels.com" rel="noopener">${esc(CREDIT[L])}</a></footer>
+<footer class="wrap"><span dir="ltr">${SITE} · 2026</span><nav class="fl">${["about", "contact", "privacy"].map(k => `<a href="${up}${dir}/${k}/">${esc(PAGES[L].labels[k])}</a>`).join("")}<a href="${up}?l=${L}#shop">${esc(XS[L].shop)}</a><a href="${up}?l=${L}#plan">${esc(XS[L].plan)}</a></nav></footer>
 </body>
 </html>
 `;
@@ -132,6 +133,7 @@ ${CATS.map(c => `<section><h2><a href="cat/${c}/" style="color:inherit;text-deco
       const cook = r.min - r.prep;
       const x = TX[L], shareText = encodeURIComponent(`${r.name[L]} ${url}`), eu = encodeURIComponent(url);
       const nu = nutrition(r), X = XS[L];
+      const tips = w.tipsFor(r, L);
       const jsonld = [{ "@context": "https://schema.org", "@type": "Recipe", name: r.name[L], description: r.desc[L], image: [img], inLanguage: hl,
         alternateName: LANGS.filter(a => a[0] !== L).map(a => r.name[a[0]]).filter((n, i, a) => n !== r.name[L] && a.indexOf(n) === i),
         author: { "@type": "Organization", name: SITE }, datePublished: "2026-12-14", recipeCategory: t[r.cat], recipeYield: `${r.base}`, prepTime: `PT${r.prep}M`, ...(cook > 0 ? { cookTime: `PT${cook}M` } : {}), totalTime: `PT${r.min}M`, nutrition: { "@type": "NutritionInformation", calories: `${nu.kcal} kcal`, proteinContent: `${nu.p} g`, fatContent: `${nu.f} g`, carbohydrateContent: `${nu.c} g` },
@@ -149,6 +151,7 @@ ${CATS.map(c => `<section><h2><a href="cat/${c}/" style="color:inherit;text-deco
 <div class="cols"><section class="box"><h2>${esc(t.ing)}</h2><ul class="ing">${ings.map(([n, q, v, u]) => `<li><label><input type="checkbox"><span>${esc(n)}</span></label><b><span data-v="${v}" data-u="${u}">${esc(qty(v, u))}</span> ${esc(t[u])}</b></li>`).join("")}</ul></section>
 <section class="box"><h2>${esc(t.method)}</h2><ol class="method">${r.steps[L].map(s => `<li><label><input type="checkbox"><span>${esc(s)}</span></label></li>`).join("")}</ol></section></div>
 <section class="box nut"><h2>${esc(X.nutTitle)}</h2><div class="nutg"><div><b>${nu.kcal}</b><span>kcal</span></div><div><b>${nu.p} g</b><span>${esc(X.protein)}</span></div><div><b>${nu.f} g</b><span>${esc(X.fat)}</span></div><div><b>${nu.c} g</b><span>${esc(X.carbs)}</span></div></div></section>
+${tips.length ? `<section class="box nut"><h2>${esc(X.tipsTitle)}</h2><ul class="tipl">${tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
 <p class="aka">${esc(AKA[L])}: ${LANGS.filter(a => a[0] !== L).map(([k, dd, h, d2]) => `<a href="../../${dd}/${r.id}/" lang="${h}" dir="${d2}" hreflang="${h}">${esc(r.name[k])}</a>`).join(" · ")}</p></article>
 <section><h2>${esc(t[r.cat])}</h2><div class="grid">${more.map(x => card(x, "../../")).join("")}</div></section></main>` }));
       urls.push([url, recAlt]);
