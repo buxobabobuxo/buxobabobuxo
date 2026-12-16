@@ -31,6 +31,7 @@ const TX = { // action labels on recipe pages
   ar: { share: "مشاركة", copy: "نسخ الرابط", copied: "تم النسخ", print: "طباعة", awake: "إبقاء الشاشة مضاءة", nf: "الصفحة غير موجودة" },
   en: { share: "Share", copy: "Copy link", copied: "Copied", print: "Print", awake: "Keep screen on", nf: "Page not found" },
   tr: { share: "Paylaş", copy: "Bağlantıyı kopyala", copied: "Kopyalandı", print: "Yazdır", awake: "Ekranı açık tut", nf: "Sayfa bulunamadı" } };
+const VER = Date.now().toString(36);
 const TODAY = new Date().toISOString().slice(0, 10);
 const CATS = ["soup", "main", "salad", "dough", "sweet", "drink"];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -62,8 +63,8 @@ ${alternates.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">
 <meta name="theme-color" content="#fbf1e7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${up}site.css">
-<script src="${up}site.js" defer></script>
+<link rel="stylesheet" href="${up}site.css?v=${VER}">
+<script src="${up}site.js?v=${VER}" defer></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
 <body>

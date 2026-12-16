@@ -137,7 +137,7 @@ button,input{font:inherit;color:inherit}
 .tiles button{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;cursor:pointer;display:grid;justify-items:center;gap:4px;font-size:.8rem;line-height:1.3}
 .tiles img{width:60px;height:60px;border-radius:50%;object-fit:cover}
 .tiles button[aria-pressed="true"]{border-color:var(--mint);background:var(--card);box-shadow:inset 0 0 0 2px var(--mint)}
-#picktog{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:start}#picktog small{font-family:var(--body);font-size:.85rem;color:var(--mint);margin-inline-start:8px}#picktog i{font-style:normal;color:var(--mute);transition:transform .2s}#picktog[aria-expanded="true"] i{transform:rotate(180deg)}.pick h2:has(#picktog[aria-expanded="false"]){margin-bottom:0}#pickbody{margin-top:14px}
+#picktog{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none}#picktog::-webkit-details-marker{display:none}#picktog h2{margin:0}#picktog small{font-family:var(--body);font-size:.85rem;color:var(--mint);margin-inline-start:8px}#picktog i{font-style:normal;color:var(--mute);transition:transform .2s}#pick[open] #picktog i{transform:rotate(180deg)}#pickbody{margin-top:14px}
 .pickhint{color:var(--mute);margin:-6px 0 12px;font-size:.95rem}
 .basket{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.basket:empty,.pick .chips:empty,.sugg:empty{display:none}
 .basket button{background:var(--mint);color:var(--bg);border:0;border-radius:999px;padding:8px 13px;font-size:.88rem;cursor:pointer}
@@ -177,9 +177,9 @@ button,input{font:inherit;color:inherit}
     <button type="button" class="rand" id="rand" data-i18n="today">Îro çi çêkim?</button>
     <div class="cats" id="cats" role="group"></div>
   </div>
-  <section class="pick" id="pick"><h2><button type="button" id="picktog" aria-expanded="false" aria-controls="pickbody"><span><span data-i18n="pickTitle">Li malê çi heye?</span><small id="pickn"></small></span><i aria-hidden="true">▾</i></button></h2><div id="pickbody" hidden><p class="pickhint" data-i18n="pickHint"></p><div class="basket" id="basket"></div><div class="tiles" id="tiles"></div>
+  <details class="pick" id="pick"><summary id="picktog"><h2><span data-i18n="pickTitle">Li malê çi heye?</span><small id="pickn"></small></h2><i aria-hidden="true">▾</i></summary><div id="pickbody"><p class="pickhint" data-i18n="pickHint"></p><div class="basket" id="basket"></div><div class="tiles" id="tiles"></div>
     <div class="addrow"><input id="ingq" type="search" autocomplete="off" enterkeyhint="search"></div><div class="chips" id="chips"></div><div class="sugg" id="sugg"></div>
-    <div class="pickgo"><button type="button" class="cta2" id="show" disabled></button></div></div></section>
+    <div class="pickgo"><button type="button" class="cta2" id="show" disabled></button></div></div></details>
   <div class="head" id="gridhead"><h2 data-i18n="recipes">Xwarin</h2><small id="count"></small></div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden></p>
@@ -244,11 +244,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;paddi
 </style>
 <footer class="wrap"><span dir="ltr">Buxo Babo Buxo · 2026</span><nav id="langlinks" style="display:flex;flex-wrap:wrap;gap:6px 14px"><a href="ku/">Kurmancî</a><a href="bad/">بادینی</a><a href="ckb/">سۆرانی</a><a href="ar/">العربية</a><a href="en/">English</a><a href="tr/">Türkçe</a></nav><span data-i18n="art">Wêne: Pexels</span></footer>
 
-<script src="recipes-1.js"></script>
-<script src="recipes-2.js"></script>
-<script src="recipes-3.js"></script>
-<script src="recipes-4.js"></script>
-<script src="recipes-tr.js"></script>
+<script src="recipes-1.js?v=12161740"></script>
+<script src="recipes-2.js?v=12161740"></script>
+<script src="recipes-3.js?v=12161740"></script>
+<script src="recipes-4.js?v=12161740"></script>
+<script src="recipes-tr.js?v=12161740"></script>
 <script>
 const LANGS={kmr:{dir:"ltr",lang:"kmr"},bad:{dir:"rtl",lang:"kmr-Arab"},ckb:{dir:"rtl",lang:"ckb"},ar:{dir:"rtl",lang:"ar"},en:{dir:"ltr",lang:"en"},tr:{dir:"ltr",lang:"tr"}};
 const UI={
@@ -464,7 +464,7 @@ document.addEventListener("click",e=>{
   else if(b.dataset.copy){ if(navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="✓"},()=>{}); }
   else if("print" in b.dataset){ window.print(); }
   else if(b.id==="show"){$("#gridhead").scrollIntoView({behavior:"smooth"});}
-  else if(b.dataset.nav){const n=b.dataset.nav; if(n==="rand"){go(R[Math.floor(Math.random()*R.length)].id); return;} if(S.id) go(null); if(n==="fav"){S.cat="fav"; drawHome();} const el=document.getElementById(n==="fav"?"gridhead":n); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"});}
+  else if(b.dataset.nav){const n=b.dataset.nav; if(n==="rand"){go(R[Math.floor(Math.random()*R.length)].id); return;} if(S.id) go(null); if(n==="fav"){S.cat="fav"; drawHome();} if(n==="pick"){const d=$("#pick"); if(d) d.open=true;} const el=document.getElementById(n==="fav"?"gridhead":n); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"});}
   else if(b.id==="clear"){S.have=[]; keepHave(); drawHome();}
   else if(b.id==="rand"){go(R[Math.floor(Math.random()*R.length)].id);}
   else if(b.dataset.cat){S.cat=b.dataset.cat; drawHome();}
@@ -488,6 +488,6 @@ if(/claude/.test(location.hostname)) document.getElementById("langlinks").hidden
 const h0=location.hash.slice(1); if(byId(h0)){S.id=h0; S.serv=byId(h0).base;}
 draw();
 </script>
-<script src="extra.js"></script>
+<script src="extra.js?v=12161740"></script>
 </body>
 </html>
