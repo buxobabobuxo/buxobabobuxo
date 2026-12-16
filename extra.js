@@ -90,6 +90,18 @@ const style=document.createElement("style");
 style.textContent=`.xsec{margin-top:26px}.xsum{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none}.xsum::-webkit-details-marker{display:none}.xsum h2{margin:0}.xsum small{font-family:var(--body);font-size:.85rem;color:var(--mint);margin-inline-start:8px}.xsum i{font-style:normal;color:var(--mute);transition:transform .2s}details[open]>.xsum i{transform:rotate(180deg)}details[open]>.xsum{margin-bottom:4px}.xsec h2{display:flex;justify-content:space-between;align-items:center;gap:10px}
 nav.nav .wrap{overflow:visible;gap:2px}nav.nav button{flex:1;min-width:0;white-space:normal;line-height:1.25;font-size:.84rem;padding:10px 6px;text-align:center}
 @media (max-width:640px){#grid.grid{grid-template-columns:minmax(0,1fr);gap:10px}#grid .cardr .open{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}#grid .cardr .plate{aspect-ratio:auto;height:100%;min-height:108px}#grid .cardr .txt{padding:10px 44px 10px 12px;padding-inline:12px 44px;gap:2px}#grid .cardr .d{display:none}#grid .cardr h3{font-size:1.05rem}#grid .cardr .m{border-top:0;padding-top:2px;margin-top:2px;gap:10px;font-size:.8rem;flex-wrap:wrap}#grid .fav{inset-block-start:8px;inset-inline-end:8px;width:34px;height:34px}#grid .match{inset-block-start:auto;inset-block-end:8px;inset-inline-start:8px}}
+#colls.colls{display:block;overflow:visible;padding-block:20px 4px}
+.cgh{font-size:1.15rem;font-weight:800;margin:14px 0 10px}.cgh:first-child{margin-top:0}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#colls .cg button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;min-width:0;height:104px;border-radius:16px;overflow:hidden;background:#241d22;box-shadow:0 2px 0 var(--line),0 14px 22px -14px rgba(40,20,10,.55);transition:transform .15s ease}
+#colls .cg button:first-child{grid-column:span 2;height:150px}#colls .cg button:last-child:nth-child(even){grid-column:span 2}
+#colls .cg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;box-shadow:none;transition:transform .5s ease}
+#colls .cg button:hover img{transform:scale(1.06)}#colls .cg button:active{transform:scale(.98)}
+#colls .cg span{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:10px 12px;background:linear-gradient(180deg,rgba(20,12,14,0) 30%,rgba(20,12,14,.82));color:#fff;text-align:start}
+#colls .cg strong{font-family:var(--display);font-size:1rem;line-height:1.25;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.5)}#colls .cg button:first-child strong{font-size:1.3rem}
+#colls .cg small{flex:none;background:rgba(255,255,255,.92);color:#241d22;border-radius:999px;padding:2px 9px;font:700 .78rem/1.5 var(--body);font-variant-numeric:tabular-nums}
+#colls .cg button[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:2px}#colls .cg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (min-width:760px){.cg{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:140px;gap:14px}#colls .cg button{height:auto}#colls .cg button:first-child{grid-column:span 2;grid-row:span 2;height:auto}#colls .cg button:first-child strong{font-size:1.7rem}#colls .cg button:last-child:nth-child(even){grid-column:span 2}}
 .tipday{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:10px;font-size:.95rem}.tipday b{color:var(--sumac)}
 #xs{flex:none;font:600 .88rem/1 var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
 .tipl{margin:0;padding-inline-start:1.2em}.tipl li{padding:4px 0}.xf{margin-top:8px}.qs{margin-top:8px}.shopl,.planl{scroll-margin-top:12px}
@@ -175,10 +187,18 @@ const qi=document.getElementById("q");
 if(qi){ qi.insertAdjacentHTML("afterend",`<div class="sugg qs" id="qs"></div>`);
   const qs=document.getElementById("qs"), paint=()=>{ const q=qi.value.trim().toLowerCase(), L=S.lang; qs.innerHTML=q.length<2?"":R.filter(r=>Object.values(r.name).join(" ").toLowerCase().includes(q)).slice(0,5).map(r=>`<button type="button" data-id="${r.id}"><img src="img/s/${r.id}.webp" alt="" loading="lazy"><span><strong>${esc(r.name[L])}</strong><span>${r.min} ${esc(UI[L].min)} · ${esc(UI[L][r.cat])}</span></span></button>`).join(""); };
   qi.addEventListener("input",paint); qi.addEventListener("search",paint); document.addEventListener("click",e=>{ if(e.target.closest("#qs [data-id]")){ qs.innerHTML=""; } }); }
+document.addEventListener("click",e=>{ if(e.target.closest("#colls [data-col]")) setTimeout(()=>{ if(S.col){ const el=document.getElementById("gridhead"); if(el) el.scrollIntoView({behavior:"smooth"}); } },60); });
 /* smooth page change where the browser supports it */
 const _go=go;
 go=function(id){ if(document.startViewTransition&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)) document.startViewTransition(()=>_go(id)); else _go(id); };
-drawHome=function(){ _dh(); drawPlan(); drawShop(); const td=document.getElementById("tipday"); if(td) td.innerHTML=`<b>${esc(UI[S.lang].tipDay)}:</b> ${esc(window.dailyTip(S.lang))}`; const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
+const X5={en:{cgA:"Collections",cgB:"Healthy & light"},tr:{cgA:"Koleksiyonlar",cgB:"Sağlıklı ve hafif"},kmr:{cgA:"Berhevok",cgB:"Saxlem û sivik"},bad:{cgA:"کۆمەلە",cgB:"ساخلەم و سڤک"},ckb:{cgA:"کۆمەڵەکان",cgB:"تەندروست و سووک"},ar:{cgA:"مجموعات",cgB:"صحي وخفيف"}}; Object.keys(X5).forEach(l=>{Object.assign(XS[l],X5[l]); if(UI[l]) Object.assign(UI[l],X5[l]);});
+/* collections as a photo mosaic in two groups, instead of one sideways-scrolling row */
+const CG=[["cgA",["kurd","guest","ramadan","newroz","eid","winter","quick","veg"]],["cgB",["protein2","lowcal","diab","dsweet","natural"]]];
+function drawColls(){
+  const el=document.getElementById("colls"); if(!el) return; const t=UI[S.lang];
+  el.innerHTML=CG.map(([g,ks])=>`<h2 class="cgh">${esc(t[g])}</h2><div class="cg">${ks.filter(k=>COLLS[k]).map((k,i)=>`<button type="button" data-col="${k}" aria-pressed="${S.col===k}"><img src="img/${i?"s":"w"}/${COLLS[k][1]}.webp" alt="" loading="lazy"><span><strong>${esc(t[k])}</strong><small>${R.filter(COLLS[k][0]).length}</small></span></button>`).join("")}</div>`).join("");
+}
+drawHome=function(){ _dh(); drawColls(); drawPlan(); drawShop(); const td=document.getElementById("tipday"); if(td) td.innerHTML=`<b>${esc(UI[S.lang].tipDay)}:</b> ${esc(window.dailyTip(S.lang))}`; const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
 draw=function(){ _dr(); footer(); if(window.BBBui) BBBui(); };
 
 const jump=id=>{ const el=document.getElementById(id); if(el&&el.tagName==="DETAILS") el.open=true; if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"}); };
