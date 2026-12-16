@@ -8,7 +8,7 @@
 "about": [
 "Buxo Babo Buxo malpereke belaş a tarîfên xwarinê bi kurdî ye. Xwarinên malê yên metbexa kurdî û xwarinên rojane li vir bi Kurmancî, Badînî, Soranî, Erebî, Îngilîzî û Tirkî hatine nivîsandin.",
 "Her tarîf wêneyek, pîvanên rast û gavên zelal hene. Tu dikarî hejmara kesan biguherînî, tarîfan tomar bikî û li gorî tiştên li mala te hene xwarinan bibînî.",
-"Tarîf ji bo vê malperê hatine amadekirin û bo şeş zimanan hatine wergerandin. Wêne ji Pexels in, bi lîsansa wê ya belaş.",
+"Tarîf ji bo vê malperê hatine amadekirin û bo şeş zimanan hatine wergerandin.",
 "Te şaşiyek dît an dixwazî tarîfa xwe bişînî? Ji me re binivîse:"
 ],
 "contact": [
@@ -25,7 +25,7 @@
 ],
 [
 "Li ser cîhaza te tê hilanîn.",
-"Zimanê te, tarîfên tomarkirî û pêdiviyên ku tu hildibijêrî tenê di geroka te de tên hilanîn (local storage). Ji me re nayên şandin. Gava tu daneyên gerokê paqij bikî, ew jî tên jêbirin."
+"Zimanê te, tarîfên tomarkirî, pêdiviyên ku tu hildibijêrî, lîsteya kirînê û plana hefteyê tenê di geroka te de tên hilanîn (local storage). Ji me re nayên şandin. Gava tu daneyên gerokê paqij bikî, ew jî tên jêbirin. Ji bo ku malper bê înternet jî vebe, rûpel û wêneyan li ser cîhaza te di cache de hiltîne."
 ],
 [
 "Xizmetên ku malperê bar dikin.",
@@ -54,7 +54,7 @@
 "about": [
 "Buxo Babo Buxo مالپەڕەکێ بێ بەرامبەرە بۆ ڕێکێن چێکرنا خوارنێ ب کوردی. خوارنێن مالێ یێن مەتبەخا کوردی و خوارنێن ڕۆژانە ل ڤێرە ب کورمانجی، بادینی، سۆرانی، عەرەبی، ئینگلیزی و ترکی هاتینە نڤیسین.",
 "هەر خوارنەکێ وێنەیەک، پیڤانێن دروست و پێنگاڤێن ڕوهن هەنە. تو دشێی هژمارا کەسان بگوهۆڕی، خوارنان پاشکەفت بکەی و ل دویڤ تشتێن ل مالا تە هەین خوارنان ببینی.",
-"ئەڤ ڕێکە بۆ ڤێ مالپەڕێ هاتینە ئامادەکرن و بۆ شەش زمانان هاتینە وەرگێڕان. وێنە ژ Pexels نە، ب مۆلەتا وێ یا بێ بەرامبەر.",
+"ئەڤ ڕێکە بۆ ڤێ مالپەڕێ هاتینە ئامادەکرن و بۆ شەش زمانان هاتینە وەرگێڕان.",
 "تە خەلەتیەک دیت یان دڤێت ڕێکا خۆ بهنێری؟ بۆ مە بنڤیسە:"
 ],
 "contact": [
@@ -71,7 +71,7 @@
 ],
 [
 "ل سەر ئامیرێ تە دهێتە پاراستن.",
-"زمانێ تە، خوارنێن پاشکەفتکری و ئەو پێدڤیێن تو هەلدبژێری ب تنێ د گەڕۆکا تە دا دهێنە پاراستن (local storage). بۆ مە ناهێنە هنارتن. دەمێ تو داتایێن گەڕۆکێ پاقژ دکەی، ئەو ژی دهێنە ژێبرن."
+"زمانێ تە، خوارنێن پاشکەفتکری، ئەو پێدڤیێن تو هەلدبژێری، لیستا کڕینێ و پلانا حەفتیێ ب تنێ د گەڕۆکا تە دا دهێنە پاراستن (local storage). بۆ مە ناهێنە هنارتن. دەمێ تو داتایێن گەڕۆکێ پاقژ دکەی، ئەو ژی دهێنە ژێبرن. دا کو مالپەڕ بێ ئینتەرنێت ژی ڤەببیت، لاپەڕ و وێنەیان ل سەر ئامیرێ تە د کاشێ دا دپارێزیت."
 ],
 [
 "خزمەتێن مالپەڕێ بار دکەن.",
@@ -100,7 +100,7 @@
 "about": [
 "Buxo Babo Buxo ماڵپەڕێکی بێبەرامبەرە بۆ ڕێچەتەی خواردن بە کوردی. خواردنە ماڵییەکانی چێشتخانەی کوردی و خواردنە ڕۆژانەکان لێرە بە کورمانجی، بادینی، سۆرانی، عەرەبی، ئینگلیزی و تورکی نووسراون.",
 "هەر ڕێچەتەیەک وێنەیەک، پێوانەی ورد و هەنگاوی ڕوونی هەیە. دەتوانیت ژمارەی کەسەکان بگۆڕیت، ڕێچەتەکان پاشەکەوت بکەیت و بەپێی ئەوەی لە ماڵەوە هەتە خواردن بدۆزیتەوە.",
-"ڕێچەتەکان بۆ ئەم ماڵپەڕە ئامادە کراون و بۆ شەش زمان وەرگێڕدراون. وێنەکان لە Pexels ـەوە هاتوون، بە مۆڵەتە بێبەرامبەرەکەی.",
+"ڕێچەتەکان بۆ ئەم ماڵپەڕە ئامادە کراون و بۆ شەش زمان وەرگێڕدراون.",
 "هەڵەیەکت بینی یان دەتەوێت ڕێچەتەی خۆت بنێریت؟ بۆمان بنووسە:"
 ],
 "contact": [
@@ -117,7 +117,7 @@
 ],
 [
 "لەسەر ئامێرەکەت هەڵدەگیرێت.",
-"زمانەکەت، ڕێچەتە پاشەکەوتکراوەکان و ئەو پێداویستییانەی هەڵیاندەبژێریت تەنها لە وێبگەڕەکەی خۆتدا هەڵدەگیرێن (local storage). بۆ ئێمە نانێردرێن. کاتێک داتای وێبگەڕەکەت پاک دەکەیتەوە، ئەوانیش دەسڕێنەوە."
+"زمانەکەت، ڕێچەتە پاشەکەوتکراوەکان، ئەو پێداویستییانەی هەڵیاندەبژێریت، لیستی بازاڕکردن و پلانی هەفتەکەت تەنها لە وێبگەڕەکەی خۆتدا هەڵدەگیرێن (local storage). بۆ ئێمە نانێردرێن. کاتێک داتای وێبگەڕەکەت پاک دەکەیتەوە، ئەوانیش دەسڕێنەوە. بۆ ئەوەی ماڵپەڕەکە بەبێ ئینتەرنێتیش بکرێتەوە، پەڕە و وێنەکان لەسەر ئامێرەکەت لە کاشدا هەڵدەگرێت."
 ],
 [
 "ئەو خزمەتگوزارییانەی ماڵپەڕەکە بار دەکەن.",
@@ -146,7 +146,7 @@
 "about": [
 "Buxo Babo Buxo موقع مجاني لوصفات الطبخ الكردية. يجمع أكلات البيت من المطبخ الكردي والأكلات اليومية، وكل وصفة مكتوبة بالكرمانجية والبادينية والسورانية والعربية والإنجليزية والتركية.",
 "لكل وصفة صورة ومقادير دقيقة وخطوات واضحة. يمكنك تغيير عدد الأشخاص، وحفظ الوصفات، والبحث عن أكلات بحسب ما يتوفر في مطبخك.",
-"أُعدّت الوصفات لهذا الموقع وتُرجمت إلى ست لغات. الصور من موقع Pexels وفق رخصته المجانية.",
+"أُعدّت الوصفات لهذا الموقع وتُرجمت إلى ست لغات.",
 "وجدت خطأ أو تريد أن ترسل وصفتك؟ راسلنا على:"
 ],
 "contact": [
@@ -163,7 +163,7 @@
 ],
 [
 "تُحفظ على جهازك.",
-"لغتك والوصفات المحفوظة والمكوّنات التي تختارها تُحفظ في متصفحك فقط (التخزين المحلي) ولا تُرسل إلينا. عند مسح بيانات المتصفح تُحذف."
+"لغتك والوصفات المحفوظة والمكوّنات التي تختارها وقائمة التسوق وخطة الأسبوع تُحفظ في متصفحك فقط (التخزين المحلي) ولا تُرسل إلينا. عند مسح بيانات المتصفح تُحذف. ولكي يفتح الموقع من دون إنترنت، يخزّن الصفحات والصور مؤقتًا على جهازك."
 ],
 [
 "الخدمات التي تشغّل الموقع.",
@@ -192,7 +192,7 @@
 "about": [
 "Buxo Babo Buxo is a free recipe site in Kurdish. It brings together home dishes from Kurdish kitchens and everyday favourites, each written in Kurmancî, Badînî, Soranî, Arabic, English and Turkish.",
 "Every recipe has a photo, exact amounts and clear steps. You can change the number of servings, save recipes, and find dishes from what you already have in your kitchen.",
-"The recipes are prepared for this site and translated into six languages. Photos come from Pexels under its free licence.",
+"The recipes are prepared for this site and translated into six languages.",
 "Found a mistake, or want to send us your own recipe? Write to:"
 ],
 "contact": [
@@ -209,7 +209,7 @@
 ],
 [
 "Stored on your device.",
-"Your language, saved recipes and the ingredients you pick are kept only in your own browser (local storage). They are not sent to us. Clearing your browser data removes them."
+"Your language, saved recipes, the ingredients you pick, your shopping list and your weekly plan are kept only in your own browser (local storage). They are not sent to us. Clearing your browser data removes them. So that the site also opens without internet, it stores pages and photos in a cache on your device."
 ],
 [
 "Services that load the site.",
@@ -238,7 +238,7 @@
 "about": [
 "Buxo Babo Buxo ücretsiz bir Kürt yemek tarifleri sitesidir. Kürt mutfağının ev yemeklerini ve her gün pişen sevilen tarifleri bir araya getirir; her tarif Kurmancî, Badînî, Soranî, Arapça, İngilizce ve Türkçe yazılmıştır.",
 "Her tarifte fotoğraf, net ölçüler ve anlaşılır adımlar bulunur. Kişi sayısını değiştirebilir, tarifleri kaydedebilir, mutfağınızdaki malzemelere göre yemek bulabilir, alışveriş listesi ve haftalık plan hazırlayabilirsiniz.",
-"Tarifler bu site için hazırlanmış ve altı dile çevrilmiştir. Fotoğraflar Pexels'ten, ücretsiz lisansıyla alınmıştır. Besin değerleri yaklaşık hesaplanmıştır.",
+"Tarifler bu site için hazırlanmış ve altı dile çevrilmiştir. Besin değerleri yaklaşık hesaplanmıştır.",
 "Bir hata mı gördünüz ya da kendi tarifinizi mi göndermek istiyorsunuz? Bize yazın:"
 ],
 "contact": [

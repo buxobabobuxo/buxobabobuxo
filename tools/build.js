@@ -116,7 +116,7 @@ ${body}
     }
     { const url = `${BASE}${dir}/health/`, alt = LANGS.map(([, dd, h, , n]) => [h, `${BASE}${dd}/health/`, n]).concat([["x-default", `${BASE}ku/health/`]]), HH = w.HEALTH[L];
       write(`${dir}/health/index.html`, page({ L, dir, hl, d, up: "../../", nav: nav("../../", "-"), title: `${HH.title} – ${HOME[L][0]} | ${SITE}`, desc: HH.lead, canonical: url, alternates: alt, image: `${BASE}img/grillchicken.jpg`,
-        body: `<main class="wrap prose"><p class="crumb"><a href="../">${esc(t.back)}</a></p>${w.healthHTML(L, XS[L])}</main><script src="../../health.js?v=${VER}" defer></script>` }));
+        body: `<main class="wrap prose"><p class="crumb"><a href="../">${esc(t.back)}</a></p>${w.healthHTML(L, XS[L])}</main><script type="application/json" id="hd">${JSON.stringify(R.map(r => { const n = nutrition(r); return { i: r.id, n: r.name[L], c: r.cat, k: n.kcal, p: n.p, s: w.eval("COLLS").dsweet[0](r) || w.eval("COLLS").natural[0](r) ? 0 : (r.cat === "sweet" || r.cat === "drink" ? 1 : 0) }; })).replace(/</g, "\\u003c")}</script><script src="../../health.js?v=${VER}" defer></script>` }));
       urls.push([url, alt]); }
     const mail = `<a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>`;
     for (const k of ["about", "contact", "privacy"]) {

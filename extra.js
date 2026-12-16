@@ -23,7 +23,12 @@ paste:{en:"No tomato paste? Use three times as much grated tomato and cook a lit
 meat:{en:"For a meatless version, use boiled lentils or chickpeas instead of the meat.",tr:"Etsiz yapmak için et yerine haşlanmış mercimek veya nohut kullanın.",kmr:"Ji bo bê goşt, li şûna goşt nîsk an nokên kelandî bi kar bîne.",bad:"بۆ بێ گۆشت، ل جهێ گۆشتی نیسک یان نۆکێن کەلاندی ب کار بینە.",ckb:"بۆ بێ گۆشت، لەجیاتی گۆشت نیسک یان نۆکی کوڵاو بەکاربهێنە.",ar:"لنسخة بلا لحم، استخدم العدس أو الحمص المسلوق بدل اللحم."},
 bp:{en:"No baking powder? Use half a teaspoon of baking soda with a little lemon juice.",tr:"Kabartma tozu yoksa yarım çay kaşığı karbonat ve biraz limon suyu kullanın.",kmr:"Baking powder tune? Nîv kevçiyê biçûk karbonat bi hinek ava lîmonê bi kar bîne.",bad:"بێکینگ پاودەر نینە؟ نیڤ کەڤچیێ بچویک کاربۆنات دگەل پیچەک ئاڤا لیمۆنێ ب کار بینە.",ckb:"بێکینگ پاودەرت نییە؟ نیو کەوچکی بچووک سۆدا لەگەڵ کەمێک ئاوی لیمۆ بەکاربهێنە.",ar:"لا يوجد بيكنغ باودر؟ استخدم نصف ملعقة صغيرة من بيكربونات الصودا مع قليل من عصير الليمون."},
 rice:{en:"Rinse the rice until the water runs clear so it cooks fluffy.",tr:"Pirinci suyu berraklaşana kadar yıkarsanız tane tane olur.",kmr:"Birincê bişo heta av zelal bibe; wê demê dane dane dipije.",bad:"برنجێ بشۆ هەتا ئاڤ زەلال دبیت؛ هینگێ دانە دانە دپەژیت.",ckb:"برنجەکە بشۆ تا ئاوەکەی ڕوون دەبێتەوە؛ ئەو کاتە دەنک دەنک دەکوڵێت.",ar:"اغسل الأرز حتى يصفو الماء ليصبح مفلفلًا."}};
-window.tipsFor=(r,L)=>Object.keys(TIPS).filter(k=>r.ing.some(i=>i[0]===k)).slice(0,3).map(k=>TIPS[k][L]||TIPS[k].en);
+const DAILY=[{"en": "Salt the pasta water well; it is the only chance to season the pasta itself.", "tr": "Makarna suyunu iyice tuzlayın; makarnanın kendisini tatlandırmanın tek yolu budur.", "kmr": "Ava makarnayê baş bi xwê bike; ev tenê derfet e ku makarna bi xwe tamdar bibe.", "bad": "ئاڤا مەعکەرۆنێ باش ب خوێ بکە؛ ئەڤە ب تنێ دەلیڤەیە کو مەعکەرۆنە ب خۆ تامدار ببیت.", "ckb": "ئاوی مەعکەرۆنییەکە باش خوێ بکە؛ ئەمە تاکە دەرفەتە بۆ تامدارکردنی مەعکەرۆنییەکە خۆی.", "ar": "ملّح ماء المعكرونة جيدًا؛ فهي الفرصة الوحيدة لتتبيل المعكرونة نفسها."}, {"en": "Let meat rest for 5 minutes after cooking so it stays juicy.", "tr": "Eti piştikten sonra 5 dakika dinlendirin; suyunu içinde tutar.", "kmr": "Piştî pijandinê goşt 5 deqîqe bihêle; bi vî awayî avdar dimîne.", "bad": "پشتی پەحتنێ گۆشتی 5 خولەکان بهێلە؛ ب ڤی ڕەنگی ئاڤدار دمینیت.", "ckb": "دوای لێنان گۆشتەکە 5 خولەک دابنێ؛ بەم شێوەیە ئاودار دەمێنێتەوە.", "ar": "اترك اللحم يرتاح 5 دقائق بعد الطهي ليبقى طريًّا."}, {"en": "Dry potatoes very well before frying; water makes them soggy.", "tr": "Patatesi kızartmadan önce çok iyi kurulayın; su onu yumuşatır.", "kmr": "Berî sorkirinê kartolan pir baş ziwa bike; av wan nerm dike.", "bad": "بەری سۆرکرنێ پەتاتان گەلەک باش هشک بکە؛ ئاڤ وان نەرم دکەت.", "ckb": "پێش سوورکردنەوە پەتاتەکان زۆر باش وشک بکەرەوە؛ ئاو نەرمیان دەکات.", "ar": "جفّف البطاطا جيدًا قبل القلي؛ الماء يجعلها طرية."}, {"en": "Add garlic late; burnt garlic turns bitter.", "tr": "Sarımsağı geç ekleyin; yanan sarımsak acılaşır.", "kmr": "Sîrê dereng zêde bike; sîrê şewitî tal dibe.", "bad": "سیری درەنگ زێدە بکە؛ سیرێ سۆتی تەحل دبیت.", "ckb": "سیر درەنگ زیاد بکە؛ سیری سووتاو تاڵ دەبێت.", "ar": "أضف الثوم في آخر الطهي؛ الثوم المحروق يصبح مرًّا."}, {"en": "Taste before serving and adjust the salt and lemon.", "tr": "Servisten önce tadına bakıp tuzunu ve limonunu ayarlayın.", "kmr": "Berî pêşkêşkirinê tam bike û xwê û lîmonê rast bike.", "bad": "بەری پێشکێشکرنێ تام بکە و خوێ و لیمۆنێ ڕاست بکە.", "ckb": "پێش پێشکەشکردن تامی بکە و خوێ و لیمۆکەی ڕێک بخە.", "ar": "تذوّق قبل التقديم واضبط الملح والليمون."}, {"en": "A pinch of salt makes sweet desserts taste fuller.", "tr": "Bir tutam tuz tatlıların tadını belirginleştirir.", "kmr": "Piçek xwê tama şîrîniyan xurttir dike.", "bad": "پیچەک خوێ تاما شرینیان بهێزتر دکەت.", "ckb": "تۆزێک خوێ تامی شیرینییەکان بەهێزتر دەکات.", "ar": "رشّة ملح تجعل طعم الحلويات أغنى."}, {"en": "Do not open the oven during the first 20 minutes of baking a cake.", "tr": "Kek pişerken ilk 20 dakika fırının kapağını açmayın.", "kmr": "Di 20 deqîqeyên pêşîn ên pijandina kekê de deriyê firinê veneke.", "bad": "د 20 خولەکێن ئێکێ یێن پەحتنا کێکی دا دەرگەهێ فرنێ ڤەنەکە.", "ckb": "لە 20 خولەکی یەکەمی برژاندنی کێکدا دەرگای فڕنەکە مەکەرەوە.", "ar": "لا تفتح الفرن في أول 20 دقيقة من خبز الكيك."}, {"en": "Soak beans and chickpeas overnight; they cook faster and more evenly.", "tr": "Fasulye ve nohudu bir gece suda bekletin; daha çabuk ve eşit pişer.", "kmr": "Fasûlî û nokan şevekê di avê de bihêle; zûtir û wekhev dipijin.", "bad": "فاسۆلی و نۆکان شەڤەکێ د ئاڤێ دا بهێلە؛ زویتر و وەکهەڤ دپەژن.", "ckb": "فاسۆلیا و نۆک شەوێک لە ئاودا دابنێ؛ خێراتر و یەکسانتر دەکوڵێن.", "ar": "انقع الفاصولياء والحمص ليلة كاملة؛ ينضجان أسرع وبشكل متساوٍ."}];
+const X4={en:{tipDay:"Tip of the day",sort:"Sort"},tr:{tipDay:"Günün püf noktası",sort:"Sırala"},kmr:{tipDay:"Şîreta rojê",sort:"Rêz bike"},bad:{tipDay:"شیرەتا ڕۆژێ",sort:"ڕێز بکە"},ckb:{tipDay:"ئامۆژگاریی ئەمڕۆ",sort:"ڕیز بکە"},ar:{tipDay:"نصيحة اليوم",sort:"ترتيب"}}; Object.keys(X4).forEach(l=>Object.assign(XS[l],X4[l]));
+const DAY=Math.floor(Date.now()/864e5);
+window.dailyTip=L=>{const d=DAILY[DAY%DAILY.length]; return d[L]||d.en;};
+/* two ingredient tips (rotating by day) plus the tip of the day */
+window.tipsFor=(r,L)=>{const ks=Object.keys(TIPS).filter(k=>r.ing.some(i=>i[0]===k)), n=ks.length, pick=n?[ks[DAY%n],ks[(DAY+1)%n]].filter((k,i,a)=>a.indexOf(k)===i):[]; return pick.map(k=>TIPS[k][L]||TIPS[k].en).concat([window.dailyTip(L)]);};
 window.XS=XS;
 Object.keys(XS).forEach(l=>{ if(UI[l]) Object.assign(UI[l],XS[l]); });
 const DIR=l=>l==="kmr"?"ku":l;
@@ -81,6 +86,10 @@ const fmt=(v,u)=>{ if(u==="g"||u==="ml") return String(v>=50?Math.round(v/5)*5:M
 /* ---- sections on the home page ---- */
 const style=document.createElement("style");
 style.textContent=`.xsec{margin-top:26px}.xsum{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none}.xsum::-webkit-details-marker{display:none}.xsum h2{margin:0}.xsum small{font-family:var(--body);font-size:.85rem;color:var(--mint);margin-inline-start:8px}.xsum i{font-style:normal;color:var(--mute);transition:transform .2s}details[open]>.xsum i{transform:rotate(180deg)}details[open]>.xsum{margin-bottom:4px}.xsec h2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav.nav .wrap{overflow:visible;gap:2px}nav.nav button{flex:1;min-width:0;white-space:normal;line-height:1.25;font-size:.84rem;padding:10px 6px;text-align:center}
+@media (max-width:640px){#grid.grid{grid-template-columns:minmax(0,1fr);gap:10px}#grid .cardr .open{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}#grid .cardr .plate{aspect-ratio:auto;height:100%;min-height:108px}#grid .cardr .txt{padding:10px 44px 10px 12px;padding-inline:12px 44px;gap:2px}#grid .cardr .d{display:none}#grid .cardr h3{font-size:1.05rem}#grid .cardr .m{border-top:0;padding-top:2px;margin-top:2px;gap:10px;font-size:.8rem;flex-wrap:wrap}#grid .fav{inset-block-start:8px;inset-inline-end:8px;width:34px;height:34px}#grid .match{inset-block-start:auto;inset-block-end:8px;inset-inline-start:8px}}
+.tipday{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:10px;font-size:.95rem}.tipday b{color:var(--sumac)}
+#xs{flex:none;font:600 .88rem/1 var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
 .tipl{margin:0;padding-inline-start:1.2em}.tipl li{padding:4px 0}.xf{margin-top:8px}.qs{margin-top:8px}.shopl,.planl{scroll-margin-top:12px}
 .nut{margin-top:22px}.nutg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.nutg div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px;display:grid}.nutg b{font-size:1.05rem;color:var(--sumac);font-variant-numeric:tabular-nums}.nutg span{font-size:.78rem;color:var(--mute)}
 .xbtn{font:600 .9rem/1.2 var(--body);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;text-decoration:none;display:inline-block}
@@ -94,9 +103,13 @@ style.textContent=`.xsec{margin-top:26px}.xsum{display:flex;justify-content:spac
 @media print{.nav,.xrow,.xbtn{display:none!important}}`;
 document.head.appendChild(style);
 const wrap=document.querySelector("#home>.wrap");
-if(wrap){ wrap.insertAdjacentHTML("beforeend",`<details class="pick xsec" id="plan"></details><section class="pick xsec" id="shop"></section>`); }
+if(wrap){ wrap.insertAdjacentHTML("beforeend",`<details class="pick xsec" id="plan"></details><details class="pick xsec" id="shop"></details>`); }
 const navw=document.querySelector(".nav .wrap");
-if(navw){ navw.insertAdjacentHTML("beforeend",`<button type="button" data-x="goto" data-t="plan" data-i18n="plan"></button><button type="button" data-x="goto" data-t="shop" data-i18n="shop"></button><button type="button" data-x="health" data-i18n="health"></button>`); }
+if(navw){ navw.querySelectorAll('[data-nav="menushead"],[data-nav="fav"],[data-nav="gridhead"]').forEach(b=>b.remove()); navw.insertAdjacentHTML("beforeend",`<button type="button" data-x="health" data-i18n="health"></button>`); }
+/* shorter home page: menus fold away, tip of the day under the search tools */
+const mh=document.getElementById("menushead"), mb=document.getElementById("menus");
+if(mh&&mb){ const d=document.createElement("details"); d.className="pick xsec"; d.id="menusd"; mh.parentNode.insertBefore(d,mh); const s=document.createElement("summary"); s.className="xsum"; s.appendChild(mh.querySelector("h2")); s.insertAdjacentHTML("beforeend",`<i aria-hidden="true">▾</i>`); d.appendChild(s); d.appendChild(mb); mh.remove(); }
+const tools=document.querySelector(".tools"); if(tools) tools.insertAdjacentHTML("afterend",`<p class="tipday" id="tipday"></p>`);
 const foot=document.querySelector("footer");
 if(foot){ foot.insertAdjacentHTML("beforeend",`<nav id="infolinks" style="display:flex;flex-wrap:wrap;gap:6px 14px"></nav>`); }
 
@@ -110,7 +123,7 @@ function shopText(){ const t=UI[S.lang], L=S.lang; return t.shop+"\n"+shopItems(
 function drawShop(){
   const el=document.getElementById("shop"); if(!el) return; const t=UI[S.lang], L=S.lang, items=shopItems();
   done=done.filter(k=>items.some(x=>x.key===k));
-  el.innerHTML=`<h2>${esc(t.shop)}</h2>`+(shop.length?`<div class="basket" style="margin-top:10px">${shop.map(x=>`<button type="button" data-x="unshop" data-xid="${x.id}">${esc(byId(x.id).name[L])} <b aria-hidden="true">×</b></button>`).join("")}${shop.length>1?`<button type="button" class="clr" data-x="shopclear">× ${esc(t.clear)}</button>`:""}</div>
+  el.innerHTML=`<summary class="xsum"><h2>${esc(t.shop)}${shop.length?`<small>(${items.length})</small>`:""}</h2><i aria-hidden="true">▾</i></summary>`+(shop.length?`<div class="basket" style="margin-top:10px">${shop.map(x=>`<button type="button" data-x="unshop" data-xid="${x.id}">${esc(byId(x.id).name[L])} <b aria-hidden="true">×</b></button>`).join("")}${shop.length>1?`<button type="button" class="clr" data-x="shopclear">× ${esc(t.clear)}</button>`:""}</div>
   <ul class="shopl">${items.map(x=>`<li><label><input type="checkbox" data-tick="${x.key}"${done.includes(x.key)?" checked":""}><span>${esc(ING[x.k][L])}</span></label><b>${fmt(x.a,x.u)} ${esc(t[x.u])}</b></li>`).join("")}</ul>
   <div class="xrow"><a class="xbtn wa" href="https://wa.me/?text=${encodeURIComponent(shopText())}" target="_blank" rel="noopener">${esc(t.send)}</a><button type="button" class="xbtn" data-x="shopcopy">${esc(t.copyL)}</button></div>`:`<p class="pickhint" style="margin:8px 0 0">${esc(t.shopEmpty)}</p>`);
 }
@@ -139,13 +152,22 @@ drawDetail=function(){ _dd(); decorate(); if(window.BBBui) BBBui(); };
 /* filters: quick, easy, meatless, gluten-free, light */
 const GLUTEN=["flour","bread","bulgur","fbulgur","semolina","penne","spaghetti","yufka","phyllo","crumbs","vermicelli","biscuit","kadayif","buns","flatbread","ladyfinger"];
 const FT={fast:r=>r.min<=30,easy:r=>r.lvl==="easy",veg:r=>!r.ing.some(i=>MEAT.includes(i[0])),gf:r=>!r.ing.some(i=>GLUTEN.includes(i[0])),light:r=>window.nutrition(r).kcal<=400};
-const F=new Set();
+const F=new Set(); let SORT="", LIM=12, lastSig="";
 const fl=(k,t)=>k==="fast"?"≤ 30 "+t.min:k==="easy"?t.easy:k==="veg"?t.veg:k==="gf"?t.f_gf:"≤ 400 kcal";
 const cats=document.getElementById("cats"); if(cats) cats.insertAdjacentHTML("afterend",`<div class="cats xf" id="xf" role="group"></div>`);
 const _dg=drawGrid;
 drawGrid=function(){ _dg(); const x=document.getElementById("xf"), t=UI[S.lang]; if(x) x.innerHTML=Object.keys(FT).map(k=>`<button type="button" data-x="filt" data-f="${k}" aria-pressed="${F.has(k)}">${esc(fl(k,t))}</button>`).join("");
-  if(!F.size) return; let n=0; document.querySelectorAll("#grid .cardr").forEach(c=>{ const o=c.querySelector("[data-id]"), r=o&&byId(o.dataset.id), ok=r&&[...F].every(k=>FT[k](r)); c.style.display=ok?"":"none"; if(ok) n++; });
+  if(x) x.insertAdjacentHTML("beforeend",`<select id="xs" aria-label="${esc(t.sort)}"><option value="">${esc(t.sort)}</option><option value="time">⏱ ${esc(t.min)} ↑</option><option value="kcal">kcal ↑</option><option value="prot">${esc(t.protein)} ↓</option></select>`);
+  const sel=document.getElementById("xs"); if(sel) sel.value=SORT;
+  const g=document.getElementById("grid"), sig=[S.cat,S.col,S.q,[...F],SORT,S.have.length].join("|"); if(sig!==lastSig){ LIM=12; lastSig=sig; }
+  let rows=[...g.querySelectorAll(".cardr")].map(c=>{ const o=c.querySelector("[data-id]"); return {c,r:o&&byId(o.dataset.id)}; }).filter(x=>x.r);
+  const key={time:r=>r.min,kcal:r=>window.nutrition(r).kcal,prot:r=>-window.nutrition(r).p}[SORT];
+  if(key){ rows.sort((a,b)=>key(a.r)-key(b.r)); rows.forEach(x=>g.appendChild(x.c)); }
+  let n=0; rows.forEach(x=>{ const ok=[...F].every(k=>FT[k](x.r)); if(ok) n++; x.c.style.display=ok&&n<=LIM?"":"none"; });
+  const old=document.getElementById("morew"); if(old) old.remove();
+  if(n>LIM) g.insertAdjacentHTML("afterend",`<div class="pickgo" id="morew"><button type="button" class="cta2" data-x="more">${esc(t.show)} (+${Math.min(24,n-LIM)})</button></div>`);
   const cnt=document.getElementById("count"), em=document.getElementById("empty"); if(cnt) cnt.textContent=n+" / "+R.length; if(em){ em.hidden=n>0; em.textContent=t.none; } };
+document.addEventListener("change",e=>{ if(e.target&&e.target.id==="xs"){ SORT=e.target.value; drawGrid(); } });
 /* instant search suggestions */
 const qi=document.getElementById("q");
 if(qi){ qi.insertAdjacentHTML("afterend",`<div class="sugg qs" id="qs"></div>`);
@@ -154,13 +176,14 @@ if(qi){ qi.insertAdjacentHTML("afterend",`<div class="sugg qs" id="qs"></div>`);
 /* smooth page change where the browser supports it */
 const _go=go;
 go=function(id){ if(document.startViewTransition&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)) document.startViewTransition(()=>_go(id)); else _go(id); };
-drawHome=function(){ _dh(); drawPlan(); drawShop(); const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
+drawHome=function(){ _dh(); drawPlan(); drawShop(); const td=document.getElementById("tipday"); if(td) td.innerHTML=`<b>${esc(UI[S.lang].tipDay)}:</b> ${esc(window.dailyTip(S.lang))}`; const n=document.getElementById("pickn"); if(n) n.textContent=S.have.length?"("+S.have.length+")":""; };
 draw=function(){ _dr(); footer(); if(window.BBBui) BBBui(); };
 
 const jump=id=>{ const el=document.getElementById(id); if(el&&el.tagName==="DETAILS") el.open=true; if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"}); };
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-x]"); if(!b) return; const x=b.dataset.x;
-  if(x==="filt"){ const k=b.dataset.f; if(F.has(k)) F.delete(k); else F.add(k); drawGrid(); }
+  if(x==="more"){ LIM+=24; drawGrid(); }
+  else if(x==="filt"){ const k=b.dataset.f; if(F.has(k)) F.delete(k); else F.add(k); drawGrid(); }
   else if(x==="health"){ location.href=DIR(S.lang)+"/health/"; }
   else if(x==="goto"){ if(S.id) go(null); setTimeout(()=>jump(b.dataset.t),30); }
   else if(x==="shop"){ const id=b.dataset.xid, i=shop.findIndex(s=>s.id===id); if(i<0) shop.push({id,serv:S.serv}); else shop.splice(i,1); save(SKEY,shop); drawDetail(); }

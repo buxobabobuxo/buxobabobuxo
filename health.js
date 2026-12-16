@@ -25,6 +25,7 @@ ar:{title:"الحمية والرياضة",lead:"احسب حاجتك اليومي
 var SP=[[1.0],[1.2,"1–2","",2],[2.0,"2–3","30–60",2],[1.8,"2–3","30–60",1],[1.6,"3–4","30–60",1],[1.6,"3","60",2],[1.8,"3","60",1]];
 var AF=[1.2,1.375,1.55,1.725,1.9], GF=[.8,1,1.15];
 var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+var MN={"en": ["Sample menu for today", ["Breakfast", "Lunch", "Dinner", "Snack"], "Another menu", "Total"], "tr": ["Bugün için örnek menü", ["Kahvaltı", "Öğle", "Akşam", "Ara öğün"], "Başka menü", "Toplam"], "kmr": ["Menûya nimûne ya îro", ["Taştê", "Firavîn", "Şîv", "Navber"], "Menûyeke din", "Tevahî"], "bad": ["مێنویا نموونە یا ئەڤرۆ", ["تێشت", "فراڤین", "شیڤ", "ناڤبەر"], "مێنویەکا دی", "هەمی"], "ckb": ["مێنوی نموونەی ئەمڕۆ", ["نانی بەیانی", "نانی نیوەڕۆ", "نانی ئێوارە", "ژەمی سووک"], "مێنویەکی تر", "کۆی گشتی"], "ar": ["قائمة مقترحة لليوم", ["الفطور", "الغداء", "العشاء", "وجبة خفيفة"], "قائمة أخرى", "المجموع"]};
 window.HEALTH=H;
 window.healthHTML=function(L,labels){
   var h=H[L], opt=function(a,sel){ return a.map(function(x,i){ return '<option value="'+i+'"'+(i===sel?" selected":"")+'>'+esc(x)+'</option>'; }).join(""); };
@@ -33,14 +34,27 @@ window.healthHTML=function(L,labels){
   '<form class="box hc" id="hc" data-p="'+esc(labels.protein)+'" data-c="'+esc(labels.carbs)+'" data-f="'+esc(labels.fat)+'"><label>'+esc(h.sex[0])+' / '+esc(h.sex[1])+'<select name="sex">'+opt(h.sex,0)+'</select></label><label>'+esc(h.age)+'<input name="age" type="number" inputmode="numeric" min="18" max="90" value="30" required></label>'+
   '<label>'+esc(h.height)+'<input name="h" type="number" inputmode="numeric" min="130" max="220" value="170" required></label><label>'+esc(h.weight)+'<input name="w" type="number" inputmode="decimal" min="35" max="250" value="70" required></label>'+
   '<label>'+esc(h.act)+'<select name="act">'+opt(h.acts,2)+'</select></label><label>'+esc(h.goal)+'<select name="goal">'+opt(h.goals,1)+'</select></label><label class="w">'+esc(h.sport)+'<select name="sp">'+opt(h.sports,2)+'</select></label>'+
-  '<button type="submit">'+esc(h.go)+'</button><div class="nutg hr" id="hr" hidden></div><p class="ht" id="ht" hidden></p></form>'+
+  '<button type="submit">'+esc(h.go)+'</button><div class="nutg hr" id="hr" hidden></div><p class="ht" id="ht" hidden></p><div class="hm" id="hm" hidden></div></form>'+
   '<section><h2>'+esc(h.timing)+'</h2><div class="tw"><table class="tt"><thead><tr><th>'+esc(h.sport)+'</th><th>'+esc(h.before)+'</th><th>'+esc(h.after)+'</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'+
   '<section><h2>'+esc(h.colls)+'</h2><nav class="cats" style="flex-wrap:wrap;overflow:visible">'+["protein2","lowcal","diab","dsweet","natural"].map(function(k){ return '<a href="../col/'+k+'/">'+esc(labels[k])+'</a>'; }).join("")+'</nav></section>'+
   '<p class="hn">'+esc(h.note)+'</p>';
 };
 function init(){
   var f=document.getElementById("hc"); if(!f) return;
-  var CODE={"kmr":"kmr","kmr-Arab":"bad","ckb":"ckb","ar":"ar","en":"en","tr":"tr"}, h=H[CODE[document.documentElement.lang]||"en"], X=f.dataset;
+  var CODE={"kmr":"kmr","kmr-Arab":"bad","ckb":"ckb","ar":"ar","en":"en","tr":"tr"}, LL=CODE[document.documentElement.lang]||"en", h=H[LL], X=f.dataset, mn=MN[LL], D=[], last=null;
+  try{ D=JSON.parse(document.getElementById("hd").textContent); }catch(_){}
+  /* sample day from the site's own recipes: each meal gets a share of the daily calories, portions are scaled to fit */
+  function menu(kcal,goal){
+    var el=document.getElementById("hm"); if(!D.length){ el.hidden=true; return; }
+    var pools=[function(r){return r.c==="dough";},function(r){return r.c==="main";},function(r){return r.c==="main"||r.c==="soup"||r.c==="salad";},function(r){return (r.c==="sweet"||r.c==="drink")&&(goal===2||!r.s);}], share=[.25,.35,.3,.1], used={}, tk=0, tp=0;
+    var rows=pools.map(function(ok,i){ var c=D.filter(function(r){ return ok(r)&&!used[r.i]&&r.k>40; });
+      if(goal!==1) c.sort(function(a,b){ return b.p/b.k-a.p/a.k; }), c=c.slice(0,Math.max(4,Math.ceil(c.length/2)));
+      var r=c[Math.floor(Math.random()*c.length)]; if(!r) return ""; used[r.i]=1;
+      var q=Math.min(2.5,Math.max(.5,Math.round(kcal*share[i]/r.k*2)/2)), k=Math.round(r.k*q/5)*5; tk+=k; tp+=Math.round(r.p*q);
+      return '<li><span>'+esc(mn[1][i])+'</span><a href="../'+r.i+'/">'+esc(r.n)+'</a><b dir="ltr">× '+q+' · '+k+' kcal</b></li>'; }).join("");
+    el.hidden=false; el.innerHTML='<h2>'+esc(mn[0])+'</h2><ul>'+rows+'</ul><p><b>'+esc(mn[3])+':</b> <span dir="ltr">'+tk+' kcal · '+tp+' g</span> '+esc(X.p)+'</p><button type="button" id="hma">↻ '+esc(mn[2])+'</button>';
+    document.getElementById("hma").addEventListener("click",function(){ if(last) menu(last[0],last[1]); });
+  }
   f.addEventListener("submit",function(e){ e.preventDefault();
     var v=function(n){ return +f.elements[n].value; }, w=v("w"), sp=v("sp"), goal=v("goal");
     if(!(w>0&&v("h")>0&&v("age")>0)) return;
@@ -48,6 +62,7 @@ function init(){
     var p=Math.round(w*(SP[sp][0]+(goal===0?.2:0))), fat=Math.round(kcal*.25/9), c=Math.max(0,Math.round((kcal-p*4-fat*9)/4)), water=Math.round((w*35+(sp?500:0))/100)/10;
     var r=document.getElementById("hr"); r.hidden=false;
     r.innerHTML='<div><b>'+kcal+'</b><span>'+esc(h.kcal)+' (kcal)</span></div><div><b>'+p+' g</b><span>'+esc(X.p)+'</span></div><div><b>'+c+' g</b><span>'+esc(X.c)+'</span></div><div><b>'+fat+' g</b><span>'+esc(X.f)+'</span></div><div><b>'+water+' L</b><span>'+esc(h.water)+'</span></div>';
+    last=[kcal,goal]; menu(kcal,goal);
     var t=document.getElementById("ht"), s=SP[sp]; t.hidden=!sp; if(sp) t.textContent=h.sports[sp]+": "+h.tb.replace("{a}",s[1])+(s[2]?"; "+h.ts.replace("{b}",s[2]):"")+"; "+h.ta.replace("{c}",s[3])+".";
   });
 }
