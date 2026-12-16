@@ -106,7 +106,7 @@ nav.nav .wrap{overflow:visible;gap:2px}nav.nav button{flex:1;min-width:0;white-s
 #home>.wrap>#pick{margin-top:20px}
 .pgd{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}.pgd h3{margin:0;font-family:var(--body);font-size:.95rem;font-weight:600}.pgd small{color:var(--mint)}.pgd .trow{margin-top:12px}.pgd .gch{margin-top:10px}.pgd .trow:empty{display:none}
 .feat{position:relative}.feat>.qday{display:block;margin:0 0 14px;margin-inline-start:max(clamp(16px,4vw,36px),calc((100% - 1160px) / 2 + clamp(16px,4vw,36px)))}
-@media (min-width:1500px){.feat>.qday{position:absolute;top:14px;inset-inline-start:18px;width:172px;margin:0;z-index:2}}
+#home>.qday{display:block;margin:28px 0 96px;margin-inline-start:clamp(16px,4vw,36px)}@media (min-width:1500px){.feat>.qday{position:absolute;top:14px;inset-inline-start:18px;width:172px;margin:0;z-index:2}}
 /* a small ruled notebook page in the site's own colours */
 .qday{position:relative;justify-self:start;width:100%;max-width:210px;margin:20px 0 0;padding:14px 12px 10px 30px;padding-inline:30px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px 12px 12px 6px;
   background-image:linear-gradient(90deg,transparent 21px,var(--sumac) 21px,var(--sumac) 22px,transparent 22px),repeating-linear-gradient(180deg,transparent 0 21px,var(--line) 21px 22px);background-position:0 0,0 12px;
@@ -203,7 +203,7 @@ const X6={en:{catf:"Categories & filters"},tr:{catf:"Kategoriler ve filtreler"},
 (function(){ const w=document.querySelector("#home>.wrap"), pk=document.getElementById("pick"), tl=document.querySelector(".tools"), td=document.getElementById("tipday"), ct=document.getElementById("cats"), xf=document.getElementById("xf");
   if(w&&pk) w.insertBefore(pk,w.firstChild);
   if(tl&&td){ tl.parentNode.insertBefore(td,tl); }
-  const fs=document.querySelector("section.feat"); if(fs&&!document.getElementById("qday")) fs.insertAdjacentHTML("afterbegin",`<aside class="qday" id="qday"></aside>`);
+  const fs=document.querySelector("section.feat"); if(fs&&!document.getElementById("qday")) fs.insertAdjacentHTML("afterbegin",`<aside class="qday" id="qday"></aside>`); { const fs2=document.querySelector("section.feat"), hm=document.getElementById("home"), qd=document.getElementById("qday"); if(fs2&&hm&&qd){ const mq=matchMedia("(max-width:760px)"), place=()=>{ if(mq.matches){ if(qd.parentNode!==hm) hm.appendChild(qd); } else if(qd.parentNode!==fs2) fs2.insertAdjacentElement("afterbegin",qd); }; place(); mq.addEventListener&&mq.addEventListener("change",place); } }
   if(ct&&xf){ const d=document.createElement("details"); d.className="catd"; d.id="catd"; d.innerHTML=`<summary class="xsum"><h3><span data-i18n="catf"></span><small id="catn"></small></h3><i aria-hidden="true">▾</i></summary>`; ct.parentNode.insertBefore(d,ct); d.appendChild(ct); d.appendChild(xf); } })();
 /* instant search suggestions */
 const qi=document.getElementById("q");
