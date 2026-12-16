@@ -21,6 +21,9 @@
 <meta property="og:description" content="100 Kurdish and regional home recipes with photos, in five languages.">
 <meta property="og:image" content="https://buxobabobuxo.github.io/buxobabobuxo/img/yaprax.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fbf1e7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -39,6 +42,9 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .plate{background:#241d22;overflow:hidden}
 .plate img{width:100%;height:100%;object-fit:cover;display:block}
+.facts .favb{width:auto;height:auto;border-radius:12px;padding:9px 14px;font-size:.95rem;white-space:nowrap}.facts .favb[aria-pressed="true"]{background:var(--sumac);border-color:var(--sumac);color:#fff}
+.shr{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.shr a,.shr button{font:600 .9rem/1 var(--body);text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer}.shr .wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+@media print{.top,.back,.shr,.favb,footer,#less,#more{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -361,7 +367,7 @@ const KEY="kurdhd-recipes-lang", FKEY="kurdhd-recipes-fav";
 const S={lang:"kmr",cat:"all",q:"",id:null,serv:4,fav:[],have:[],col:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const plate=r=>`<div class="plate"><img src="img/${r.id}.jpg" width="1000" height="750" loading="lazy" alt="${esc(r.name[S.lang])}"></div>`;
+const plate=r=>`<div class="plate"><img src="img/w/${r.id}.webp" width="1000" height="750" loading="lazy" alt="${esc(r.name[S.lang])}"></div>`;
 const byId=id=>R.find(r=>r.id===id);
 function qty(v,u,r){v=v*S.serv/r.base;
   if(u==="g"||u==="ml") return String(v>=50?Math.round(v/5)*5:Math.max(1,Math.round(v)));
@@ -370,10 +376,10 @@ function drawHome(){
   const t=UI[S.lang], L=S.lang, f=R[0];
   $("#feat").innerHTML=`<div><div class="tag">${esc(t.featured)} · ${esc(t[f.cat])}</div><h1>${esc(f.name[L])}</h1><p>${esc(f.desc[L])}</p><div class="meta"><span>${f.min} ${esc(t.min)}</span><span>${f.base} ${esc(t.serv)}</span><span>${esc(t[f.lvl])}</span></div><button type="button" class="cta" data-id="${f.id}">${esc(t.view)}</button></div>${plate(f)}`;
   $("#cats").innerHTML=["all","soup","main","salad","dough","sweet","drink","fav"].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===S.cat}">${c==="fav"?"♥ ":""}${esc(t[c])}</button>`).join("");
-  $("#colls").innerHTML=Object.keys(COLLS).map(k=>`<button type="button" data-col="${k}" aria-pressed="${S.col===k}"><img src="img/${COLLS[k][1]}.jpg" alt="" loading="lazy"><span>${esc(t[k])}</span></button>`).join("");
+  $("#colls").innerHTML=Object.keys(COLLS).map(k=>`<button type="button" data-col="${k}" aria-pressed="${S.col===k}"><img src="img/s/${COLLS[k][1]}.webp" alt="" loading="lazy"><span>${esc(t[k])}</span></button>`).join("");
   $("#tiles").innerHTML=TILES.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}"><img src="img/ing/${k}.jpg" width="160" height="160" alt="" loading="lazy"><span>${esc(ING[k][L])}</span></button>`).join("");
   $("#chips").innerHTML=PICK.map(k=>`<button type="button" data-have="${k}" aria-pressed="${S.have.includes(k)}">${esc(ING[k][L])}</button>`).join("")+(S.have.length?`<button type="button" class="clr" id="clear">× ${esc(t.clear)}</button>`:"");
-  $("#menus").innerHTML=MENUS.map(([k,ids])=>`<section class="menu"><h3>${esc(t[k])}</h3>${ids.map(id=>{const r=byId(id);return `<button type="button" data-id="${id}"><img src="img/${id}.jpg" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`}).join("")}</section>`).join("");
+  $("#menus").innerHTML=MENUS.map(([k,ids])=>`<section class="menu"><h3>${esc(t[k])}</h3>${ids.map(id=>{const r=byId(id);return `<button type="button" data-id="${id}"><img src="img/s/${id}.webp" alt="" loading="lazy"><span>${esc(r.name[L])}</span></button>`}).join("")}</section>`).join("");
   drawGrid();
 }
 function drawGrid(){
@@ -390,7 +396,8 @@ function drawDetail(){
   const t=UI[S.lang], L=S.lang, r=byId(S.id);
   $("#detail").innerHTML=`<button type="button" class="back" data-home>${document.documentElement.dir==="rtl"?"→":"←"} ${esc(t.back)}</button>
   <div class="rhead"><div><div class="cat">${esc(t[r.cat])}</div><h1>${esc(r.name[L])}</h1><p class="lead">${esc(r.desc[L])}</p>
-  <div class="facts"><span>${esc(t.prep)} ${r.prep} ${esc(t.min)}</span>${r.min>r.prep?`<span>${esc(t.cook)} ${r.min-r.prep} ${esc(t.min)}</span>`:""}<span>${esc(t[r.lvl])}</span><span><span>${esc(t.serv)}</span><button type="button" id="less" aria-label="−">−</button><output>${S.serv}</output><button type="button" id="more" aria-label="+">+</button></span><button type="button" class="favb" data-fav="${r.id}" aria-pressed="${S.fav.includes(r.id)}">♥ ${esc(t.save)}</button></div></div>${plate(r)}</div>
+  <div class="facts"><span>${esc(t.prep)} ${r.prep} ${esc(t.min)}</span>${r.min>r.prep?`<span>${esc(t.cook)} ${r.min-r.prep} ${esc(t.min)}</span>`:""}<span>${esc(t[r.lvl])}</span><span><span>${esc(t.serv)}</span><button type="button" id="less" aria-label="−">−</button><output>${S.serv}</output><button type="button" id="more" aria-label="+">+</button></span><button type="button" class="favb" data-fav="${r.id}" aria-pressed="${S.fav.includes(r.id)}">♥ ${esc(t.save)}</button></div>
+  <div class="shr">${(u=>`<a class="wa" href="https://wa.me/?text=${encodeURIComponent(r.name[L]+" "+u)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(r.name[L])}" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy="${u}" aria-label="link">🔗</button><button type="button" data-print aria-label="print">🖨</button>`)(new URL(({kmr:"ku"}[L]||L)+"/"+r.id+"/",location.href.split("#")[0]).href)}</div></div>${plate(r)}</div>
   <div class="cols"><section class="box ing"><h2>${esc(t.ing)}</h2><ul class="ingl">${r.ing.map(([k,v,u])=>`<li><span>${esc(ING[k][L])}</span><b>${qty(v,u,r)} ${esc(t[u])}</b></li>`).join("")}</ul></section>
   <section class="box"><h2>${esc(t.method)}</h2><ol class="method">${r.steps[L].map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></section></div>`;
 }
@@ -411,6 +418,8 @@ document.addEventListener("click",e=>{
   else if(b.dataset.fav){const id=b.dataset.fav,i=S.fav.indexOf(id); if(i<0) S.fav.push(id); else S.fav.splice(i,1); try{localStorage.setItem(FKEY,JSON.stringify(S.fav))}catch(_){} draw();}
   else if(b.dataset.have){const k=b.dataset.have,i=S.have.indexOf(k); if(i<0) S.have.push(k); else S.have.splice(i,1); drawHome();}
   else if(b.dataset.col){S.col=S.col===b.dataset.col?null:b.dataset.col; drawHome();}
+  else if(b.dataset.copy){ if(navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="✓"},()=>{}); }
+  else if("print" in b.dataset){ window.print(); }
   else if(b.id==="show"){$("#gridhead").scrollIntoView({behavior:"smooth"});}
   else if(b.dataset.nav){const n=b.dataset.nav; if(n==="rand"){go(R[Math.floor(Math.random()*R.length)].id); return;} if(S.id) go(null); if(n==="fav"){S.cat="fav"; drawHome();} const el=document.getElementById(n==="fav"?"gridhead":n); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth"});}
   else if(b.id==="clear"){S.have=[]; drawHome();}
