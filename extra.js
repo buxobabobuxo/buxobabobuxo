@@ -210,7 +210,8 @@ const qi=document.getElementById("q");
 if(qi){ qi.insertAdjacentHTML("afterend",`<div class="sugg qs" id="qs"></div>`);
   const qs=document.getElementById("qs"), paint=()=>{ const q=qi.value.trim().toLowerCase(), L=S.lang; qs.innerHTML=q.length<2?"":R.filter(r=>Object.values(r.name).join(" ").toLowerCase().includes(q)).slice(0,5).map(r=>`<button type="button" data-id="${r.id}"><img src="img/s/${r.id}.webp" alt="" loading="lazy"><span><strong>${esc(r.name[L])}</strong><span>${r.min} ${esc(UI[L].min)} · ${esc(UI[L][r.cat])}</span></span></button>`).join(""); };
   qi.addEventListener("input",paint); qi.addEventListener("search",paint); document.addEventListener("click",e=>{ if(e.target.closest("#qs [data-id]")){ qs.innerHTML=""; } }); }
-document.addEventListener("click",e=>{ if(e.target.closest("#colls [data-col]")) setTimeout(()=>{ if(S.col){ const el=document.getElementById("gridhead"); if(el) el.scrollIntoView({behavior:"smooth"}); } },60); });
+/* a collection card opens that collection's own page (in the page language) */
+document.addEventListener("click",e=>{ const b=e.target.closest("#colls [data-col]"); if(!b) return; e.stopImmediatePropagation(); e.preventDefault(); location.href=(S.lang==="kmr"?"ku":S.lang)+"/col/"+b.dataset.col+"/"; },true);
 /* smooth page change where the browser supports it */
 const _go=go;
 go=function(id){ if(document.startViewTransition&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)) document.startViewTransition(()=>_go(id)); else _go(id); };

@@ -23,6 +23,7 @@ function isDark(){ return root.dataset.theme?root.dataset.theme==="dark":!!(wind
 var css=document.createElement("style");
 css.textContent='body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}'+
 '.bnav{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 20px -14px rgba(0,0,0,.45)}'+
+'.bnav .hb{flex:0 0 40px;display:grid;place-items:center;background:none;border:0;color:var(--mute);padding:0;cursor:pointer;border-radius:10px}.bnav .hb:active{background:var(--bg)}[dir=rtl] .bnav .hb svg{transform:scaleX(-1)}'+
 '.bnav a{flex:1;display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--mute);font:600 .7rem/1.2 var(--body);padding:4px 2px;border-radius:10px}.bnav a:active{background:var(--bg)}.bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bnav a[aria-current]{color:var(--sumac)}'+
 '@media (min-width:900px){.bnav{max-width:560px;margin-inline:auto;bottom:14px;border:1px solid var(--line);border-radius:18px}}'+
 '.thb{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #dcc5b3;background:#fff;color:#4f1c05;cursor:pointer;font-size:1.1rem;line-height:1}'+
@@ -56,7 +57,9 @@ function nav(){
   var old=document.querySelector(".bnav"); if(old) old.remove();
   var L=lang(), x=t(), n=document.createElement("nav"); n.className="bnav";
   n.innerHTML=["home","search","saved","list","plan"].map(function(k){ return '<a href="'+ROOT+'?l='+L+'&go='+k+'" data-go="'+k+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg><span>'+esc(x[k])+'</span></a>'; }).join("");
-  n.addEventListener("click",function(e){ var a=e.target.closest("a"); if(a&&APP&&window.BBBgo){ e.preventDefault(); window.BBBgo(a.dataset.go); } });
+  var hb=function(d){ return '<button type="button" class="hb" data-h="'+d+'" aria-label="'+(d<0?"‹":"›")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?"M15 5l-7 7 7 7":"M9 5l7 7-7 7")+'"/></svg></button>'; };
+  n.innerHTML=hb(-1)+n.innerHTML+hb(1);
+  n.addEventListener("click",function(e){ var h=e.target.closest(".hb"); if(h){ if(h.dataset.h<0) history.back(); else history.forward(); return; } var a=e.target.closest("a"); if(a&&APP&&window.BBBgo){ e.preventDefault(); window.BBBgo(a.dataset.go); } });
   document.body.appendChild(n);
 }
 
